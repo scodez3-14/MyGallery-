@@ -1,0 +1,4 @@
+#Wed Dec 09 20:17:12 IST 2026
+base.0=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

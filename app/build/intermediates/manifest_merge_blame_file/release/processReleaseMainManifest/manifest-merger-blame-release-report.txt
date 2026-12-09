@@ -1,0 +1,157 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.fastgallery.app"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+11-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:5:5-76
+11-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:5:22-73
+12    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+12-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:6:5-90
+12-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:6:22-87
+13    <uses-permission
+13-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:7:5-9:38
+14        android:name="android.permission.READ_EXTERNAL_STORAGE"
+14-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:8:9-64
+15        android:maxSdkVersion="32" />
+15-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:9:9-35
+16    <uses-permission android:name="android.permission.MANAGE_MEDIA" />
+16-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:10:5-12:47
+16-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:11:9-55
+17    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+17-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:13:5-72
+17-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:13:22-69
+18
+19    <permission
+19-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+20        android:name="com.fastgallery.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+20-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+21        android:protectionLevel="signature" />
+21-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+22
+23    <uses-permission android:name="com.fastgallery.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+23-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+23-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+24
+25    <application
+25-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:15:5-38:19
+26        android:name="com.fastgallery.app.FastGalleryApp"
+26-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:16:9-39
+27        android:allowBackup="true"
+27-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:17:9-35
+28        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+28-->[androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+29        android:enableOnBackInvokedCallback="true"
+29-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:18:9-51
+30        android:extractNativeLibs="false"
+31        android:hardwareAccelerated="true"
+31-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:19:9-43
+32        android:icon="@mipmap/ic_launcher"
+32-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:20:9-43
+33        android:label="@string/app_name"
+33-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:21:9-41
+34        android:largeHeap="true"
+34-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:22:9-33
+35        android:roundIcon="@mipmap/ic_launcher_round"
+35-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:23:9-54
+36        android:supportsRtl="true"
+36-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:24:9-35
+37        android:theme="@style/Theme.FastGallery" >
+37-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:25:9-49
+38        <activity
+38-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:27:9-37:20
+39            android:name="com.fastgallery.app.MainActivity"
+39-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:28:13-41
+40            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+40-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:29:13-98
+41            android:exported="true"
+41-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:30:13-36
+42            android:launchMode="singleTop"
+42-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:31:13-43
+43            android:theme="@style/Theme.FastGallery" >
+43-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:32:13-53
+44            <intent-filter>
+44-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:33:13-36:29
+45                <action android:name="android.intent.action.MAIN" />
+45-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:34:17-69
+45-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:34:25-66
+46
+47                <category android:name="android.intent.category.LAUNCHER" />
+47-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:35:17-77
+47-->/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:35:27-74
+48            </intent-filter>
+49        </activity>
+50
+51        <provider
+51-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+52            android:name="androidx.startup.InitializationProvider"
+52-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+53            android:authorities="com.fastgallery.app.androidx-startup"
+53-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+54            android:exported="false" >
+54-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+55            <meta-data
+55-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+56                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+56-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+57                android:value="androidx.startup" />
+57-->[androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+58            <meta-data
+58-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+59                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+59-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+60                android:value="androidx.startup" />
+60-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+61            <meta-data
+61-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+62                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+62-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+63                android:value="androidx.startup" />
+63-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+64        </provider>
+65
+66        <receiver
+66-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+67            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+67-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+68            android:directBootAware="false"
+68-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+69            android:enabled="true"
+69-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+70            android:exported="true"
+70-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+71            android:permission="android.permission.DUMP" >
+71-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+72            <intent-filter>
+72-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+73                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+73-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+73-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+74            </intent-filter>
+75            <intent-filter>
+75-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+76                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+76-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+76-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+77            </intent-filter>
+78            <intent-filter>
+78-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+79                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+80            </intent-filter>
+81            <intent-filter>
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+82                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.gradle/caches/transforms-4/967352968f26fe11f7e83589b7e797ca/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+83            </intent-filter>
+84        </receiver>
+85    </application>
+86
+87</manifest>

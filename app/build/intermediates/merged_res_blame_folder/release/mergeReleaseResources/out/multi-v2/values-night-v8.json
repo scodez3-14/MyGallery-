@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.fastgallery.app-mergeReleaseResources-41:/values-night-v8/values-night-v8.xml",
+            "map": [
+                {
+                    "source": "/home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/res/values-night/themes.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "12",
+                        "endOffsets": "365"
+                    }
+                }
+            ]
+        }
+    ]
+}
