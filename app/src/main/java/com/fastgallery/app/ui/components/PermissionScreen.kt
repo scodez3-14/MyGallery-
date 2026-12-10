@@ -27,10 +27,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
@@ -38,7 +40,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -48,7 +49,7 @@ import com.fastgallery.app.data.PermissionHelper
 
 @Composable
 fun PermissionOnboardingScreen(
-    hasMediaAccess: Boolean,
+    hasImageAccess: Boolean,
     hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
@@ -65,45 +66,39 @@ fun PermissionOnboardingScreen(
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 28.dp)
+            .padding(horizontal = 20.dp, vertical = 20.dp)
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(56.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer)
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth()
         ) {
             Icon(
-                imageVector = GalleryIcons.Photos,
+                imageVector = GalleryIcons.Library,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.size(26.dp)
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(36.dp)
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "Welcome",
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Normal
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Prism",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp
             )
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(26.dp))
 
-        Text(
-            text = "Permissions",
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Medium
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        Text(
-            text = "Grant photo & video access to load your library. Optional permissions can be configured anytime.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 14.sp,
-            lineHeight = 20.sp
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        PermissionsItemsList(
-            hasMediaAccess = hasMediaAccess,
+        PermissionsGroupedSections(
+            hasImageAccess = hasImageAccess,
             hasVideoAccess = hasVideoAccess,
             isPartialAccess = isPartialAccess,
             canManageMedia = canManageMedia,
@@ -114,41 +109,44 @@ fun PermissionOnboardingScreen(
         Spacer(modifier = Modifier.weight(1f, fill = true))
         Spacer(modifier = Modifier.height(24.dp))
 
-        Button(
-            onClick = onRequestMediaPermission,
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = "Allow Media Access",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
+            FilledTonalButton(
+                onClick = { PermissionHelper.openAppSettings(context) },
+                shape = CircleShape,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(52.dp)
+            ) {
+                Text(
+                    text = "Settings",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        OutlinedButton(
-            onClick = { PermissionHelper.openAppSettings(context) },
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-        ) {
-            Text(
-                text = "Open App Settings",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
-            )
+            Button(
+                onClick = onRequestMediaPermission,
+                shape = CircleShape,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(52.dp)
+            ) {
+                Text(
+                    text = "Get Started",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
         }
     }
 }
 
 @Composable
 fun PermissionsSheetContent(
-    hasMediaAccess: Boolean,
+    hasImageAccess: Boolean,
     hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
@@ -169,15 +167,15 @@ fun PermissionsSheetContent(
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Manage how Prism accesses your device media.",
+            text = "Manage how Prism accesses your photos and videos.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        PermissionsItemsList(
-            hasMediaAccess = hasMediaAccess,
+        PermissionsGroupedSections(
+            hasImageAccess = hasImageAccess,
             hasVideoAccess = hasVideoAccess,
             isPartialAccess = isPartialAccess,
             canManageMedia = canManageMedia,
@@ -188,8 +186,8 @@ fun PermissionsSheetContent(
 }
 
 @Composable
-private fun PermissionsItemsList(
-    hasMediaAccess: Boolean,
+private fun PermissionsGroupedSections(
+    hasImageAccess: Boolean,
     hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
@@ -198,145 +196,177 @@ private fun PermissionsItemsList(
 ) {
     val context = LocalContext.current
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        PermissionRowCard(
-            icon = GalleryIcons.Photos,
-            title = "Photos & Videos",
-            description = "Required to browse your photos, videos, albums, and favorites.",
-            statusText = when {
-                !hasMediaAccess -> "Required"
-                isPartialAccess -> "Selected only"
-                !hasVideoAccess -> "Photos only"
-                else -> "Granted"
-            },
-            isGranted = hasMediaAccess && hasVideoAccess && !isPartialAccess,
-            onClick = {
-                if (isPartialAccess) {
-                    PermissionHelper.openAppSettings(context)
-                } else {
-                    onRequestMediaPermission()
-                }
-            }
+    Column {
+        Text(
+            text = "Required",
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
         )
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            PermissionRowCard(
-                icon = Icons.Rounded.Delete,
-                title = "Media Management",
-                description = "Optional • Move to Bin, restore, and favorite without system confirmation popups.",
-                statusText = if (canManageMedia) "Granted" else "Optional",
-                isGranted = canManageMedia,
-                onClick = { PermissionHelper.openManageMediaSettings(context) }
-            )
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+                PermissionGroupRow(
+                    icon = GalleryIcons.Photos,
+                    title = "Read Media Images",
+                    description = "Allows the app to show your images",
+                    isGranted = hasImageAccess && !isPartialAccess,
+                    statusLabel = when {
+                        isPartialAccess -> "Limited"
+                        hasImageAccess -> "Granted"
+                        else -> null
+                    },
+                    onClick = {
+                        if (isPartialAccess) PermissionHelper.openAppSettings(context)
+                        else onRequestMediaPermission()
+                    }
+                )
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                    modifier = Modifier.padding(horizontal = 18.dp)
+                )
+                PermissionGroupRow(
+                    icon = Icons.Rounded.PlayArrow,
+                    title = "Read Media Videos",
+                    description = "Allows the app to show your videos",
+                    isGranted = hasVideoAccess && !isPartialAccess,
+                    statusLabel = when {
+                        isPartialAccess -> "Limited"
+                        hasVideoAccess -> "Granted"
+                        else -> null
+                    },
+                    onClick = {
+                        if (isPartialAccess) PermissionHelper.openAppSettings(context)
+                        else onRequestMediaPermission()
+                    }
+                )
+            }
         }
 
-        PermissionRowCard(
-            icon = GalleryIcons.Lock,
-            title = "Device Lock",
-            description = "Protects your Locked folder with fingerprint, face, or PIN.",
-            statusText = if (isDeviceSecure) "Active" else "Not set",
-            isGranted = isDeviceSecure,
-            onClick = {
-                try {
-                    context.startActivity(
-                        Intent(Settings.ACTION_SECURITY_SETTINGS).apply {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                    )
-                } catch (_: Throwable) {
-                    PermissionHelper.openAppSettings(context)
-                }
-            }
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Text(
+            text = "Optional",
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
         )
+
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    PermissionGroupRow(
+                        icon = Icons.Rounded.Delete,
+                        title = "Media Management",
+                        description = "Trash, restore, and favorite without system popups",
+                        isGranted = canManageMedia,
+                        statusLabel = if (canManageMedia) "Granted" else null,
+                        onClick = { PermissionHelper.openManageMediaSettings(context) }
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        modifier = Modifier.padding(horizontal = 18.dp)
+                    )
+                }
+
+                PermissionGroupRow(
+                    icon = GalleryIcons.Lock,
+                    title = "Device Lock",
+                    description = "Protects your Locked folder with fingerprint or PIN",
+                    isGranted = isDeviceSecure,
+                    statusLabel = if (isDeviceSecure) "Active" else "Not set",
+                    onClick = {
+                        try {
+                            context.startActivity(
+                                Intent(Settings.ACTION_SECURITY_SETTINGS).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        } catch (_: Throwable) {
+                            PermissionHelper.openAppSettings(context)
+                        }
+                    }
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun PermissionRowCard(
+private fun PermissionGroupRow(
     icon: ImageVector,
     title: String,
     description: String,
-    statusText: String,
     isGranted: Boolean,
+    statusLabel: String?,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(18.dp)
-    Surface(
-        shape = shape,
-        color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
             .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(14.dp)
-        ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp)
+        )
+
+        Spacer(modifier = Modifier.width(16.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = description,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+                lineHeight = 18.sp
+            )
+        }
+
+        if (isGranted) {
+            Spacer(modifier = Modifier.width(10.dp))
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(26.dp)
                     .clip(CircleShape)
-                    .background(
-                        if (isGranted) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    .background(MaterialTheme.colorScheme.primaryContainer)
             ) {
                 Icon(
-                    imageVector = if (isGranted) Icons.Rounded.Check else icon,
-                    contentDescription = null,
-                    tint = if (isGranted) {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    modifier = Modifier.size(20.dp)
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = statusLabel,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(16.dp)
                 )
             }
-
-            Spacer(modifier = Modifier.width(14.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = description,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp
-                )
-            }
-
+        } else if (statusLabel != null) {
             Spacer(modifier = Modifier.width(10.dp))
-
-            val pillBg: Color
-            val pillFg: Color
-            if (isGranted) {
-                pillBg = MaterialTheme.colorScheme.secondaryContainer
-                pillFg = MaterialTheme.colorScheme.onSecondaryContainer
-            } else {
-                pillBg = MaterialTheme.colorScheme.surfaceVariant
-                pillFg = MaterialTheme.colorScheme.onSurfaceVariant
-            }
-
-            Surface(
-                shape = CircleShape,
-                color = pillBg
-            ) {
-                Text(
-                    text = statusText,
-                    color = pillFg,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                )
-            }
+            Text(
+                text = statusLabel,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium
+            )
         }
     }
 }

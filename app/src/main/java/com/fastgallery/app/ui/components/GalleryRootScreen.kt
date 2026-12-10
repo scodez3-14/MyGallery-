@@ -38,6 +38,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -65,10 +68,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.fastgallery.app.data.formatAlbumDateRange
 import com.fastgallery.app.model.AlbumItem
 import com.fastgallery.app.model.GalleryTab
 import com.fastgallery.app.model.LibrarySection
 import com.fastgallery.app.model.PhotoItem
+import com.fastgallery.app.model.ViewerMode
 import com.fastgallery.app.ui.GalleryUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -101,7 +106,7 @@ fun GalleryRootScreen(
 ) {
     if (!state.hasPermission) {
         PermissionOnboardingScreen(
-            hasMediaAccess = state.hasPermission,
+            hasImageAccess = state.hasImageAccess,
             hasVideoAccess = state.hasVideoAccess,
             isPartialAccess = state.isPartialAccess,
             canManageMedia = state.canManageMedia,
@@ -114,6 +119,10 @@ fun GalleryRootScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showPermissionsSheet by remember { mutableStateOf(false) }
+    var showSearch by remember { mutableStateOf(false) }
+    var searchViewerPhotos by remember { mutableStateOf<List<PhotoItem>?>(null) }
+    var searchViewerIndex by remember { mutableStateOf<Int?>(null) }
+
     val photosGridState = rememberLazyGridState()
     val albumsGridState = rememberLazyGridState()
     val albumPhotosGridState = rememberLazyGridState()
@@ -140,7 +149,7 @@ fun GalleryRootScreen(
         }
     }
 
-    if (state.viewerStartIndex == null) {
+    if (state.viewerStartIndex == null && searchViewerIndex == null && !showSearch) {
         if (state.selectedAlbum != null) {
             BackHandler { onCloseAlbum() }
         } else if (state.selectedLibrarySection != null) {
@@ -151,12 +160,16 @@ fun GalleryRootScreen(
     val inSubScreen = state.selectedAlbum != null || state.selectedLibrarySection != null
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val topBarHeight = 58.dp
-    val bottomBarSpace = if (!inSubScreen) 84.dp else 16.dp
-
     val hasAccessBanner = state.isPartialAccess || state.needsVideoPermission
+    val topBarHeight = when {
+        state.selectedAlbum != null -> 114.dp
+        inSubScreen -> 72.dp
+        else -> 72.dp
+    }
+    val bottomBarSpace = if (!inSubScreen) 92.dp else 16.dp
+
     val gridContentPadding = PaddingValues(
-        top = statusTop + topBarHeight + if (hasAccessBanner) 40.dp else 0.dp,
+        top = statusTop + topBarHeight + if (hasAccessBanner && !inSubScreen) 40.dp else 0.dp,
         bottom = navBottom + bottomBarSpace
     )
 
@@ -183,7 +196,7 @@ fun GalleryRootScreen(
 
             state.selectedAlbum != null -> {
                 if (state.albumTimelineEntries.isEmpty()) {
-                    EmptyGalleryState(message = "No photos in ${state.selectedAlbum.name}")
+                    EmptyGalleryState(message = "No media in ${state.selectedAlbum.name}")
                 } else {
                     PhotoTimelineGrid(
                         entries = state.albumTimelineEntries,
@@ -233,7 +246,7 @@ fun GalleryRootScreen(
                 if (!state.isVaultUnlocked) {
                     EmptyGalleryState(message = "Locked")
                 } else if (state.lockedEntries.isEmpty()) {
-                    EmptyGalleryState(message = "No locked photos")
+                    EmptyGalleryState(message = "No locked items")
                 } else {
                     PhotoTimelineGrid(
                         entries = state.lockedEntries,
@@ -249,7 +262,7 @@ fun GalleryRootScreen(
 
             state.activeTab == GalleryTab.PHOTOS -> {
                 if (state.timelineEntries.isEmpty()) {
-                    EmptyGalleryState(message = "No photos found")
+                    EmptyGalleryState(message = "No photos or videos found")
                 } else {
                     PhotoTimelineGrid(
                         entries = state.timelineEntries,
@@ -269,6 +282,7 @@ fun GalleryRootScreen(
                 } else {
                     AlbumsGridScreen(
                         albums = state.albums,
+                        totalMediaCount = state.allPhotos.size,
                         gridState = albumsGridState,
                         contentPadding = gridContentPadding,
                         onAlbumClick = onOpenAlbum
@@ -296,7 +310,7 @@ fun GalleryRootScreen(
             }
         }
 
-        // Clean Native Material 3 Top Header
+        // Top Header Layer (ReFra Search Pill + Heart + Settings on main tabs, or Album/Section header)
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -304,94 +318,157 @@ fun GalleryRootScreen(
                 .background(
                     Brush.verticalGradient(
                         0f to surfaceBg.copy(alpha = 0.96f),
-                        0.75f to surfaceBg.copy(alpha = 0.86f),
+                        0.78f to surfaceBg.copy(alpha = 0.88f),
                         1f to Color.Transparent
                     )
                 )
                 .windowInsetsPadding(WindowInsets.statusBars)
         ) {
-            TopHeaderBar(
-                state = state,
-                onBackClick = {
-                    when {
-                        state.selectedAlbum != null -> onCloseAlbum()
-                        state.selectedLibrarySection != null -> onCloseLibrarySection()
-                    }
-                },
-                onCycleColumns = onCycleColumns,
-                onEmptyBin = {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && state.trashedPhotos.isNotEmpty()) {
-                        if (state.canManageMedia) {
-                            val uris = state.trashedPhotos.map { it.contentUri }
-                            scope.launch {
-                                withContext(Dispatchers.IO) {
-                                    uris.forEach { uri ->
-                                        runCatching { context.contentResolver.delete(uri, null, null) }
+            if (!inSubScreen) {
+                ReFraSearchTopBar(
+                    onSearchClick = { showSearch = true },
+                    onFavoritesClick = {
+                        onSelectTab(GalleryTab.LIBRARY)
+                        onOpenLibrarySection(LibrarySection.FAVORITES)
+                    },
+                    onSettingsClick = { showPermissionsSheet = true }
+                )
+
+                if (state.isPartialAccess) {
+                    AccessBanner(
+                        message = "Showing selected media",
+                        actionLabel = "Manage",
+                        onAction = onRequestPermission
+                    )
+                } else if (state.needsVideoPermission) {
+                    AccessBanner(
+                        message = "Video access not granted",
+                        actionLabel = "Allow",
+                        onAction = onRequestPermission
+                    )
+                }
+            } else {
+                SubScreenHeader(
+                    state = state,
+                    onBackClick = {
+                        when {
+                            state.selectedAlbum != null -> onCloseAlbum()
+                            state.selectedLibrarySection != null -> onCloseLibrarySection()
+                        }
+                    },
+                    onCycleColumns = onCycleColumns,
+                    onEmptyBin = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && state.trashedPhotos.isNotEmpty()) {
+                            if (state.canManageMedia) {
+                                val uris = state.trashedPhotos.map { it.contentUri }
+                                scope.launch {
+                                    withContext(Dispatchers.IO) {
+                                        uris.forEach { uri ->
+                                            runCatching { context.contentResolver.delete(uri, null, null) }
+                                        }
                                     }
+                                    onTrashEmptied()
+                                    Toast.makeText(context, "Bin emptied", Toast.LENGTH_SHORT).show()
                                 }
-                                onTrashEmptied()
-                                Toast.makeText(context, "Bin emptied", Toast.LENGTH_SHORT).show()
+                            } else {
+                                val pendingIntent = MediaStore.createDeleteRequest(
+                                    context.contentResolver,
+                                    state.trashedPhotos.map { it.contentUri }
+                                )
+                                emptyTrashLauncher.launch(
+                                    IntentSenderRequest.Builder(pendingIntent.intentSender).build()
+                                )
                             }
-                        } else {
-                            val pendingIntent = MediaStore.createDeleteRequest(
-                                context.contentResolver,
-                                state.trashedPhotos.map { it.contentUri }
-                            )
-                            emptyTrashLauncher.launch(
-                                IntentSenderRequest.Builder(pendingIntent.intentSender).build()
-                            )
                         }
                     }
-                },
-                modifier = Modifier.height(topBarHeight)
-            )
-
-            if (state.isPartialAccess) {
-                AccessBanner(
-                    message = "Showing selected media",
-                    actionLabel = "Manage",
-                    onAction = onRequestPermission
-                )
-            } else if (state.needsVideoPermission) {
-                AccessBanner(
-                    message = "Video access not granted",
-                    actionLabel = "Allow",
-                    onAction = onRequestPermission
                 )
             }
         }
 
-        // ReFra-style Material You Floating Navigation Bar
-        if (!inSubScreen) {
-            FloatingMaterialNavBar(
+        // ReFra-style Wide Floating Bottom Pill Navigation Bar
+        if (!inSubScreen && !showSearch) {
+            FloatingReFraNavBar(
                 activeTab = state.activeTab,
                 onSelectTab = onSelectTab,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(bottom = 14.dp)
+                    .padding(horizontal = 24.dp, vertical = 14.dp)
             )
         }
 
-        // Full-Screen Photo Viewer
+        // Search Overlay
         AnimatedVisibility(
-            visible = state.viewerStartIndex != null,
+            visible = showSearch,
+            enter = fadeIn(tween(150)),
+            exit = fadeOut(tween(140))
+        ) {
+            SearchOverlayScreen(
+                allPhotos = state.allPhotos,
+                gridColumns = state.gridColumns,
+                onClose = { showSearch = false },
+                onCellSizeComputed = onCellSizeComputed,
+                onPinchColumns = onPinchColumns,
+                onOpenFilteredPhoto = { list, idx ->
+                    searchViewerPhotos = list
+                    searchViewerIndex = idx
+                }
+            )
+        }
+
+        // Full-Screen Media Viewer (either main/album/library or search)
+        val activeSearchIdx = searchViewerIndex
+        val activeSearchList = searchViewerPhotos
+        val viewerVisible = state.viewerStartIndex != null || (activeSearchIdx != null && activeSearchList != null)
+
+        AnimatedVisibility(
+            visible = viewerVisible,
             enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.94f, animationSpec = tween(180)),
             exit = fadeOut(tween(150)) + scaleOut(targetScale = 0.94f, animationSpec = tween(160))
         ) {
-            val startIdx = state.viewerStartIndex ?: 0
+            val photosForViewer = activeSearchList ?: state.activeViewerPhotos
+            val startIdx = activeSearchIdx ?: (state.viewerStartIndex ?: 0)
+            val mode = if (activeSearchList != null) ViewerMode.NORMAL else state.activeViewerMode
+
             PhotoViewerScreen(
-                photos = state.activeViewerPhotos,
+                photos = photosForViewer,
                 initialIndex = startIdx,
                 gridCellSizePx = state.cellSizePx,
-                viewerMode = state.activeViewerMode,
+                viewerMode = mode,
                 canManageMedia = state.canManageMedia,
-                onClose = onCloseViewer,
-                onPhotoFavoriteChanged = onPhotoFavoriteChanged,
-                onPhotoMovedToTrash = onPhotoMovedToTrash,
+                onClose = {
+                    if (activeSearchList != null) {
+                        searchViewerIndex = null
+                        searchViewerPhotos = null
+                    } else {
+                        onCloseViewer()
+                    }
+                },
+                onPhotoFavoriteChanged = { id, fav ->
+                    onPhotoFavoriteChanged(id, fav)
+                    searchViewerPhotos = searchViewerPhotos?.map {
+                        if (it.id == id) it.copy(isFavorite = fav) else it
+                    }
+                },
+                onPhotoMovedToTrash = { id ->
+                    onPhotoMovedToTrash(id)
+                    searchViewerPhotos = searchViewerPhotos?.filterNot { it.id == id }
+                    if (searchViewerPhotos?.isEmpty() == true) {
+                        searchViewerIndex = null
+                        searchViewerPhotos = null
+                    }
+                },
                 onPhotoRestoredFromTrash = onPhotoRestoredFromTrash,
                 onTrashPhotoDeletedForever = onTrashPhotoDeletedForever,
-                onLockPhoto = onLockPhoto,
+                onLockPhoto = { item ->
+                    onLockPhoto(item)
+                    searchViewerPhotos = searchViewerPhotos?.filterNot { it.id == item.id }
+                    if (searchViewerPhotos?.isEmpty() == true) {
+                        searchViewerIndex = null
+                        searchViewerPhotos = null
+                    }
+                },
                 onUnlockLockedPhoto = onUnlockLockedPhoto,
                 onDeleteLegacyLockedPhotoForever = onDeleteLegacyLockedPhotoForever
             )
@@ -402,7 +479,7 @@ fun GalleryRootScreen(
                 onDismissRequest = { showPermissionsSheet = false }
             ) {
                 PermissionsSheetContent(
-                    hasMediaAccess = state.hasPermission,
+                    hasImageAccess = state.hasImageAccess,
                     hasVideoAccess = state.hasVideoAccess,
                     isPartialAccess = state.isPartialAccess,
                     canManageMedia = state.canManageMedia,
@@ -415,92 +492,190 @@ fun GalleryRootScreen(
 }
 
 @Composable
-private fun TopHeaderBar(
+private fun ReFraSearchTopBar(
+    onSearchClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
+    onSettingsClick: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp).copy(alpha = 0.92f),
+            modifier = Modifier
+                .weight(1f)
+                .height(48.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onSearchClick)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(horizontal = 18.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = "Search",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Search",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 15.sp
+                )
+            }
+        }
+
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onFavoritesClick)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Rounded.Favorite,
+                    contentDescription = "Favorites",
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            modifier = Modifier
+                .size(48.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(onClick = onSettingsClick)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Rounded.Settings,
+                    contentDescription = "Permissions",
+                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubScreenHeader(
     state: GalleryUiState,
     onBackClick: () -> Unit,
     onCycleColumns: () -> Unit,
-    onEmptyBin: () -> Unit,
-    modifier: Modifier = Modifier
+    onEmptyBin: () -> Unit
 ) {
     val selectedAlbum = state.selectedAlbum
     val selectedSection = state.selectedLibrarySection
-    val showBack = selectedAlbum != null || selectedSection != null
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
+    Column(
+        modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        if (showBack) {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Back",
-                    tint = MaterialTheme.colorScheme.onSurface
-                )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
+                modifier = Modifier.size(44.dp)
+            ) {
+                IconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = "Back",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             }
-            Spacer(modifier = Modifier.width(4.dp))
-        } else {
-            Spacer(modifier = Modifier.width(6.dp))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (selectedSection == LibrarySection.TRASH && state.trashedPhotos.isNotEmpty()) {
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable(onClick = onEmptyBin)
+                    ) {
+                        Text(
+                            text = "Empty",
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onCycleColumns)
+                ) {
+                    Text(
+                        text = "${state.gridColumns}×",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                    )
+                }
+            }
         }
+
+        Spacer(modifier = Modifier.height(10.dp))
 
         val title = when {
             selectedAlbum != null -> selectedAlbum.name
             selectedSection == LibrarySection.FAVORITES -> "Favorites"
             selectedSection == LibrarySection.TRASH -> "Bin"
             selectedSection == LibrarySection.LOCKED -> "Locked"
-            state.activeTab == GalleryTab.PHOTOS -> "Photos"
-            state.activeTab == GalleryTab.ALBUMS -> "Albums"
-            else -> "Library"
+            else -> ""
         }
 
         Text(
             text = title,
             color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Medium,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Normal,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            overflow = TextOverflow.Ellipsis
         )
 
-        if (selectedSection == LibrarySection.TRASH && state.trashedPhotos.isNotEmpty()) {
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.errorContainer,
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .clickable(onClick = onEmptyBin)
-            ) {
-                Text(
-                    text = "Empty",
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
-                )
+        if (selectedAlbum != null) {
+            val range = remember(selectedAlbum.oldestTimestampMs, selectedAlbum.latestTimestampMs) {
+                formatAlbumDateRange(selectedAlbum.oldestTimestampMs, selectedAlbum.latestTimestampMs)
             }
-            Spacer(modifier = Modifier.width(8.dp))
-        }
-
-        val showDensityPill = selectedAlbum != null ||
-            selectedSection != null ||
-            state.activeTab == GalleryTab.PHOTOS
-        if (showDensityPill) {
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .clickable(onClick = onCycleColumns)
-            ) {
+            if (range.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "${state.gridColumns}×",
+                    text = range,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                    fontSize = 11.sp,
+                    letterSpacing = 0.8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -514,8 +689,8 @@ private fun AccessBanner(
     onAction: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
@@ -545,21 +720,21 @@ private fun AccessBanner(
 }
 
 @Composable
-private fun FloatingMaterialNavBar(
+private fun FloatingReFraNavBar(
     activeTab: GalleryTab,
     onSelectTab: (GalleryTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceColorAtElevation(6.dp),
+        color = MaterialTheme.colorScheme.surfaceColorAtElevation(6.dp).copy(alpha = 0.94f),
         shadowElevation = 6.dp,
-        modifier = modifier
+        modifier = modifier.height(62.dp)
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(6.dp)
+            modifier = Modifier.fillMaxSize()
         ) {
             NavPillIconItem(
                 icon = GalleryIcons.Photos,
@@ -593,13 +768,13 @@ private fun NavPillIconItem(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
+            .size(width = 60.dp, height = 34.dp)
             .clip(CircleShape)
             .background(
                 if (selected) MaterialTheme.colorScheme.secondaryContainer
                 else Color.Transparent
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 22.dp, vertical = 10.dp)
     ) {
         Icon(
             imageVector = icon,
@@ -609,7 +784,7 @@ private fun NavPillIconItem(
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
             },
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(21.dp)
         )
     }
 }

@@ -1,4 +1,4 @@
-#Thu Dec 10 14:00:41 IST 2026
+#Thu Dec 10 14:13:23 IST 2026
 base.0=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 path.0=classes.dex
 renamed.0=classes.dex

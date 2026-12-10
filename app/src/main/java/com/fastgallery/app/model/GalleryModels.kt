@@ -35,7 +35,9 @@ data class AlbumItem(
     val coverUri: Uri,
     val coverIsVideo: Boolean = false,
     val count: Int,
-    val latestTimestampMs: Long
+    val totalSizeBytes: Long = 0L,
+    val latestTimestampMs: Long,
+    val oldestTimestampMs: Long = latestTimestampMs
 )
 
 @Immutable

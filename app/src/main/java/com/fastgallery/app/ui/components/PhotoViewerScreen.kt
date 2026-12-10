@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Delete
@@ -51,14 +52,16 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -89,6 +92,7 @@ import coil.compose.AsyncImage
 import coil.memory.MemoryCache
 import coil.request.ImageRequest
 import coil.size.Precision
+import com.fastgallery.app.data.formatFileSize
 import com.fastgallery.app.image.thumbnailCacheKey
 import com.fastgallery.app.model.PhotoItem
 import com.fastgallery.app.model.ViewerMode
@@ -189,9 +193,11 @@ fun PhotoViewerScreen(
     }
 
     val currentPhoto = photos[pagerState.currentPage.coerceIn(0, photos.lastIndex)]
-    val formattedDateTime = remember(currentPhoto.dateTakenMs) {
-        SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault())
-            .format(Date(currentPhoto.dateTakenMs))
+    val formattedDate = remember(currentPhoto.dateTakenMs) {
+        SimpleDateFormat("MMM d", Locale.getDefault()).format(Date(currentPhoto.dateTakenMs))
+    }
+    val formattedTime = remember(currentPhoto.dateTakenMs) {
+        SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(currentPhoto.dateTakenMs))
     }
 
     val backdropAlpha = (1f - dismissProgress * 0.85f).coerceIn(0.15f, 1f)
@@ -229,7 +235,7 @@ fun PhotoViewerScreen(
             }
         }
 
-        // Top Bar Chrome
+        // ReFra-style Top Bar Chrome (circular back, centered date/time, joined lock+info pill)
         AnimatedVisibility(
             visible = showChrome && dismissProgress < 0.05f,
             enter = fadeIn(tween(180)),
@@ -242,28 +248,35 @@ fun PhotoViewerScreen(
                     .fillMaxWidth()
                     .background(
                         Brush.verticalGradient(
-                            0f to Color(0xCC06070A),
+                            0f to Color(0x9906070A),
                             1f to Color.Transparent
                         )
                     )
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(horizontal = 8.dp, vertical = 10.dp)
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
             ) {
-                IconButton(onClick = onClose) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Back",
-                        tint = Color.White
-                    )
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0x881A1C20),
+                    modifier = Modifier.size(44.dp)
+                ) {
+                    IconButton(onClick = onClose) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Back",
+                            tint = Color.White
+                        )
+                    }
                 }
 
                 Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = 6.dp)
+                        .padding(horizontal = 8.dp)
                 ) {
                     Text(
-                        text = currentPhoto.bucketName,
+                        text = formattedDate,
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -271,76 +284,71 @@ fun PhotoViewerScreen(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = formattedDateTime,
-                        color = Color(0xFFD1D5DB),
+                        text = formattedTime,
+                        color = Color(0xCCFFFFFF),
                         fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                if (viewerMode == ViewerMode.NORMAL) {
-                    IconButton(
-                        onClick = {
-                            onLockPhoto(currentPhoto)
-                            Toast.makeText(context, "Moved to Locked", Toast.LENGTH_SHORT).show()
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0x881A1C20)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (viewerMode == ViewerMode.NORMAL) {
+                            IconButton(
+                                onClick = {
+                                    onLockPhoto(currentPhoto)
+                                    Toast.makeText(context, "Moved to Locked", Toast.LENGTH_SHORT).show()
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = GalleryIcons.Lock,
+                                    contentDescription = "Move to Locked",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
                         }
-                    ) {
-                        Icon(
-                            imageVector = GalleryIcons.Lock,
-                            contentDescription = "Move to Locked",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp)
-                        )
-                    }
-                }
 
-                IconButton(onClick = { showInfoSheet = true }) {
-                    Icon(
-                        imageVector = Icons.Rounded.Info,
-                        contentDescription = "Details",
-                        tint = Color.White
-                    )
+                        IconButton(onClick = { showInfoSheet = true }) {
+                            Icon(
+                                imageVector = Icons.Rounded.Info,
+                                contentDescription = "Details",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp)
+                            )
+                        }
+                    }
                 }
             }
         }
 
-        // Bottom Action Bar
+        // ReFra-style Centered Floating Dark Action Pill
         AnimatedVisibility(
             visible = showChrome && dismissProgress < 0.05f,
             enter = fadeIn(tween(180)),
             exit = fadeOut(tween(180)),
             modifier = Modifier.align(Alignment.BottomCenter)
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(
-                        Brush.verticalGradient(
-                            0f to Color.Transparent,
-                            1f to Color(0xD906070A)
-                        )
-                    )
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(top = 18.dp, bottom = 14.dp)
+                    .padding(bottom = 16.dp)
             ) {
-                Text(
-                    text = "${pagerState.currentPage + 1} / ${photos.size}",
-                    color = Color(0xCCFFFFFF),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Row(
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0xCC141519)
                 ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
                     when (viewerMode) {
                         ViewerMode.NORMAL -> {
                             ViewerActionIconButton(
@@ -585,6 +593,7 @@ fun PhotoViewerScreen(
                 }
             }
         }
+        }
 
         if (showInfoSheet) {
             ModalBottomSheet(
@@ -815,79 +824,120 @@ private fun ViewerActionIconButton(
 @Composable
 private fun PhotoDetailsContent(photo: PhotoItem) {
     val dateStr = remember(photo.dateTakenMs) {
-        SimpleDateFormat("EEEE, MMM d, yyyy 'at' h:mm:ss a", Locale.getDefault())
+        SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault())
             .format(Date(photo.dateTakenMs))
     }
     val sizeStr = remember(photo.sizeBytes) { formatFileSize(photo.sizeBytes) }
-    val resStr = remember(photo.width, photo.height) {
+    val dimsStr = remember(photo.width, photo.height, sizeStr) {
         if (photo.width > 0 && photo.height > 0) {
             val mp = (photo.width.toLong() * photo.height.toLong()) / 1_000_000.0
-            String.format(Locale.US, "%d × %d  (%.1f MP)", photo.width, photo.height, mp)
+            String.format(Locale.US, "%d × %d • %.1f MP • %s", photo.width, photo.height, mp, sizeStr)
         } else {
-            "Unknown"
+            sizeStr
         }
     }
 
     Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = 16.dp)
             .padding(bottom = 28.dp)
     ) {
-        Text(
-            text = photo.displayName,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(modifier = Modifier.height(14.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(14.dp))
-
-        DetailRow(label = "Date", value = dateStr)
-        if (photo.isVideo && photo.durationLabel.isNotEmpty()) {
-            DetailRow(label = "Duration", value = photo.durationLabel)
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Text(
+                    text = dateStr,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Normal
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = photo.bucketName,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp
+                )
+            }
         }
-        DetailRow(label = "Resolution", value = resStr)
-        DetailRow(label = "Size", value = sizeStr)
-        DetailRow(label = "Format", value = photo.mimeType.uppercase(Locale.US))
-        DetailRow(
-            label = "Location",
-            value = photo.relativePath.ifBlank { photo.bucketName }
-        )
+
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.padding(16.dp)
+            ) {
+                InfoBoxRow(
+                    icon = GalleryIcons.Photos,
+                    label = "Label",
+                    value = photo.displayName
+                )
+                InfoBoxRow(
+                    icon = Icons.Rounded.Info,
+                    label = "Path",
+                    value = photo.relativePath.ifBlank { photo.bucketName }
+                )
+                InfoBoxRow(
+                    icon = GalleryIcons.Library,
+                    label = "Dimensions",
+                    value = dimsStr
+                )
+                if (photo.isVideo && photo.durationLabel.isNotEmpty()) {
+                    InfoBoxRow(
+                        icon = Icons.Rounded.PlayArrow,
+                        label = "Duration",
+                        value = photo.durationLabel
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun DetailRow(label: String, value: String) {
+private fun InfoBoxRow(
+    icon: ImageVector,
+    label: String,
+    value: String
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 6.dp),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Text(
-            text = label,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 13.sp,
-            modifier = Modifier.width(92.dp)
-        )
-        Text(
-            text = value,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.weight(1f)
-        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(19.dp)
+            )
+        }
+        Spacer(modifier = Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+            Text(
+                text = value,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.sp
+            )
+        }
     }
-}
-
-private fun formatFileSize(bytes: Long): String {
-    if (bytes < 1024L) return "$bytes B"
-    val kb = bytes / 1024.0
-    if (kb < 1024.0) return String.format(Locale.US, "%.1f KB", kb)
-    val mb = kb / 1024.0
-    if (mb < 1024.0) return String.format(Locale.US, "%.2f MB", mb)
-    val gb = mb / 1024.0
-    return String.format(Locale.US, "%.2f GB", gb)
 }

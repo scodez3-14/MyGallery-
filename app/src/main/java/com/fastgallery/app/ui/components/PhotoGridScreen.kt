@@ -173,26 +173,19 @@ fun PhotoTimelineGrid(
 @Composable
 private fun DateSectionHeader(
     title: String,
-    count: Int
+    @Suppress("UNUSED_PARAMETER") count: Int
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 10.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 10.dp)
     ) {
         Text(
             text = title,
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium
-        )
-        Text(
-            text = count.toString(),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Normal
         )
     }
 }
@@ -223,7 +216,6 @@ private fun PhotoGridCell(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(2.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(
                 interactionSource = interactionSource,

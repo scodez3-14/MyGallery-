@@ -18,24 +18,18 @@ object GalleryIcons {
             viewportWidth = 24f,
             viewportHeight = 24f
         ).apply {
-            path(fill = SolidColor(Color.Black)) {
-                moveTo(19f, 3f)
-                horizontalLineTo(5f)
-                curveTo(3.9f, 3f, 3f, 3.9f, 3f, 5f)
-                verticalLineTo(19f)
-                curveTo(3f, 20.1f, 3.9f, 21f, 5f, 21f)
-                horizontalLineTo(19f)
-                curveTo(20.1f, 21f, 21f, 20.1f, 21f, 19f)
-                verticalLineTo(5f)
-                curveTo(21f, 3.9f, 20.1f, 3f, 19f, 3f)
-                close()
-                moveTo(6.5f, 17f)
-                lineTo(10f, 12.5f)
-                lineTo(12.5f, 15.51f)
-                lineTo(16f, 11f)
-                lineTo(19.5f, 17f)
-                horizontalLineTo(6.5f)
-                close()
+            path(
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.8f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round
+            ) {
+                moveTo(5f, 3f); horizontalLineTo(19f); curveTo(20.1f, 3f, 21f, 3.9f, 21f, 5f)
+                verticalLineTo(19f); curveTo(21f, 20.1f, 20.1f, 21f, 19f, 21f)
+                horizontalLineTo(5f); curveTo(3.9f, 21f, 3f, 20.1f, 3f, 19f)
+                verticalLineTo(5f); curveTo(3f, 3.9f, 3.9f, 3f, 5f, 3f); close()
+                moveTo(3.5f, 16.5f); lineTo(8.5f, 11.5f); lineTo(13.5f, 16.5f)
+                moveTo(14f, 15f); lineTo(16.5f, 12.5f); lineTo(20.5f, 16.5f)
             }
         }.build()
     }
@@ -48,19 +42,19 @@ object GalleryIcons {
             viewportWidth = 24f,
             viewportHeight = 24f
         ).apply {
-            path(fill = SolidColor(Color.Black)) {
-                moveTo(10f, 4f)
-                horizontalLineTo(4f)
-                curveTo(2.9f, 4f, 2.01f, 4.9f, 2.01f, 6f)
-                lineTo(2f, 18f)
-                curveTo(2f, 19.1f, 2.9f, 20f, 4f, 20f)
-                horizontalLineTo(20f)
-                curveTo(21.1f, 20f, 22f, 19.1f, 22f, 18f)
-                verticalLineTo(8f)
-                curveTo(22f, 6.9f, 21.1f, 6f, 20f, 6f)
-                horizontalLineTo(12f)
-                lineTo(10f, 4f)
-                close()
+            path(
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.8f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round
+            ) {
+                // ReFra-style overlapping album frames icon
+                moveTo(8f, 4f); horizontalLineTo(16f); curveTo(17.1f, 4f, 18f, 4.9f, 18f, 6f)
+                verticalLineTo(14f); curveTo(18f, 15.1f, 17.1f, 16f, 16f, 16f)
+                horizontalLineTo(8f); curveTo(6.9f, 16f, 6f, 15.1f, 6f, 14f)
+                verticalLineTo(6f); curveTo(6f, 4.9f, 6.9f, 4f, 8f, 4f); close()
+                moveTo(3f, 9f); verticalLineTo(18f); curveTo(3f, 19.1f, 3.9f, 20f, 5f, 20f); horizontalLineTo(14f)
+                moveTo(21f, 9f); verticalLineTo(18f); curveTo(21f, 19.1f, 20.1f, 20f, 19f, 20f); horizontalLineTo(16f)
             }
         }.build()
     }
@@ -73,12 +67,19 @@ object GalleryIcons {
             viewportWidth = 24f,
             viewportHeight = 24f
         ).apply {
-            path(fill = SolidColor(Color.Black)) {
-                // 2x2 rounded tiles representing Collections / Utilities (Fav, Bin, Locked)
-                moveTo(5f, 3f); horizontalLineTo(9f); curveTo(10.1f, 3f, 11f, 3.9f, 11f, 5f); verticalLineTo(9f); curveTo(11f, 10.1f, 10.1f, 11f, 9f, 11f); horizontalLineTo(5f); curveTo(3.9f, 11f, 3f, 10.1f, 3f, 9f); verticalLineTo(5f); curveTo(3f, 3.9f, 3.9f, 3f, 5f, 3f); close()
-                moveTo(15f, 3f); horizontalLineTo(19f); curveTo(20.1f, 3f, 21f, 3.9f, 21f, 5f); verticalLineTo(9f); curveTo(21f, 10.1f, 20.1f, 11f, 19f, 11f); horizontalLineTo(15f); curveTo(13.9f, 11f, 13f, 10.1f, 13f, 9f); verticalLineTo(5f); curveTo(13f, 3.9f, 13.9f, 3f, 15f, 3f); close()
-                moveTo(5f, 13f); horizontalLineTo(9f); curveTo(10.1f, 13f, 11f, 13.9f, 11f, 15f); verticalLineTo(19f); curveTo(11f, 20.1f, 10.1f, 21f, 9f, 21f); horizontalLineTo(5f); curveTo(3.9f, 21f, 3f, 20.1f, 3f, 19f); verticalLineTo(15f); curveTo(3f, 13.9f, 3.9f, 13f, 5f, 13f); close()
-                moveTo(15f, 13f); horizontalLineTo(19f); curveTo(20.1f, 13f, 21f, 13.9f, 21f, 15f); verticalLineTo(19f); curveTo(21f, 20.1f, 20.1f, 21f, 19f, 21f); horizontalLineTo(15f); curveTo(13.9f, 21f, 13f, 20.1f, 13f, 19f); verticalLineTo(15f); curveTo(13f, 13.9f, 13.9f, 13f, 15f, 13f); close()
+            path(
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.8f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round
+            ) {
+                // Stacked photo library icon matching ReFra screenshot 2 & 3
+                moveTo(8f, 3f); horizontalLineTo(19f); curveTo(20.1f, 3f, 21f, 3.9f, 21f, 5f)
+                verticalLineTo(16f); curveTo(21f, 17.1f, 20.1f, 18f, 19f, 18f)
+                horizontalLineTo(8f); curveTo(6.9f, 18f, 6f, 17.1f, 6f, 16f)
+                verticalLineTo(5f); curveTo(6f, 3.9f, 6.9f, 3f, 8f, 3f); close()
+                moveTo(3f, 8f); verticalLineTo(19f); curveTo(3f, 20.1f, 3.9f, 21f, 5f, 21f); horizontalLineTo(16f)
+                moveTo(9f, 13.5f); lineTo(12f, 10.5f); lineTo(15f, 13.5f); lineTo(17f, 11.5f); lineTo(19.5f, 14f)
             }
         }.build()
     }

@@ -364,10 +364,19 @@ class MediaStoreRepository(private val context: Context) {
                         coverUri = photo.contentUri,
                         coverIsVideo = photo.isVideo,
                         count = 1,
-                        latestTimestampMs = photo.dateTakenMs
+                        totalSizeBytes = photo.sizeBytes,
+                        latestTimestampMs = photo.dateTakenMs,
+                        oldestTimestampMs = photo.dateTakenMs
                     )
                 } else {
                     existing.count++
+                    existing.totalSizeBytes += photo.sizeBytes
+                    if (photo.dateTakenMs > existing.latestTimestampMs) {
+                        existing.latestTimestampMs = photo.dateTakenMs
+                    }
+                    if (photo.dateTakenMs < existing.oldestTimestampMs) {
+                        existing.oldestTimestampMs = photo.dateTakenMs
+                    }
                 }
             }
             map.values
@@ -378,10 +387,12 @@ class MediaStoreRepository(private val context: Context) {
                         coverUri = it.coverUri,
                         coverIsVideo = it.coverIsVideo,
                         count = it.count,
-                        latestTimestampMs = it.latestTimestampMs
+                        totalSizeBytes = it.totalSizeBytes,
+                        latestTimestampMs = it.latestTimestampMs,
+                        oldestTimestampMs = it.oldestTimestampMs
                     )
                 }
-                .sortedByDescending { it.count }
+                .sortedByDescending { it.latestTimestampMs }
         }
 
     private class MutableAlbumBuilder(
@@ -390,7 +401,9 @@ class MediaStoreRepository(private val context: Context) {
         val coverUri: Uri,
         val coverIsVideo: Boolean,
         var count: Int,
-        val latestTimestampMs: Long
+        var totalSizeBytes: Long,
+        var latestTimestampMs: Long,
+        var oldestTimestampMs: Long
     )
 }
 
