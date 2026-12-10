@@ -1,4 +1,4 @@
-# The proguard configuration file for the following section is /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.5.2
+# The proguard configuration file for the following section is /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.5.2
 # This is a configuration file for ProGuard.
 # http://proguard.sourceforge.net/index.html#manual/usage.html
 #
@@ -89,12 +89,12 @@
 # These classes are duplicated between android.jar and core-lambda-stubs.jar.
 -dontnote java.lang.invoke.**
 
-# End of content from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.5.2
-# The proguard configuration file for the following section is /home/santu/A2Z/Projects/wp_REA/FastGallery/app/proguard-rules.pro
+# End of content from /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.5.2
+# The proguard configuration file for the following section is /home/santu/A2Z/Projects/FastGallery/app/proguard-rules.pro
 -keepattributes Signature,InnerClasses,EnclosingMethod
 -dontwarn kotlin.reflect.**
 
-# End of content from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/proguard-rules.pro
+# End of content from /home/santu/A2Z/Projects/FastGallery/app/proguard-rules.pro
 # The proguard configuration file for the following section is /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/proguard.txt
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 -keepclassmembers class * extends androidx.lifecycle.EmptyActivityLifecycleCallbacks { *; }
@@ -368,14 +368,14 @@
 }
 
 # End of content from /home/santu/.gradle/caches/transforms-4/084c704e0f14c4196d6e0f2b6b54001d/transformed/rules/lib/META-INF/proguard/androidx-annotations.pro
-# The proguard configuration file for the following section is /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
+# The proguard configuration file for the following section is /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
 -keep class androidx.core.app.CoreComponentFactory { <init>(); }
 -keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
 -keep class androidx.startup.InitializationProvider { <init>(); }
 -keep class com.fastgallery.app.FastGalleryApp { <init>(); }
 -keep class com.fastgallery.app.MainActivity { <init>(); }
 
-# End of content from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
+# End of content from /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
 # The proguard configuration file for the following section is <unknown>
 
 # End of content from <unknown>

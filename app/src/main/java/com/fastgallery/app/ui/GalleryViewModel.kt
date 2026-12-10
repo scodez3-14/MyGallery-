@@ -29,7 +29,10 @@ import kotlinx.coroutines.withContext
 @Immutable
 data class GalleryUiState(
     val hasPermission: Boolean = false,
+    val hasImageAccess: Boolean = false,
+    val hasVideoAccess: Boolean = false,
     val isPartialAccess: Boolean = false,
+    val needsVideoPermission: Boolean = false,
     val canManageMedia: Boolean = false,
     val isDeviceSecure: Boolean = false,
     val isLoading: Boolean = false,
@@ -79,7 +82,10 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     private val _uiState = MutableStateFlow(
         GalleryUiState(
             hasPermission = initialPerms.hasMediaAccess,
+            hasImageAccess = initialPerms.hasImageAccess,
+            hasVideoAccess = initialPerms.hasVideoAccess,
             isPartialAccess = initialPerms.isPartialAccess,
+            needsVideoPermission = initialPerms.needsVideoPermission,
             canManageMedia = initialPerms.canManageMedia,
             isDeviceSecure = initialPerms.isDeviceSecure,
             isLoading = initialPerms.hasMediaAccess
@@ -100,11 +106,16 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     fun updatePermissionStatus(status: PermissionStatus) {
         val prev = _uiState.value
         val mediaChanged = prev.hasPermission != status.hasMediaAccess ||
+            prev.hasImageAccess != status.hasImageAccess ||
+            prev.hasVideoAccess != status.hasVideoAccess ||
             prev.isPartialAccess != status.isPartialAccess
         _uiState.update {
             it.copy(
                 hasPermission = status.hasMediaAccess,
+                hasImageAccess = status.hasImageAccess,
+                hasVideoAccess = status.hasVideoAccess,
                 isPartialAccess = status.isPartialAccess,
+                needsVideoPermission = status.needsVideoPermission,
                 canManageMedia = status.canManageMedia,
                 isDeviceSecure = status.isDeviceSecure
             )
@@ -135,12 +146,19 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
         loadJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = it.allPhotos.isEmpty()) }
 
+            val stateSnapshot = _uiState.value
             val lockedIds = vaultRepository.getLockedIds()
             val legacyLocked = vaultRepository.loadLegacyFileVaultPhotos()
-            val trashedList = repository.loadTrashedPhotos()
+            val trashedList = repository.loadTrashedMedia(
+                includeImages = stateSnapshot.hasImageAccess,
+                includeVideos = stateSnapshot.hasVideoAccess
+            )
             val trashedEntries = repository.buildTimelineEntries(trashedList)
 
-            repository.loadPhotosProgressive().collect { rawPhotos ->
+            repository.loadMediaProgressive(
+                includeImages = stateSnapshot.hasImageAccess,
+                includeVideos = stateSnapshot.hasVideoAccess
+            ).collect { rawPhotos ->
                 val publicPhotos: List<PhotoItem>
                 val lockedFromMedia: List<PhotoItem>
                 if (lockedIds.isEmpty()) {
@@ -274,7 +292,11 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
 
     private fun refreshTrash() {
         viewModelScope.launch {
-            val trashedList = repository.loadTrashedPhotos()
+            val stateSnapshot = _uiState.value
+            val trashedList = repository.loadTrashedMedia(
+                includeImages = stateSnapshot.hasImageAccess,
+                includeVideos = stateSnapshot.hasVideoAccess
+            )
             val trashedEntries = repository.buildTimelineEntries(trashedList)
             _uiState.update {
                 it.copy(trashedPhotos = trashedList, trashedEntries = trashedEntries)

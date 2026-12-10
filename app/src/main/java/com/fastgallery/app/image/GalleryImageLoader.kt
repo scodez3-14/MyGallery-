@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.drawable.BitmapDrawable
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.CancellationSignal
@@ -31,7 +32,8 @@ import kotlin.math.roundToInt
 
 data class ThumbnailRequest(
     val uri: Uri,
-    val sizePx: Int
+    val sizePx: Int,
+    val isVideo: Boolean = false
 )
 
 fun thumbnailCacheKey(uri: Uri, sizePx: Int): String = "thumb:$uri:$sizePx"
@@ -85,7 +87,7 @@ private class ThumbnailFetcher(
         val targetPx = data.sizePx.coerceIn(64, 1024)
 
         val bitmap = loadFastThumbnail(targetPx)
-            ?: decodeDownsampled(targetPx)
+            ?: if (data.isVideo) decodeVideoFrame(targetPx) else decodeDownsampled(targetPx)
             ?: error("Unable to decode thumbnail for ${data.uri}")
 
         return DrawableResult(
@@ -118,6 +120,34 @@ private class ThumbnailFetcher(
             null
         } finally {
             handle?.dispose()
+        }
+    }
+
+    private suspend fun decodeVideoFrame(targetPx: Int): Bitmap? {
+        currentCoroutineContext().ensureActive()
+        val retriever = MediaMetadataRetriever()
+        return try {
+            if (data.uri.scheme == "file" && data.uri.path != null) {
+                retriever.setDataSource(data.uri.path)
+            } else {
+                retriever.setDataSource(context, data.uri)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                retriever.getScaledFrameAtTime(
+                    -1L,
+                    MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
+                    targetPx,
+                    targetPx
+                )
+            } else {
+                retriever.getFrameAtTime(-1L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            null
+        } finally {
+            runCatching { retriever.release() }
         }
     }
 

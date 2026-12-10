@@ -15,27 +15,47 @@ import androidx.core.content.ContextCompat
 @Immutable
 data class PermissionStatus(
     val hasMediaAccess: Boolean,
+    val hasImageAccess: Boolean,
+    val hasVideoAccess: Boolean,
     val isPartialAccess: Boolean,
     val canManageMedia: Boolean,
     val isDeviceSecure: Boolean
-)
+) {
+    val needsVideoPermission: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            hasImageAccess && !hasVideoAccess && !isPartialAccess
+}
 
 object PermissionHelper {
 
     fun checkStatus(context: Context): PermissionStatus {
-        val (hasAccess, isPartial) = when {
+        val hasImages: Boolean
+        val hasVideos: Boolean
+        val isPartial: Boolean
+
+        when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> {
-                val full = isGranted(context, Manifest.permission.READ_MEDIA_IMAGES)
-                val partial = !full && isGranted(context, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
-                (full || partial) to partial
+                val img = isGranted(context, Manifest.permission.READ_MEDIA_IMAGES)
+                val vid = isGranted(context, Manifest.permission.READ_MEDIA_VIDEO)
+                val partial = (!img && !vid) && isGranted(context, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
+                hasImages = img || partial
+                hasVideos = vid || partial
+                isPartial = partial
             }
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                isGranted(context, Manifest.permission.READ_MEDIA_IMAGES) to false
+                hasImages = isGranted(context, Manifest.permission.READ_MEDIA_IMAGES)
+                hasVideos = isGranted(context, Manifest.permission.READ_MEDIA_VIDEO)
+                isPartial = false
             }
             else -> {
-                isGranted(context, Manifest.permission.READ_EXTERNAL_STORAGE) to false
+                val storage = isGranted(context, Manifest.permission.READ_EXTERNAL_STORAGE)
+                hasImages = storage
+                hasVideos = storage
+                isPartial = false
             }
         }
+
+        val hasAccess = hasImages || hasVideos || isPartial
 
         val canManageMedia = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             MediaStore.canManageMedia(context)
@@ -48,6 +68,8 @@ object PermissionHelper {
 
         return PermissionStatus(
             hasMediaAccess = hasAccess,
+            hasImageAccess = hasImages,
+            hasVideoAccess = hasVideos,
             isPartialAccess = isPartial,
             canManageMedia = canManageMedia,
             isDeviceSecure = isDeviceSecure
@@ -58,10 +80,12 @@ object PermissionHelper {
         return when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> arrayOf(
                 Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO,
                 Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
             )
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(
-                Manifest.permission.READ_MEDIA_IMAGES
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO
             )
             else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
         }

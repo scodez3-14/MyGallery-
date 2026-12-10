@@ -102,6 +102,7 @@ fun GalleryRootScreen(
     if (!state.hasPermission) {
         PermissionOnboardingScreen(
             hasMediaAccess = state.hasPermission,
+            hasVideoAccess = state.hasVideoAccess,
             isPartialAccess = state.isPartialAccess,
             canManageMedia = state.canManageMedia,
             isDeviceSecure = state.isDeviceSecure,
@@ -153,8 +154,9 @@ fun GalleryRootScreen(
     val topBarHeight = 58.dp
     val bottomBarSpace = if (!inSubScreen) 84.dp else 16.dp
 
+    val hasAccessBanner = state.isPartialAccess || state.needsVideoPermission
     val gridContentPadding = PaddingValues(
-        top = statusTop + topBarHeight + if (state.isPartialAccess) 40.dp else 0.dp,
+        top = statusTop + topBarHeight + if (hasAccessBanner) 40.dp else 0.dp,
         bottom = navBottom + bottomBarSpace
     )
 
@@ -345,7 +347,17 @@ fun GalleryRootScreen(
             )
 
             if (state.isPartialAccess) {
-                PartialAccessBar(onManageAccess = onRequestPermission)
+                AccessBanner(
+                    message = "Showing selected media",
+                    actionLabel = "Manage",
+                    onAction = onRequestPermission
+                )
+            } else if (state.needsVideoPermission) {
+                AccessBanner(
+                    message = "Video access not granted",
+                    actionLabel = "Allow",
+                    onAction = onRequestPermission
+                )
             }
         }
 
@@ -391,6 +403,7 @@ fun GalleryRootScreen(
             ) {
                 PermissionsSheetContent(
                     hasMediaAccess = state.hasPermission,
+                    hasVideoAccess = state.hasVideoAccess,
                     isPartialAccess = state.isPartialAccess,
                     canManageMedia = state.canManageMedia,
                     isDeviceSecure = state.isDeviceSecure,
@@ -495,7 +508,11 @@ private fun TopHeaderBar(
 }
 
 @Composable
-private fun PartialAccessBar(onManageAccess: () -> Unit) {
+private fun AccessBanner(
+    message: String,
+    actionLabel: String,
+    onAction: () -> Unit
+) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
@@ -509,18 +526,18 @@ private fun PartialAccessBar(onManageAccess: () -> Unit) {
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
         ) {
             Text(
-                text = "Showing selected photos",
+                text = message,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp
             )
             Text(
-                text = "Manage",
+                text = actionLabel,
                 color = MaterialTheme.colorScheme.primary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(onClick = onManageAccess)
+                    .clickable(onClick = onAction)
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }

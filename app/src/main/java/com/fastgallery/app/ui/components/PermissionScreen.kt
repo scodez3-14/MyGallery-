@@ -49,6 +49,7 @@ import com.fastgallery.app.data.PermissionHelper
 @Composable
 fun PermissionOnboardingScreen(
     hasMediaAccess: Boolean,
+    hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
     isDeviceSecure: Boolean,
@@ -93,7 +94,7 @@ fun PermissionOnboardingScreen(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Grant photo access to load your library. Optional permissions can be configured anytime.",
+            text = "Grant photo & video access to load your library. Optional permissions can be configured anytime.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 14.sp,
             lineHeight = 20.sp
@@ -103,6 +104,7 @@ fun PermissionOnboardingScreen(
 
         PermissionsItemsList(
             hasMediaAccess = hasMediaAccess,
+            hasVideoAccess = hasVideoAccess,
             isPartialAccess = isPartialAccess,
             canManageMedia = canManageMedia,
             isDeviceSecure = isDeviceSecure,
@@ -120,7 +122,7 @@ fun PermissionOnboardingScreen(
                 .height(50.dp)
         ) {
             Text(
-                text = "Allow Photo Access",
+                text = "Allow Media Access",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -147,6 +149,7 @@ fun PermissionOnboardingScreen(
 @Composable
 fun PermissionsSheetContent(
     hasMediaAccess: Boolean,
+    hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
     isDeviceSecure: Boolean,
@@ -175,6 +178,7 @@ fun PermissionsSheetContent(
 
         PermissionsItemsList(
             hasMediaAccess = hasMediaAccess,
+            hasVideoAccess = hasVideoAccess,
             isPartialAccess = isPartialAccess,
             canManageMedia = canManageMedia,
             isDeviceSecure = isDeviceSecure,
@@ -186,6 +190,7 @@ fun PermissionsSheetContent(
 @Composable
 private fun PermissionsItemsList(
     hasMediaAccess: Boolean,
+    hasVideoAccess: Boolean,
     isPartialAccess: Boolean,
     canManageMedia: Boolean,
     isDeviceSecure: Boolean,
@@ -196,14 +201,15 @@ private fun PermissionsItemsList(
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         PermissionRowCard(
             icon = GalleryIcons.Photos,
-            title = "Photos & Media",
-            description = "Required to browse your photos, albums, and favorites.",
+            title = "Photos & Videos",
+            description = "Required to browse your photos, videos, albums, and favorites.",
             statusText = when {
                 !hasMediaAccess -> "Required"
                 isPartialAccess -> "Selected only"
+                !hasVideoAccess -> "Photos only"
                 else -> "Granted"
             },
-            isGranted = hasMediaAccess && !isPartialAccess,
+            isGranted = hasMediaAccess && hasVideoAccess && !isPartialAccess,
             onClick = {
                 if (isPartialAccess) {
                     PermissionHelper.openAppSettings(context)

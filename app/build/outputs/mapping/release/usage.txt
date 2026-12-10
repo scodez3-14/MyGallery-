@@ -1974,8 +1974,6 @@ androidx.compose.foundation.FocusedBoundsObserverNode:
     public final void setOnPositioned(kotlin.jvm.functions.Function1)
 androidx.compose.foundation.HoverableElement:
     public void inspectableProperties(androidx.compose.ui.platform.InspectorInfo)
-androidx.compose.foundation.HoverableKt:
-    public static synthetic androidx.compose.ui.Modifier hoverable$default(androidx.compose.ui.Modifier,androidx.compose.foundation.interaction.MutableInteractionSource,boolean,int,java.lang.Object)
 androidx.compose.foundation.ImageKt$Image$$inlined$Layout$1
 androidx.compose.foundation.ImageKt$Image$1$1
 androidx.compose.foundation.ImageKt$Image$1
@@ -2034,9 +2032,7 @@ androidx.compose.foundation.PlatformMagnifierFactoryApi29Impl
 androidx.compose.foundation.PreferKeepClearElement
 androidx.compose.foundation.PreferKeepClearNode
 androidx.compose.foundation.PreferKeepClear_androidKt
-androidx.compose.foundation.ProgressSemanticsKt$progressSemantics$1
 androidx.compose.foundation.ProgressSemanticsKt:
-    public static final androidx.compose.ui.Modifier progressSemantics(androidx.compose.ui.Modifier,float,kotlin.ranges.ClosedFloatingPointRange,int)
     public static synthetic androidx.compose.ui.Modifier progressSemantics$default(androidx.compose.ui.Modifier,float,kotlin.ranges.ClosedFloatingPointRange,int,int,java.lang.Object)
 androidx.compose.foundation.R$string
 androidx.compose.foundation.R
@@ -2849,7 +2845,6 @@ androidx.compose.foundation.layout.SizeKt$requiredHeight-3ABfNKs$$inlined$debugI
 androidx.compose.foundation.layout.SizeKt$requiredHeightIn-VpY3zN4$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$requiredSize-3ABfNKs$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$requiredSize-VpY3zN4$$inlined$debugInspectorInfo$1
-androidx.compose.foundation.layout.SizeKt$requiredSizeIn-qDBjuR0$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$requiredWidth-3ABfNKs$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$requiredWidthIn-VpY3zN4$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$sizeIn-qDBjuR0$$inlined$debugInspectorInfo$1
@@ -2863,12 +2858,9 @@ androidx.compose.foundation.layout.SizeKt:
     public static final androidx.compose.ui.Modifier requiredSize-3ABfNKs(androidx.compose.ui.Modifier,float)
     public static final androidx.compose.ui.Modifier requiredSize-6HolHcs(androidx.compose.ui.Modifier,long)
     public static final androidx.compose.ui.Modifier requiredSize-VpY3zN4(androidx.compose.ui.Modifier,float,float)
-    public static final androidx.compose.ui.Modifier requiredSizeIn-qDBjuR0(androidx.compose.ui.Modifier,float,float,float,float)
-    public static synthetic androidx.compose.ui.Modifier requiredSizeIn-qDBjuR0$default(androidx.compose.ui.Modifier,float,float,float,float,int,java.lang.Object)
     public static final androidx.compose.ui.Modifier requiredWidth-3ABfNKs(androidx.compose.ui.Modifier,float)
     public static final androidx.compose.ui.Modifier requiredWidthIn-VpY3zN4(androidx.compose.ui.Modifier,float,float)
     public static synthetic androidx.compose.ui.Modifier requiredWidthIn-VpY3zN4$default(androidx.compose.ui.Modifier,float,float,int,java.lang.Object)
-    public static final androidx.compose.ui.Modifier size-6HolHcs(androidx.compose.ui.Modifier,long)
     public static final androidx.compose.ui.Modifier sizeIn-qDBjuR0(androidx.compose.ui.Modifier,float,float,float,float)
     public static synthetic androidx.compose.ui.Modifier sizeIn-qDBjuR0$default(androidx.compose.ui.Modifier,float,float,float,float,int,java.lang.Object)
     public static final androidx.compose.ui.Modifier wrapContentHeight(androidx.compose.ui.Modifier,androidx.compose.ui.Alignment$Vertical,boolean)
@@ -4831,7 +4823,6 @@ androidx.compose.material.icons.rounded.NotificationsKt
 androidx.compose.material.icons.rounded.PersonKt
 androidx.compose.material.icons.rounded.PhoneKt
 androidx.compose.material.icons.rounded.PlaceKt
-androidx.compose.material.icons.rounded.PlayArrowKt
 androidx.compose.material.icons.rounded.RefreshKt
 androidx.compose.material.icons.rounded.SearchKt
 androidx.compose.material.icons.rounded.SendKt
@@ -5284,7 +5275,6 @@ androidx.compose.material3.ColorScheme:
     private androidx.compose.material3.RadioButtonColors defaultRadioButtonColorsCached
     private androidx.compose.material3.RichTooltipColors defaultRichTooltipColorsCached
     private androidx.compose.material3.SegmentedButtonColors defaultSegmentedButtonColorsCached
-    private androidx.compose.material3.SliderColors defaultSliderColorsCached
     private androidx.compose.material3.ChipColors defaultSuggestionChipColorsCached
     private androidx.compose.material3.SwitchColors defaultSwitchColorsCached
     private androidx.compose.material3.ButtonColors defaultTextButtonColorsCached
@@ -5326,7 +5316,6 @@ androidx.compose.material3.ColorScheme:
     public static synthetic void getDefaultRichTooltipColorsCached$material3_release$annotations()
     public final androidx.compose.material3.SegmentedButtonColors getDefaultSegmentedButtonColorsCached$material3_release()
     public static synthetic void getDefaultSegmentedButtonColorsCached$material3_release$annotations()
-    public final androidx.compose.material3.SliderColors getDefaultSliderColorsCached$material3_release()
     public final androidx.compose.material3.ChipColors getDefaultSuggestionChipColorsCached$material3_release()
     public final androidx.compose.material3.SwitchColors getDefaultSwitchColorsCached$material3_release()
     public final androidx.compose.material3.ButtonColors getDefaultTextButtonColorsCached$material3_release()
@@ -5358,7 +5347,6 @@ androidx.compose.material3.ColorScheme:
     public final void setDefaultRadioButtonColorsCached$material3_release(androidx.compose.material3.RadioButtonColors)
     public final void setDefaultRichTooltipColorsCached$material3_release(androidx.compose.material3.RichTooltipColors)
     public final void setDefaultSegmentedButtonColorsCached$material3_release(androidx.compose.material3.SegmentedButtonColors)
-    public final void setDefaultSliderColorsCached$material3_release(androidx.compose.material3.SliderColors)
     public final void setDefaultSuggestionChipColorsCached$material3_release(androidx.compose.material3.ChipColors)
     public final void setDefaultSwitchColorsCached$material3_release(androidx.compose.material3.SwitchColors)
     public final void setDefaultTextButtonColorsCached$material3_release(androidx.compose.material3.ButtonColors)
@@ -6187,18 +6175,27 @@ androidx.compose.material3.SheetState:
     public final java.lang.Object snapTo$material3_release(androidx.compose.material3.SheetValue,kotlin.coroutines.Continuation)
 androidx.compose.material3.SingleChoiceSegmentedButtonRowScope
 androidx.compose.material3.SingleChoiceSegmentedButtonScopeWrapper
-androidx.compose.material3.SliderColors
-androidx.compose.material3.SliderComponents
-androidx.compose.material3.SliderDefaults$Thumb$1$1$1
-androidx.compose.material3.SliderDefaults$Thumb$1$1
-androidx.compose.material3.SliderDefaults$Thumb$2
+androidx.compose.material3.SliderColors:
+    public static final int $stable
+    public static synthetic androidx.compose.material3.SliderColors copy--K518z4$default(androidx.compose.material3.SliderColors,long,long,long,long,long,long,long,long,long,long,int,java.lang.Object)
+    public final long getActiveTickColor-0d7_KjU()
+    public final long getActiveTrackColor-0d7_KjU()
+    public final long getDisabledActiveTickColor-0d7_KjU()
+    public final long getDisabledActiveTrackColor-0d7_KjU()
+    public final long getDisabledInactiveTickColor-0d7_KjU()
+    public final long getDisabledInactiveTrackColor-0d7_KjU()
+    public final long getDisabledThumbColor-0d7_KjU()
+    public final long getInactiveTickColor-0d7_KjU()
+    public final long getInactiveTrackColor-0d7_KjU()
+    public final long getThumbColor-0d7_KjU()
 androidx.compose.material3.SliderDefaults$Track$1$1
 androidx.compose.material3.SliderDefaults$Track$2
-androidx.compose.material3.SliderDefaults$Track$3$1
-androidx.compose.material3.SliderDefaults$Track$4
 androidx.compose.material3.SliderDefaults$Track$5$1
 androidx.compose.material3.SliderDefaults$Track$6
-androidx.compose.material3.SliderDefaults
+androidx.compose.material3.SliderDefaults:
+    public static final int $stable
+    public final void Track(androidx.compose.material3.RangeSliderState,androidx.compose.ui.Modifier,androidx.compose.material3.SliderColors,boolean,androidx.compose.runtime.Composer,int,int)
+    public final void Track(androidx.compose.material3.SliderPositions,androidx.compose.ui.Modifier,androidx.compose.material3.SliderColors,boolean,androidx.compose.runtime.Composer,int,int)
 androidx.compose.material3.SliderKt$RangeSlider$10$1
 androidx.compose.material3.SliderKt$RangeSlider$11
 androidx.compose.material3.SliderKt$RangeSlider$14
@@ -6217,19 +6214,6 @@ androidx.compose.material3.SliderKt$RangeSliderImpl$1$3$1
 androidx.compose.material3.SliderKt$RangeSliderImpl$2$1$1
 androidx.compose.material3.SliderKt$RangeSliderImpl$2$1
 androidx.compose.material3.SliderKt$RangeSliderImpl$3
-androidx.compose.material3.SliderKt$Slider$10
-androidx.compose.material3.SliderKt$Slider$11
-androidx.compose.material3.SliderKt$Slider$13
-androidx.compose.material3.SliderKt$Slider$2
-androidx.compose.material3.SliderKt$Slider$3
-androidx.compose.material3.SliderKt$Slider$4
-androidx.compose.material3.SliderKt$Slider$6
-androidx.compose.material3.SliderKt$Slider$7
-androidx.compose.material3.SliderKt$Slider$8
-androidx.compose.material3.SliderKt$SliderImpl$2$1$1
-androidx.compose.material3.SliderKt$SliderImpl$2$1
-androidx.compose.material3.SliderKt$SliderImpl$3
-androidx.compose.material3.SliderKt$SliderImpl$drag$1$1
 androidx.compose.material3.SliderKt$awaitSlop$1
 androidx.compose.material3.SliderKt$awaitSlop$postPointerSlop$1
 androidx.compose.material3.SliderKt$rangeSliderEndThumbSemantics$1$1
@@ -6241,19 +6225,31 @@ androidx.compose.material3.SliderKt$rangeSliderPressDragModifier$1$1
 androidx.compose.material3.SliderKt$rangeSliderPressDragModifier$1
 androidx.compose.material3.SliderKt$rangeSliderStartThumbSemantics$1$1
 androidx.compose.material3.SliderKt$rangeSliderStartThumbSemantics$1
-androidx.compose.material3.SliderKt$sliderSemantics$1$1
-androidx.compose.material3.SliderKt$sliderSemantics$1
-androidx.compose.material3.SliderKt$sliderTapModifier$1$1
-androidx.compose.material3.SliderKt$sliderTapModifier$1$2
-androidx.compose.material3.SliderKt$sliderTapModifier$1
-androidx.compose.material3.SliderKt
+androidx.compose.material3.SliderKt:
+    public static final void RangeSlider(androidx.compose.material3.RangeSliderState,androidx.compose.ui.Modifier,boolean,androidx.compose.material3.SliderColors,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,androidx.compose.runtime.Composer,int,int)
+    public static final void RangeSlider(kotlin.ranges.ClosedFloatingPointRange,kotlin.jvm.functions.Function1,androidx.compose.ui.Modifier,boolean,kotlin.ranges.ClosedFloatingPointRange,int,kotlin.jvm.functions.Function0,androidx.compose.material3.SliderColors,androidx.compose.runtime.Composer,int,int)
+    public static final void RangeSlider(kotlin.ranges.ClosedFloatingPointRange,kotlin.jvm.functions.Function1,androidx.compose.ui.Modifier,boolean,kotlin.ranges.ClosedFloatingPointRange,kotlin.jvm.functions.Function0,androidx.compose.material3.SliderColors,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,int,androidx.compose.runtime.Composer,int,int,int)
+    private static final void RangeSliderImpl(androidx.compose.ui.Modifier,androidx.compose.material3.RangeSliderState,boolean,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,androidx.compose.runtime.Composer,int)
+    public static final long SliderRange(float,float)
+    public static final long SliderRange(kotlin.ranges.ClosedFloatingPointRange)
+    public static final synthetic void access$RangeSliderImpl(androidx.compose.ui.Modifier,androidx.compose.material3.RangeSliderState,boolean,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,kotlin.jvm.functions.Function3,androidx.compose.runtime.Composer,int)
+    public static final synthetic java.lang.Object access$awaitSlop-8vUncbI(androidx.compose.ui.input.pointer.AwaitPointerEventScope,long,int,kotlin.coroutines.Continuation)
+    public static final synthetic long access$scale-ziovWd0(float,float,long,float,float)
+    private static final java.lang.Object awaitSlop-8vUncbI(androidx.compose.ui.input.pointer.AwaitPointerEventScope,long,int,kotlin.coroutines.Continuation)
+    public static final float getThumbWidth()
+    public static final boolean isSpecified-If1S1O4(long)
+    public static synthetic void isSpecified-If1S1O4$annotations(long)
+    private static final androidx.compose.ui.Modifier rangeSliderEndThumbSemantics(androidx.compose.ui.Modifier,androidx.compose.material3.RangeSliderState,boolean)
+    private static final androidx.compose.ui.Modifier rangeSliderPressDragModifier(androidx.compose.ui.Modifier,androidx.compose.material3.RangeSliderState,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.interaction.MutableInteractionSource,boolean)
+    private static final androidx.compose.ui.Modifier rangeSliderStartThumbSemantics(androidx.compose.ui.Modifier,androidx.compose.material3.RangeSliderState,boolean)
+    private static final long scale-ziovWd0(float,float,long,float,float)
 androidx.compose.material3.SliderPositions
 androidx.compose.material3.SliderRange$Companion
 androidx.compose.material3.SliderRange
-androidx.compose.material3.SliderState$drag$2
-androidx.compose.material3.SliderState$dragScope$1
-androidx.compose.material3.SliderState$gestureEndAction$1
-androidx.compose.material3.SliderState
+androidx.compose.material3.SliderState:
+    public static final int $stable
+    public void <init>()
+    public synthetic void <init>(float,int,kotlin.jvm.functions.Function0,kotlin.ranges.ClosedFloatingPointRange,int,kotlin.jvm.internal.DefaultConstructorMarker)
 androidx.compose.material3.SnackbarData
 androidx.compose.material3.SnackbarDefaults
 androidx.compose.material3.SnackbarDuration
@@ -7024,7 +7020,31 @@ androidx.compose.material3.tokens.SheetBottomTokens:
     public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getDockedContainerSurfaceTintLayerColor()
     public final androidx.compose.material3.tokens.ShapeKeyTokens getDockedMinimizedContainerShape()
     public final float getDockedStandardContainerElevation-D9Ej5fM()
-androidx.compose.material3.tokens.SliderTokens
+androidx.compose.material3.tokens.SliderTokens:
+    public static final int $stable
+    public static final float DisabledActiveTrackOpacity
+    public static final float DisabledHandleOpacity
+    public static final float DisabledInactiveTrackOpacity
+    public static final float TickMarksActiveContainerOpacity
+    public static final float TickMarksDisabledContainerOpacity
+    public static final float TickMarksInactiveContainerOpacity
+    public final float getActiveTrackHeight-D9Ej5fM()
+    public final androidx.compose.material3.tokens.ShapeKeyTokens getActiveTrackShape()
+    public final float getDisabledHandleElevation-D9Ej5fM()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getFocusHandleColor()
+    public final float getHandleElevation-D9Ej5fM()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getHoverHandleColor()
+    public final androidx.compose.material3.tokens.ShapeKeyTokens getInactiveTrackShape()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getLabelContainerColor()
+    public final float getLabelContainerElevation-D9Ej5fM()
+    public final float getLabelContainerHeight-D9Ej5fM()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getLabelTextColor()
+    public final androidx.compose.material3.tokens.TypographyKeyTokens getLabelTextFont()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getOverlapHandleOutlineColor()
+    public final float getOverlapHandleOutlineWidth-D9Ej5fM()
+    public final androidx.compose.material3.tokens.ColorSchemeKeyTokens getPressedHandleColor()
+    public final androidx.compose.material3.tokens.ShapeKeyTokens getTickMarksContainerShape()
+    public final float getTrackElevation-D9Ej5fM()
 androidx.compose.material3.tokens.SnackbarTokens
 androidx.compose.material3.tokens.StateTokens
 androidx.compose.material3.tokens.SuggestionChipTokens
@@ -7132,7 +7152,6 @@ androidx.compose.runtime.Composer:
     public abstract void insertMovableContentReferences(java.util.List)
     public abstract java.lang.Object joinKey(java.lang.Object,java.lang.Object)
     public abstract void skipCurrentGroup()
-    public abstract void startNode()
 androidx.compose.runtime.ComposerImpl$CompositionContextImpl:
     public final java.util.Set getInspectionTables()
     public kotlin.coroutines.CoroutineContext getRecomposeCoroutineContext$runtime_release()
@@ -7168,7 +7187,6 @@ androidx.compose.runtime.ComposerImpl:
     public final int parentKey$runtime_release()
     public final void setDeferredChanges$runtime_release(androidx.compose.runtime.changelist.ChangeList)
     public final void setInsertTable$runtime_release(androidx.compose.runtime.SlotTable)
-    public void startNode()
     public final void verifyConsistent$runtime_release()
     private final java.lang.Object withReader(androidx.compose.runtime.SlotReader,kotlin.jvm.functions.Function0)
 androidx.compose.runtime.ComposerKt:
@@ -8552,10 +8570,8 @@ androidx.compose.runtime.snapshots.SnapshotStateMap:
     private final java.lang.Object withCurrent(kotlin.jvm.functions.Function1)
     private final java.lang.Object writable(kotlin.jvm.functions.Function1)
 androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap:
-    public final void clearScopeObservations(java.lang.Object)
     public final androidx.compose.runtime.DerivedStateObserver getDerivedStateObserver()
 androidx.compose.runtime.snapshots.SnapshotStateObserver:
-    public final void clear(java.lang.Object)
     private final void forEachScopeMap(kotlin.jvm.functions.Function1)
     public final void notifyChanges(java.util.Set,androidx.compose.runtime.snapshots.Snapshot)
     private final void removeScopeMapIf(kotlin.jvm.functions.Function1)
@@ -8877,9 +8893,9 @@ androidx.compose.ui.draw.PainterNode:
     public int minIntrinsicWidth(androidx.compose.ui.layout.IntrinsicMeasureScope,androidx.compose.ui.layout.IntrinsicMeasurable,int)
 androidx.compose.ui.draw.RotateKt
 androidx.compose.ui.draw.ScaleKt
-androidx.compose.ui.draw.ShadowKt$shadow$2$1
-androidx.compose.ui.draw.ShadowKt$shadow-s4CzXII$$inlined$debugInspectorInfo$1
-androidx.compose.ui.draw.ShadowKt
+androidx.compose.ui.draw.ShadowKt:
+    public static final synthetic androidx.compose.ui.Modifier shadow-ziNgDLE(androidx.compose.ui.Modifier,float,androidx.compose.ui.graphics.Shape,boolean)
+    public static synthetic androidx.compose.ui.Modifier shadow-ziNgDLE$default(androidx.compose.ui.Modifier,float,androidx.compose.ui.graphics.Shape,boolean,int,java.lang.Object)
 androidx.compose.ui.focus.FocusChangedElement
 androidx.compose.ui.focus.FocusChangedModifierKt
 androidx.compose.ui.focus.FocusChangedNode
@@ -9083,7 +9099,6 @@ androidx.compose.ui.geometry.OffsetKt:
     public static synthetic void isSpecified-k-4lQ0M$annotations(long)
     public static final boolean isUnspecified-k-4lQ0M(long)
     public static synthetic void isUnspecified-k-4lQ0M$annotations(long)
-    public static final long lerp-Wko1d7g(long,long,float)
     public static final long takeOrElse-3MmeM6k(long,kotlin.jvm.functions.Function0)
 androidx.compose.ui.geometry.R
 androidx.compose.ui.geometry.Rect$Companion:
@@ -10984,7 +10999,6 @@ androidx.compose.ui.input.nestedscroll.NestedScrollConnection:
     public static synthetic long access$onPostScroll-DzOQY0M$jd(androidx.compose.ui.input.nestedscroll.NestedScrollConnection,long,long,int)
     public static synthetic java.lang.Object access$onPreFling-QWom1Mo$jd(androidx.compose.ui.input.nestedscroll.NestedScrollConnection,long,kotlin.coroutines.Continuation)
     public static synthetic long access$onPreScroll-OzD1aCk$jd(androidx.compose.ui.input.nestedscroll.NestedScrollConnection,long,int)
-    public static synthetic java.lang.Object onPostFling-RZ2iAVY$suspendImpl(androidx.compose.ui.input.nestedscroll.NestedScrollConnection,long,long,kotlin.coroutines.Continuation)
 androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher:
     public final kotlin.jvm.functions.Function0 getCalculateNestedScrollScope$ui_release()
 androidx.compose.ui.input.nestedscroll.NestedScrollElement:
@@ -11051,7 +11065,6 @@ androidx.compose.ui.input.pointer.HitPathTracker:
     public final androidx.compose.ui.input.pointer.NodeParent getRoot$ui_release()
 androidx.compose.ui.input.pointer.InternalPointerEvent:
     public final androidx.compose.ui.input.pointer.PointerInputEvent getPointerInputEvent()
-    public final void setSuppressMovementConsumption(boolean)
 androidx.compose.ui.input.pointer.MotionEventAdapter:
     public final android.util.SparseLongArray getMotionEventToComposePointerIdMap$ui_release()
     public static synthetic void getMotionEventToComposePointerIdMap$ui_release$annotations()
@@ -11073,7 +11086,6 @@ androidx.compose.ui.input.pointer.PointerButtons:
 androidx.compose.ui.input.pointer.PointerEvent:
     public final java.util.List component1()
     public final androidx.compose.ui.input.pointer.PointerEvent copy(java.util.List,android.view.MotionEvent)
-    public final androidx.compose.ui.input.pointer.InternalPointerEvent getInternalPointerEvent$ui_release()
     public final int getKeyboardModifiers-k7X9c1A()
 androidx.compose.ui.input.pointer.PointerEventKt:
     public static final boolean anyChangeConsumed(androidx.compose.ui.input.pointer.PointerInputChange)
@@ -11184,12 +11196,7 @@ androidx.compose.ui.input.pointer.PointerInputEventProcessor:
     public final androidx.compose.ui.node.LayoutNode getRoot()
     public static synthetic int process-BIzXfog$default(androidx.compose.ui.input.pointer.PointerInputEventProcessor,androidx.compose.ui.input.pointer.PointerInputEvent,androidx.compose.ui.input.pointer.PositionCalculator,boolean,int,java.lang.Object)
 androidx.compose.ui.input.pointer.PointerInputFilter:
-    public static final int $stable
     private boolean isAttached
-    private androidx.compose.ui.layout.LayoutCoordinates layoutCoordinates
-    static void <clinit>()
-    public void <init>()
-    public final androidx.compose.ui.layout.LayoutCoordinates getLayoutCoordinates$ui_release()
     public static synthetic void getShareWithSiblings$annotations()
     public final long getSize-YbymL2g()
     public final boolean isAttached$ui_release()
@@ -11223,19 +11230,19 @@ androidx.compose.ui.input.pointer.PointerInputScope:
     public boolean getInterceptOutOfBoundsChildEvents()
     public void setInterceptOutOfBoundsChildEvents(boolean)
 androidx.compose.ui.input.pointer.PointerInputTestUtilKt
-androidx.compose.ui.input.pointer.PointerInteropFilter$DispatchToViewState
-androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$dispatchToView$2
-androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$dispatchToView$3
-androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$onCancel$1
-androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1
-androidx.compose.ui.input.pointer.PointerInteropFilter
+androidx.compose.ui.input.pointer.PointerInteropFilter:
+    public static final int $stable
+    public final androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent getRequestDisallowInterceptTouchEvent()
 androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$motionEventSpy$1$1
 androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$motionEventSpy$1
 androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$$inlined$debugInspectorInfo$1
 androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$2
-androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$3
-androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt
-androidx.compose.ui.input.pointer.PointerInteropUtils_androidKt
+androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt:
+    public static final androidx.compose.ui.Modifier motionEventSpy(androidx.compose.ui.Modifier,kotlin.jvm.functions.Function1)
+    public static final androidx.compose.ui.Modifier pointerInteropFilter(androidx.compose.ui.Modifier,androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent,kotlin.jvm.functions.Function1)
+    public static synthetic androidx.compose.ui.Modifier pointerInteropFilter$default(androidx.compose.ui.Modifier,androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent,kotlin.jvm.functions.Function1,int,java.lang.Object)
+androidx.compose.ui.input.pointer.PointerInteropUtils_androidKt:
+    public static synthetic void emptyCancelMotionEventScope$default(long,kotlin.jvm.functions.Function1,int,java.lang.Object)
 androidx.compose.ui.input.pointer.PointerKeyboardModifiers:
     public static final boolean equals-impl0(int,int)
 androidx.compose.ui.input.pointer.PointerType:
@@ -11259,7 +11266,8 @@ androidx.compose.ui.input.pointer.ProcessResult:
     public java.lang.String toString()
     public static java.lang.String toString-impl(int)
     public final synthetic int unbox-impl()
-androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent
+androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent:
+    public final androidx.compose.ui.input.pointer.PointerInteropFilter getPointerInteropFilter$ui_release()
 androidx.compose.ui.input.pointer.SuspendPointerInputElement:
     public static final int $stable
     public final java.lang.Object getKey1()
@@ -11434,10 +11442,11 @@ androidx.compose.ui.layout.LayoutElement:
     public static synthetic androidx.compose.ui.layout.LayoutElement copy$default(androidx.compose.ui.layout.LayoutElement,kotlin.jvm.functions.Function3,int,java.lang.Object)
     public final kotlin.jvm.functions.Function3 getMeasure()
     public void inspectableProperties(androidx.compose.ui.platform.InspectorInfo)
-androidx.compose.ui.layout.LayoutIdElement
-androidx.compose.ui.layout.LayoutIdKt
-androidx.compose.ui.layout.LayoutIdModifier
-androidx.compose.ui.layout.LayoutIdParentData
+androidx.compose.ui.layout.LayoutIdElement:
+    private final java.lang.Object component1()
+    public final androidx.compose.ui.layout.LayoutIdElement copy(java.lang.Object)
+    public static synthetic androidx.compose.ui.layout.LayoutIdElement copy$default(androidx.compose.ui.layout.LayoutIdElement,java.lang.Object,int,java.lang.Object)
+    public void inspectableProperties(androidx.compose.ui.platform.InspectorInfo)
 androidx.compose.ui.layout.LayoutInfo:
     public abstract androidx.compose.ui.unit.Density getDensity()
     public abstract int getHeight()
@@ -11550,7 +11559,9 @@ androidx.compose.ui.layout.ModifierInfo
 androidx.compose.ui.layout.MultiContentMeasurePolicy
 androidx.compose.ui.layout.MultiContentMeasurePolicyKt$createMeasurePolicy$1$1
 androidx.compose.ui.layout.MultiContentMeasurePolicyKt
-androidx.compose.ui.layout.OnGloballyPositionedElement
+androidx.compose.ui.layout.OnGloballyPositionedElement:
+    public final kotlin.jvm.functions.Function1 getOnGloballyPositioned()
+    public void inspectableProperties(androidx.compose.ui.platform.InspectorInfo)
 androidx.compose.ui.layout.OnGloballyPositionedModifier$DefaultImpls
 androidx.compose.ui.layout.OnGloballyPositionedModifier:
     public static synthetic boolean access$all$jd(androidx.compose.ui.layout.OnGloballyPositionedModifier,kotlin.jvm.functions.Function1)
@@ -11558,8 +11569,8 @@ androidx.compose.ui.layout.OnGloballyPositionedModifier:
     public static synthetic java.lang.Object access$foldIn$jd(androidx.compose.ui.layout.OnGloballyPositionedModifier,java.lang.Object,kotlin.jvm.functions.Function2)
     public static synthetic java.lang.Object access$foldOut$jd(androidx.compose.ui.layout.OnGloballyPositionedModifier,java.lang.Object,kotlin.jvm.functions.Function2)
     public static synthetic androidx.compose.ui.Modifier access$then$jd(androidx.compose.ui.layout.OnGloballyPositionedModifier,androidx.compose.ui.Modifier)
-androidx.compose.ui.layout.OnGloballyPositionedModifierKt
-androidx.compose.ui.layout.OnGloballyPositionedNode
+androidx.compose.ui.layout.OnGloballyPositionedNode:
+    public final kotlin.jvm.functions.Function1 getCallback()
 androidx.compose.ui.layout.OnPlacedElement
 androidx.compose.ui.layout.OnPlacedModifier$DefaultImpls
 androidx.compose.ui.layout.OnPlacedModifier:
@@ -11900,7 +11911,6 @@ androidx.compose.ui.node.LayoutNode:
     public static synthetic void getCompositeKeyHash$annotations()
     public final boolean getInnerLayerCoordinatorIsDirty$ui_release()
     public android.view.View getInteropView()
-    public final androidx.compose.ui.viewinterop.AndroidViewHolder getInteropViewFactoryHolder$ui_release()
     public final androidx.compose.ui.node.IntrinsicsPolicy getIntrinsicsPolicy$ui_release()
     public java.util.List getModifierInfo()
     public final kotlin.jvm.functions.Function1 getOnAttach$ui_release()
@@ -11911,10 +11921,7 @@ androidx.compose.ui.node.LayoutNode:
     public final void invalidateSubtree(boolean)
     public static synthetic void invalidateSubtree$default(androidx.compose.ui.node.LayoutNode,boolean,int,java.lang.Object)
     public final void setDepth$ui_release(int)
-    public final void setInteropViewFactoryHolder$ui_release(androidx.compose.ui.viewinterop.AndroidViewHolder)
     public final void setIntrinsicsUsageByParent$ui_release(androidx.compose.ui.node.LayoutNode$UsageByParent)
-    public final void setOnAttach$ui_release(kotlin.jvm.functions.Function1)
-    public final void setOnDetach$ui_release(kotlin.jvm.functions.Function1)
     public final void setVirtualLookaheadRoot$ui_release(boolean)
     private final boolean shouldInvalidateParentLayer()
 androidx.compose.ui.node.LayoutNodeAlignmentLines:
@@ -12103,8 +12110,6 @@ androidx.compose.ui.node.Owner:
     public static synthetic void getFontLoader$annotations()
     public abstract long getMeasureIteration()
     public abstract androidx.compose.ui.node.RootForTest getRootForTest()
-androidx.compose.ui.node.OwnerSnapshotObserver:
-    public final void clear$ui_release(java.lang.Object)
 androidx.compose.ui.node.PointerInputModifierNodeKt:
     public static final boolean isAttached(androidx.compose.ui.node.PointerInputModifierNode)
 androidx.compose.ui.node.Ref
@@ -12163,26 +12168,18 @@ androidx.compose.ui.platform.AndroidClipboardManager:
     public androidx.compose.ui.text.AnnotatedString getText()
     public void setText(androidx.compose.ui.text.AnnotatedString)
 androidx.compose.ui.platform.AndroidClipboardManager_androidKt
-androidx.compose.ui.platform.AndroidComposeView$addAndroidView$1$onInitializeAccessibilityNodeInfo$parentId$1
-androidx.compose.ui.platform.AndroidComposeView$addAndroidView$1
 androidx.compose.ui.platform.AndroidComposeView$pointerIconService$1:
     public androidx.compose.ui.input.pointer.PointerIcon getIcon()
-androidx.compose.ui.platform.AndroidComposeView$removeAndroidView$1
 androidx.compose.ui.platform.AndroidComposeView$textInputSession$1
 androidx.compose.ui.platform.AndroidComposeView$textInputSession$2
 androidx.compose.ui.platform.AndroidComposeView:
     private static final java.lang.String FocusTag
     private static final int MaximumLayerCacheSize
-    public static final synthetic void access$addExtraDataToAccessibilityNodeInfoHelper(androidx.compose.ui.platform.AndroidComposeView,int,android.view.accessibility.AccessibilityNodeInfo,java.lang.String)
-    public final void addAndroidView(androidx.compose.ui.viewinterop.AndroidViewHolder,androidx.compose.ui.node.LayoutNode)
-    private final void addExtraDataToAccessibilityNodeInfoHelper(int,android.view.accessibility.AccessibilityNodeInfo,java.lang.String)
     public long calculateLocalPosition-MK-Hz9U(long)
     private final int component1-VKZWuLQ(long)
     private final int component2-VKZWuLQ(long)
-    public final void drawAndroidView(androidx.compose.ui.viewinterop.AndroidViewHolder,android.graphics.Canvas)
     public boolean isLifecycleInResumedState()
     public void measureAndLayoutForTest()
-    public final void removeAndroidView(androidx.compose.ui.viewinterop.AndroidViewHolder)
     public boolean sendKeyEvent-ZmokQxo(android.view.KeyEvent)
     public java.lang.Object textInputSession(kotlin.jvm.functions.Function2,kotlin.coroutines.Continuation)
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat:
@@ -12202,12 +12199,8 @@ androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat:
     public static synthetic void getContentCaptureForceEnabledForTesting$ui_release$annotations()
     public final androidx.compose.ui.platform.coreshims.ContentCaptureSessionCompat getContentCaptureSession$ui_release()
     public static synthetic void getContentCaptureSession$ui_release$annotations()
-    public final java.lang.String getExtraDataTestTraversalAfterVal$ui_release()
-    public final java.lang.String getExtraDataTestTraversalBeforeVal$ui_release()
     public final int getHoveredVirtualViewId$ui_release()
     public static synthetic void getHoveredVirtualViewId$ui_release$annotations()
-    public final java.util.HashMap getIdToAfterMap$ui_release()
-    public final java.util.HashMap getIdToBeforeMap$ui_release()
     public final kotlin.jvm.functions.Function1 getOnSendAccessibilityEvent$ui_release()
     public static synthetic void getOnSendAccessibilityEvent$ui_release$annotations()
     private static synthetic void isEnabledForContentCapture$annotations()
@@ -12234,7 +12227,6 @@ androidx.compose.ui.platform.AndroidComposeView_androidKt:
     public static final void setPlatformTextInputServiceInterceptor(kotlin.jvm.functions.Function1)
 androidx.compose.ui.platform.AndroidCompositionLocals_androidKt:
     public static final androidx.compose.runtime.ProvidableCompositionLocal getLocalImageVectorCache()
-    public static final androidx.compose.runtime.ProvidableCompositionLocal getLocalSavedStateRegistryOwner()
 androidx.compose.ui.platform.AndroidFontResourceLoader:
     public android.graphics.Typeface load(androidx.compose.ui.text.font.Font)
     public synthetic bridge java.lang.Object load(androidx.compose.ui.text.font.Font)
@@ -12264,8 +12256,6 @@ androidx.compose.ui.platform.AndroidUiFrameClock:
     public void <init>(android.view.Choreographer)
 androidx.compose.ui.platform.AndroidUriHandler:
     public void openUri(java.lang.String)
-androidx.compose.ui.platform.AndroidViewsHandler:
-    public final void drawView(androidx.compose.ui.viewinterop.AndroidViewHolder,android.graphics.Canvas)
 androidx.compose.ui.platform.Api29Impl
 androidx.compose.ui.platform.ClipboardManager:
     public abstract androidx.compose.ui.text.AnnotatedString getText()
@@ -12473,7 +12463,10 @@ androidx.compose.ui.platform.ViewLayer:
 androidx.compose.ui.platform.ViewLayerContainer:
     public static final int $stable
 androidx.compose.ui.platform.ViewRootForInspector$DefaultImpls
-androidx.compose.ui.platform.ViewRootForInspector
+androidx.compose.ui.platform.ViewRootForInspector:
+    public static synthetic androidx.compose.ui.platform.AbstractComposeView access$getSubCompositionView$jd(androidx.compose.ui.platform.ViewRootForInspector)
+    public static synthetic android.view.View access$getViewRoot$jd(androidx.compose.ui.platform.ViewRootForInspector)
+    public android.view.View getViewRoot()
 androidx.compose.ui.platform.ViewRootForTest$Companion:
     public static synthetic void getOnViewCreatedCallback$annotations()
     public final void setOnViewCreatedCallback(kotlin.jvm.functions.Function1)
@@ -12777,8 +12770,6 @@ androidx.compose.ui.semantics.SemanticsPropertiesKt:
     public static final void setEditableText(androidx.compose.ui.semantics.SemanticsPropertyReceiver,androidx.compose.ui.text.AnnotatedString)
     public static final void setImeAction-4L7nppU(androidx.compose.ui.semantics.SemanticsPropertyReceiver,int)
     public static final void setLiveRegion-hR3wRGc(androidx.compose.ui.semantics.SemanticsPropertyReceiver,int)
-    public static final void setProgress(androidx.compose.ui.semantics.SemanticsPropertyReceiver,java.lang.String,kotlin.jvm.functions.Function1)
-    public static synthetic void setProgress$default(androidx.compose.ui.semantics.SemanticsPropertyReceiver,java.lang.String,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static final void setSelected(androidx.compose.ui.semantics.SemanticsPropertyReceiver,boolean)
     public static final void setSelection(androidx.compose.ui.semantics.SemanticsPropertyReceiver,java.lang.String,kotlin.jvm.functions.Function3)
     public static synthetic void setSelection$default(androidx.compose.ui.semantics.SemanticsPropertyReceiver,java.lang.String,kotlin.jvm.functions.Function3,int,java.lang.Object)
@@ -14133,8 +14124,6 @@ androidx.compose.ui.unit.Constraints:
     public static synthetic void getHasFixedWidth$annotations()
     public static synthetic void getValue$annotations()
     public static synthetic void isZero$annotations()
-androidx.compose.ui.unit.ConstraintsKt:
-    public static synthetic long offset-NN6Ew-U$default(long,int,int,int,java.lang.Object)
 androidx.compose.ui.unit.Density$DefaultImpls
 androidx.compose.ui.unit.Density:
     public static synthetic int access$roundToPx--R2X_6o$jd(androidx.compose.ui.unit.Density,long)
@@ -14406,138 +14395,30 @@ androidx.compose.ui.util.MathHelpersKt:
     public static final int lerp(int,int,float)
     public static final long lerp(long,long,float)
 androidx.compose.ui.util.R
-androidx.compose.ui.viewinterop.AndroidViewHolder$Companion$OnCommitAffectingUpdate$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$Companion
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$2
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$3
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$4
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$2
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$2
-androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$3
-androidx.compose.ui.viewinterop.AndroidViewHolder$onNestedFling$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$onNestedPreFling$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$release$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$reset$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$runInvalidate$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$runUpdate$1
-androidx.compose.ui.viewinterop.AndroidViewHolder$update$1
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5:
+    private final int intrinsicHeight(int)
+    private final int intrinsicWidth(int)
+    public int maxIntrinsicHeight(androidx.compose.ui.layout.IntrinsicMeasureScope,java.util.List,int)
+    public int maxIntrinsicWidth(androidx.compose.ui.layout.IntrinsicMeasureScope,java.util.List,int)
+    public int minIntrinsicHeight(androidx.compose.ui.layout.IntrinsicMeasureScope,java.util.List,int)
+    public int minIntrinsicWidth(androidx.compose.ui.layout.IntrinsicMeasureScope,java.util.List,int)
 androidx.compose.ui.viewinterop.AndroidViewHolder:
-    public static final int $stable
-    public static final androidx.compose.ui.viewinterop.AndroidViewHolder$Companion Companion
-    private static final kotlin.jvm.functions.Function1 OnCommitAffectingUpdate
-    private final int compositeKeyHash
-    private androidx.compose.ui.unit.Density density
-    private final androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher dispatcher
-    private boolean hasUpdateBlock
-    private boolean isDrawing
-    private int lastHeightMeasureSpec
-    private int lastWidthMeasureSpec
-    private final androidx.compose.ui.node.LayoutNode layoutNode
-    private androidx.lifecycle.LifecycleOwner lifecycleOwner
-    private final int[] location
-    private androidx.compose.ui.Modifier modifier
-    private final androidx.core.view.NestedScrollingParentHelper nestedScrollingParentHelper
-    private kotlin.jvm.functions.Function1 onDensityChanged
-    private kotlin.jvm.functions.Function1 onModifierChanged
-    private kotlin.jvm.functions.Function1 onRequestDisallowInterceptTouchEvent
-    private final androidx.compose.ui.node.Owner owner
-    private kotlin.jvm.functions.Function0 release
-    private kotlin.jvm.functions.Function0 reset
-    private final kotlin.jvm.functions.Function0 runInvalidate
-    private final kotlin.jvm.functions.Function0 runUpdate
-    private androidx.savedstate.SavedStateRegistryOwner savedStateRegistryOwner
-    private kotlin.jvm.functions.Function0 update
-    private final android.view.View view
-    static void <clinit>()
-    public void <init>(android.content.Context,androidx.compose.runtime.CompositionContext,int,androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher,android.view.View,androidx.compose.ui.node.Owner)
-    public static final synthetic androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher access$getDispatcher$p(androidx.compose.ui.viewinterop.AndroidViewHolder)
-    public static final synthetic boolean access$getHasUpdateBlock$p(androidx.compose.ui.viewinterop.AndroidViewHolder)
-    public static final synthetic kotlin.jvm.functions.Function1 access$getOnCommitAffectingUpdate$cp()
-    public static final synthetic kotlin.jvm.functions.Function0 access$getRunUpdate$p(androidx.compose.ui.viewinterop.AndroidViewHolder)
-    public static final synthetic androidx.compose.ui.node.OwnerSnapshotObserver access$getSnapshotObserver(androidx.compose.ui.viewinterop.AndroidViewHolder)
-    public static final synthetic int access$obtainMeasureSpec(androidx.compose.ui.viewinterop.AndroidViewHolder,int,int,int)
-    public static final synthetic void access$setDrawing$p(androidx.compose.ui.viewinterop.AndroidViewHolder,boolean)
-    public boolean gatherTransparentRegion(android.graphics.Region)
-    public java.lang.CharSequence getAccessibilityClassName()
-    public final androidx.compose.ui.unit.Density getDensity()
-    public final android.view.View getInteropView()
-    public final androidx.compose.ui.node.LayoutNode getLayoutNode()
-    public android.view.ViewGroup$LayoutParams getLayoutParams()
-    public final androidx.lifecycle.LifecycleOwner getLifecycleOwner()
-    public final androidx.compose.ui.Modifier getModifier()
-    public int getNestedScrollAxes()
-    public final kotlin.jvm.functions.Function1 getOnDensityChanged$ui_release()
-    public final kotlin.jvm.functions.Function1 getOnModifierChanged$ui_release()
-    public final kotlin.jvm.functions.Function1 getOnRequestDisallowInterceptTouchEvent$ui_release()
-    public final kotlin.jvm.functions.Function0 getRelease()
-    public final kotlin.jvm.functions.Function0 getReset()
-    public final androidx.savedstate.SavedStateRegistryOwner getSavedStateRegistryOwner()
-    private final androidx.compose.ui.node.OwnerSnapshotObserver getSnapshotObserver()
-    public final kotlin.jvm.functions.Function0 getUpdate()
-    public final android.view.View getView()
-    public android.view.ViewParent invalidateChildInParent(int[],android.graphics.Rect)
-    public final void invalidateOrDefer()
-    private static final void invalidateOrDefer$lambda$2(kotlin.jvm.functions.Function0)
-    public boolean isNestedScrollingEnabled()
-    public boolean isValidOwnerScope()
-    private final int obtainMeasureSpec(int,int,int)
-    protected void onAttachedToWindow()
-    public void onDescendantInvalidated(android.view.View,android.view.View)
-    protected void onDetachedFromWindow()
-    protected void onLayout(boolean,int,int,int,int)
-    protected void onMeasure(int,int)
-    public boolean onNestedFling(android.view.View,float,float,boolean)
-    public boolean onNestedPreFling(android.view.View,float,float)
     public void onNestedPreScroll(android.view.View,int,int,int[],int)
     public void onNestedScroll(android.view.View,int,int,int,int,int)
     public void onNestedScroll(android.view.View,int,int,int,int,int,int[])
     public void onNestedScrollAccepted(android.view.View,android.view.View,int,int)
     public boolean onStartNestedScroll(android.view.View,android.view.View,int,int)
     public void onStopNestedScroll(android.view.View,int)
-    protected void onWindowVisibilityChanged(int)
-    public void requestDisallowInterceptTouchEvent(boolean)
-    public final void setDensity(androidx.compose.ui.unit.Density)
-    public final void setLifecycleOwner(androidx.lifecycle.LifecycleOwner)
-    public final void setModifier(androidx.compose.ui.Modifier)
-    public final void setOnDensityChanged$ui_release(kotlin.jvm.functions.Function1)
-    public final void setOnModifierChanged$ui_release(kotlin.jvm.functions.Function1)
-    public final void setOnRequestDisallowInterceptTouchEvent$ui_release(kotlin.jvm.functions.Function1)
-    protected final void setRelease(kotlin.jvm.functions.Function0)
-    protected final void setReset(kotlin.jvm.functions.Function0)
-    public final void setSavedStateRegistryOwner(androidx.savedstate.SavedStateRegistryOwner)
-    protected final void setUpdate(kotlin.jvm.functions.Function0)
-    public boolean shouldDelayChildPressedState()
-androidx.compose.ui.viewinterop.AndroidViewHolder_androidKt$NoOpScrollConnection$1
-androidx.compose.ui.viewinterop.AndroidViewHolder_androidKt
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$$inlined$ComposeNode$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$$inlined$ReusableComposeNode$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$2
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$3
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$3$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$3$2
-androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$4
-androidx.compose.ui.viewinterop.AndroidView_androidKt$NoOpUpdate$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$1
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$2
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$3
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$4
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$5$WhenMappings
-androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$5
-androidx.compose.ui.viewinterop.AndroidView_androidKt
+androidx.compose.ui.viewinterop.AndroidViewHolder_androidKt:
+    private static final int Unmeasured
+    public static final synthetic float access$toComposeOffset(int)
+    public static final synthetic int access$toNestedScrollSource(int)
+    private static final float toComposeOffset(int)
+    private static final int toNestedScrollSource(int)
 androidx.compose.ui.viewinterop.InteropViewFactoryHolder_androidKt
 androidx.compose.ui.viewinterop.InteropView_androidKt
-androidx.compose.ui.viewinterop.ViewFactoryHolder$registerSaveStateProvider$1
-androidx.compose.ui.viewinterop.ViewFactoryHolder$releaseBlock$1
-androidx.compose.ui.viewinterop.ViewFactoryHolder$resetBlock$1
-androidx.compose.ui.viewinterop.ViewFactoryHolder$updateBlock$1
-androidx.compose.ui.viewinterop.ViewFactoryHolder
+androidx.compose.ui.viewinterop.ViewFactoryHolder:
+    public synthetic void <init>(android.content.Context,kotlin.jvm.functions.Function1,androidx.compose.runtime.CompositionContext,androidx.compose.runtime.saveable.SaveableStateRegistry,int,androidx.compose.ui.node.Owner,int,kotlin.jvm.internal.DefaultConstructorMarker)
 androidx.compose.ui.window.AlignmentOffsetPositionProvider
 androidx.compose.ui.window.AndroidDialog_androidKt$Dialog$1$invoke$$inlined$onDispose$1
 androidx.compose.ui.window.AndroidDialog_androidKt$Dialog$1
@@ -15911,7 +15792,11 @@ androidx.core.view.NestedScrollingChildHelper
 androidx.core.view.NestedScrollingParent2
 androidx.core.view.NestedScrollingParent3
 androidx.core.view.NestedScrollingParent
-androidx.core.view.NestedScrollingParentHelper
+androidx.core.view.NestedScrollingParentHelper:
+    public void onNestedScrollAccepted(android.view.View,android.view.View,int)
+    public void onNestedScrollAccepted(android.view.View,android.view.View,int,int)
+    public void onStopNestedScroll(android.view.View)
+    public void onStopNestedScroll(android.view.View,int)
 androidx.core.view.OnReceiveContentListener
 androidx.core.view.OnReceiveContentViewBehavior:
     public abstract androidx.core.view.ContentInfoCompat onReceiveContent(androidx.core.view.ContentInfoCompat)
@@ -16184,7 +16069,6 @@ androidx.core.view.ViewCompat:
     public static void setFitsSystemWindows(android.view.View,boolean)
     public static void setFocusedByDefault(android.view.View,boolean)
     public static void setHasTransientState(android.view.View,boolean)
-    public static void setImportantForAccessibility(android.view.View,int)
     public static void setImportantForAutofill(android.view.View,int)
     public static void setImportantForContentCapture(android.view.View,int)
     public static void setKeyboardNavigationCluster(android.view.View,boolean)
@@ -16673,7 +16557,6 @@ androidx.core.view.accessibility.AccessibilityNodeInfoCompat:
     public void setTextSelectable(boolean)
     public void setTooltipText(java.lang.CharSequence)
     public void setTouchDelegateInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat$TouchDelegateInfoCompat)
-    public void setTraversalAfter(android.view.View,int)
     public void setUniqueId(java.lang.String)
 androidx.core.view.accessibility.AccessibilityNodeProviderCompat$AccessibilityNodeProviderApi19
 androidx.core.view.accessibility.AccessibilityNodeProviderCompat$AccessibilityNodeProviderApi26
@@ -18988,7 +18871,7 @@ com.fastgallery.app.data.DateLabelFormatter$Labels:
     public final com.fastgallery.app.data.DateLabelFormatter$Labels copy(long,java.lang.String,java.lang.String)
     public static synthetic com.fastgallery.app.data.DateLabelFormatter$Labels copy$default(com.fastgallery.app.data.DateLabelFormatter$Labels,long,java.lang.String,java.lang.String,int,java.lang.Object)
 com.fastgallery.app.data.MediaStoreRepository:
-    private final void readCursorRows(android.database.Cursor,android.net.Uri,com.fastgallery.app.data.DateLabelFormatter,boolean,kotlin.jvm.functions.Function1)
+    private final void readCursorRows(android.database.Cursor,com.fastgallery.app.data.DateLabelFormatter,boolean,kotlin.jvm.functions.Function1)
 com.fastgallery.app.data.PermissionHelper:
     public static final int $stable
 com.fastgallery.app.data.PermissionStatus:
@@ -18997,27 +18880,34 @@ com.fastgallery.app.data.PermissionStatus:
     public final boolean component2()
     public final boolean component3()
     public final boolean component4()
-    public final com.fastgallery.app.data.PermissionStatus copy(boolean,boolean,boolean,boolean)
-    public static synthetic com.fastgallery.app.data.PermissionStatus copy$default(com.fastgallery.app.data.PermissionStatus,boolean,boolean,boolean,boolean,int,java.lang.Object)
+    public final boolean component5()
+    public final boolean component6()
+    public final com.fastgallery.app.data.PermissionStatus copy(boolean,boolean,boolean,boolean,boolean,boolean)
+    public static synthetic com.fastgallery.app.data.PermissionStatus copy$default(com.fastgallery.app.data.PermissionStatus,boolean,boolean,boolean,boolean,boolean,boolean,int,java.lang.Object)
 com.fastgallery.app.image.GalleryImageLoader:
     public static final int $stable
 com.fastgallery.app.image.ThumbnailFetcher:
     public static final synthetic java.lang.Object access$decodeDownsampled(com.fastgallery.app.image.ThumbnailFetcher,int,kotlin.coroutines.Continuation)
+    public static final synthetic java.lang.Object access$decodeVideoFrame(com.fastgallery.app.image.ThumbnailFetcher,int,kotlin.coroutines.Continuation)
     public static final synthetic java.lang.Object access$loadFastThumbnail(com.fastgallery.app.image.ThumbnailFetcher,int,kotlin.coroutines.Continuation)
 com.fastgallery.app.image.ThumbnailRequest:
+    public synthetic void <init>(android.net.Uri,int,boolean,int,kotlin.jvm.internal.DefaultConstructorMarker)
     public final android.net.Uri component1()
     public final int component2()
-    public final com.fastgallery.app.image.ThumbnailRequest copy(android.net.Uri,int)
-    public static synthetic com.fastgallery.app.image.ThumbnailRequest copy$default(com.fastgallery.app.image.ThumbnailRequest,android.net.Uri,int,int,java.lang.Object)
+    public final boolean component3()
+    public final com.fastgallery.app.image.ThumbnailRequest copy(android.net.Uri,int,boolean)
+    public static synthetic com.fastgallery.app.image.ThumbnailRequest copy$default(com.fastgallery.app.image.ThumbnailRequest,android.net.Uri,int,boolean,int,java.lang.Object)
 com.fastgallery.app.model.AlbumItem:
     public static final int $stable
+    public synthetic void <init>(long,java.lang.String,android.net.Uri,boolean,int,long,int,kotlin.jvm.internal.DefaultConstructorMarker)
     public final long component1()
     public final java.lang.String component2()
     public final android.net.Uri component3()
-    public final int component4()
-    public final long component5()
-    public final com.fastgallery.app.model.AlbumItem copy(long,java.lang.String,android.net.Uri,int,long)
-    public static synthetic com.fastgallery.app.model.AlbumItem copy$default(com.fastgallery.app.model.AlbumItem,long,java.lang.String,android.net.Uri,int,long,int,java.lang.Object)
+    public final boolean component4()
+    public final int component5()
+    public final long component6()
+    public final com.fastgallery.app.model.AlbumItem copy(long,java.lang.String,android.net.Uri,boolean,int,long)
+    public static synthetic com.fastgallery.app.model.AlbumItem copy$default(com.fastgallery.app.model.AlbumItem,long,java.lang.String,android.net.Uri,boolean,int,long,int,java.lang.Object)
     public final long getLatestTimestampMs()
 com.fastgallery.app.model.GalleryTab:
     public static kotlin.enums.EnumEntries getEntries()
@@ -19035,7 +18925,10 @@ com.fastgallery.app.model.PhotoItem:
     public final boolean component16()
     public final boolean component17()
     public final boolean component18()
+    public final boolean component19()
     public final android.net.Uri component2()
+    public final long component20()
+    public final java.lang.String component21()
     public final java.lang.String component3()
     public final long component4()
     public final long component5()
@@ -19068,26 +18961,29 @@ com.fastgallery.app.ui.GalleryUiState:
     public final boolean component1()
     public final java.util.List component10()
     public final java.util.List component11()
-    public final java.util.List component12()
+    public final com.fastgallery.app.model.AlbumItem component12()
     public final java.util.List component13()
     public final java.util.List component14()
     public final java.util.List component15()
     public final java.util.List component16()
     public final java.util.List component17()
-    public final com.fastgallery.app.model.LibrarySection component18()
-    public final boolean component19()
+    public final java.util.List component18()
+    public final java.util.List component19()
     public final boolean component2()
-    public final com.fastgallery.app.model.GalleryTab component20()
-    public final int component21()
-    public final java.lang.Integer component22()
-    public final int component23()
+    public final java.util.List component20()
+    public final com.fastgallery.app.model.LibrarySection component21()
+    public final boolean component22()
+    public final com.fastgallery.app.model.GalleryTab component23()
+    public final int component24()
+    public final java.lang.Integer component25()
+    public final int component26()
     public final boolean component3()
     public final boolean component4()
     public final boolean component5()
-    public final java.util.List component6()
-    public final java.util.List component7()
-    public final java.util.List component8()
-    public final com.fastgallery.app.model.AlbumItem component9()
+    public final boolean component6()
+    public final boolean component7()
+    public final boolean component8()
+    public final java.util.List component9()
     public final java.util.List getAlbumPhotos()
 com.fastgallery.app.ui.components.AlbumsScreenKt$AlbumsGridScreen$1$invoke$lambda$7$lambda$6$$inlined$items$default$2
 com.fastgallery.app.ui.components.PhotoGridScreenKt$PredictiveThumbnailPreloader$2$1$invokeSuspend$$inlined$map$1$2$1:
@@ -19190,19 +19086,9 @@ kotlin.Result$Companion:
     private final java.lang.Object failure(java.lang.Throwable)
     private final java.lang.Object success(java.lang.Object)
 kotlin.Result:
-    private final java.lang.Object value
-    private synthetic void <init>(java.lang.Object)
-    public static final synthetic kotlin.Result box-impl(java.lang.Object)
-    public boolean equals(java.lang.Object)
-    public static boolean equals-impl(java.lang.Object,java.lang.Object)
     public static final boolean equals-impl0(java.lang.Object,java.lang.Object)
     private static final java.lang.Object getOrNull-impl(java.lang.Object)
     public static synthetic void getValue$annotations()
-    public int hashCode()
-    public static int hashCode-impl(java.lang.Object)
-    public java.lang.String toString()
-    public static java.lang.String toString-impl(java.lang.Object)
-    public final synthetic java.lang.Object unbox-impl()
 kotlin.ResultKt:
     private static final java.lang.Object fold(java.lang.Object,kotlin.jvm.functions.Function1,kotlin.jvm.functions.Function1)
     private static final java.lang.Object getOrDefault(java.lang.Object,java.lang.Object)
@@ -20226,7 +20112,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     public static final int getLastIndex(byte[])
     public static final int getLastIndex(char[])
     public static final int getLastIndex(double[])
-    public static final int getLastIndex(float[])
     public static final int getLastIndex(long[])
     public static final int getLastIndex(short[])
     public static final int getLastIndex(boolean[])
@@ -22951,13 +22836,9 @@ kotlin.ranges.ClosedDoubleRange
 kotlin.ranges.ClosedFloatRange:
     public boolean contains(float)
     public synthetic bridge boolean contains(java.lang.Comparable)
-    public boolean lessThanOrEquals(float,float)
-    public synthetic bridge boolean lessThanOrEquals(java.lang.Comparable,java.lang.Comparable)
 kotlin.ranges.ClosedFloatingPointRange$DefaultImpls
 kotlin.ranges.ClosedFloatingPointRange:
     public abstract boolean contains(java.lang.Comparable)
-    public abstract boolean isEmpty()
-    public abstract boolean lessThanOrEquals(java.lang.Comparable,java.lang.Comparable)
 kotlin.ranges.ClosedRange$DefaultImpls
 kotlin.ranges.ClosedRange:
     public abstract boolean contains(java.lang.Comparable)
@@ -23015,7 +22896,6 @@ kotlin.ranges.RangesKt___RangesKt:
     public static final int coerceIn(int,kotlin.ranges.ClosedRange)
     public static final long coerceIn(long,kotlin.ranges.ClosedRange)
     public static final java.lang.Comparable coerceIn(java.lang.Comparable,java.lang.Comparable,java.lang.Comparable)
-    public static final java.lang.Comparable coerceIn(java.lang.Comparable,kotlin.ranges.ClosedFloatingPointRange)
     public static final java.lang.Comparable coerceIn(java.lang.Comparable,kotlin.ranges.ClosedRange)
     public static final short coerceIn(short,short,short)
     private static final boolean contains(kotlin.ranges.CharRange,java.lang.Character)
@@ -28188,7 +28068,7 @@ androidx.collection.MutableIntObjectMap:
     public static void initializeMetadata()
     public static boolean isEmpty()
     public static void set()
-androidx.collection.MutableIntSet$$InternalSyntheticThrowCCEIfNotNull$288$995dfe35f0e5505f678e43458fbb44859b6e0f405b57eec5d76e20ed363f27dd$0
+androidx.collection.MutableIntSet$$InternalSyntheticThrowCCEIfNotNull$287$995dfe35f0e5505f678e43458fbb44859b6e0f405b57eec5d76e20ed363f27dd$0
 androidx.collection.MutableIntSet
 androidx.collection.MutableLongSet:
     public static void adjustStorage()
@@ -29113,7 +28993,6 @@ androidx.compose.foundation.GlowEdgeEffectCompat:
 androidx.compose.foundation.HoverableElement:
     public static androidx.compose.foundation.HoverableNode create()
     public static void update$6()
-androidx.compose.foundation.HoverableKt
 androidx.compose.foundation.HoverableNode$onPointerEvent$1:
     public final java.lang.Object invoke$3()
 androidx.compose.foundation.HoverableNode$onPointerEvent$2:
@@ -29126,6 +29005,8 @@ androidx.compose.foundation.IndicationKt$indication$$inlined$debugInspectorInfo$
 androidx.compose.foundation.IndicationKt$indication$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.IndicationKt$indication$2:
     public final androidx.compose.ui.Modifier invoke()
+androidx.compose.foundation.IndicationKt:
+    public static final androidx.compose.ui.Modifier indication(androidx.compose.ui.Modifier,androidx.compose.foundation.interaction.InteractionSource,androidx.compose.foundation.Indication)
 androidx.compose.foundation.MutatePriority:
     public static final enum androidx.compose.foundation.MutatePriority PreventUserInput
 androidx.compose.foundation.MutatorMutex$$InternalSyntheticBackportWithForwarding$5$a7a1352f56b15dd50a1a88e6d63356bf9277a80379acb0b8e4e35baf3e5bb80e$0
@@ -29138,7 +29019,7 @@ androidx.compose.foundation.MutatorMutex$mutateWith$2:
     public final java.lang.Object invoke$3()
 androidx.compose.foundation.MutatorMutex:
     static void <clinit>()
-    public static java.lang.Object mutateWith()
+    public final java.lang.Object mutateWith(java.lang.Object,androidx.compose.foundation.MutatePriority,kotlin.jvm.functions.Function2,kotlin.coroutines.Continuation)
     public static void tryMutateOrCancel()
 androidx.compose.foundation.OverscrollConfiguration:
     static void <clinit>()
@@ -29147,6 +29028,8 @@ androidx.compose.foundation.OverscrollConfiguration:
 androidx.compose.foundation.OverscrollConfiguration_androidKt$LocalOverscrollConfiguration$1:
     public static androidx.compose.foundation.OverscrollConfiguration invoke()
 androidx.compose.foundation.OverscrollKt
+androidx.compose.foundation.ProgressSemanticsKt$progressSemantics$1:
+    public final void invoke$10()
 androidx.compose.foundation.ProgressSemanticsKt$progressSemantics$2:
     public final void invoke$10()
 androidx.compose.foundation.ProgressSemanticsKt
@@ -29694,14 +29577,12 @@ androidx.compose.foundation.layout.BoxWithConstraintsKt$BoxWithConstraints$1$1$m
 androidx.compose.foundation.layout.BoxWithConstraintsKt$BoxWithConstraints$1$1:
     public final androidx.compose.ui.layout.MeasureResult invoke-0kLqBqw()
 androidx.compose.foundation.layout.BoxWithConstraintsKt$BoxWithConstraints$2:
-    public final synthetic int $$default
     public final void invoke$2()
 androidx.compose.foundation.layout.BoxWithConstraintsScope
 androidx.compose.foundation.layout.BoxWithConstraintsScopeImpl:
     public final synthetic androidx.compose.foundation.layout.BoxScopeInstance $$delegate_0
     public final androidx.compose.ui.Modifier align(androidx.compose.ui.Modifier,androidx.compose.ui.Alignment)
     public static long getConstraints-msEJaDk()
-    public static float getMaxHeight-D9Ej5fM()
 androidx.compose.foundation.layout.ColumnScope:
     public abstract androidx.compose.ui.Modifier align()
     public abstract androidx.compose.ui.Modifier weight()
@@ -29877,12 +29758,13 @@ androidx.compose.foundation.layout.RowScope:
 androidx.compose.foundation.layout.RowScopeInstance:
     public final androidx.compose.ui.Modifier weight()
 androidx.compose.foundation.layout.SizeElement:
-    public final boolean enforceIncoming
     public final kotlin.jvm.functions.Function1 inspectorInfo
     public static androidx.compose.foundation.layout.SizeNode create()
     public static void update$18()
 androidx.compose.foundation.layout.SizeKt$height-3ABfNKs$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$23$1e75c824a539d562893ff29cf5b62f5f5b14fe485472ec5c45149a25bf7940cb$0
 androidx.compose.foundation.layout.SizeKt$height-3ABfNKs$$inlined$debugInspectorInfo$1
+androidx.compose.foundation.layout.SizeKt$requiredSizeIn-qDBjuR0$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$23$e90e727fa2c524d2550fd48419c4b54a2db8ce7766d21bef0a7e08c305fa8708$0
+androidx.compose.foundation.layout.SizeKt$requiredSizeIn-qDBjuR0$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$size-3ABfNKs$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$23$12a7398f5081b80c46022293afd5ddf623a19e58cd04e8f5c4b208a3c1c09e4f$0
 androidx.compose.foundation.layout.SizeKt$size-3ABfNKs$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.SizeKt$size-VpY3zN4$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$23$a0decbb6af98a0bf47489289538b1bc2ebaa93fe960ec4ae38fc6985531be05c$0
@@ -29900,7 +29782,6 @@ androidx.compose.foundation.layout.SizeKt:
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentWidthStart
     public static androidx.compose.ui.Modifier fillMaxHeight$default(androidx.compose.ui.Modifier)
     public static androidx.compose.ui.Modifier fillMaxSize$default(androidx.compose.ui.Modifier)
-    public static androidx.compose.ui.Modifier fillMaxWidth$default(androidx.compose.ui.Modifier)
 androidx.compose.foundation.layout.SizeMode$EnumUnboxingLocalUtility
 androidx.compose.foundation.layout.SizeMode
 androidx.compose.foundation.layout.SizeNode$measure$1:
@@ -31130,6 +31011,8 @@ androidx.compose.material.icons.rounded.FavoriteKt:
     static void <clinit>()
 androidx.compose.material.icons.rounded.InfoKt:
     static void <clinit>()
+androidx.compose.material.icons.rounded.PlayArrowKt:
+    static void <clinit>()
 androidx.compose.material.icons.rounded.ShareKt:
     static void <clinit>()
 androidx.compose.material.ripple.AndroidRippleIndicationInstance$onInvalidateRipple$1:
@@ -31362,6 +31245,7 @@ androidx.compose.material3.ColorScheme:
     public static androidx.compose.material3.ButtonColors getDefaultButtonColorsCached$material3_release()
     public static androidx.compose.material3.IconButtonColors getDefaultIconButtonColorsCached$material3_release()
     public static androidx.compose.material3.ButtonColors getDefaultOutlinedButtonColorsCached$material3_release()
+    public static androidx.compose.material3.SliderColors getDefaultSliderColorsCached$material3_release()
     public static long getError-0d7_KjU()
     public static long getErrorContainer-0d7_KjU()
     public static long getInverseOnSurface-0d7_KjU()
@@ -31400,6 +31284,7 @@ androidx.compose.material3.ColorScheme:
     public static void setDefaultButtonColorsCached$material3_release()
     public static void setDefaultIconButtonColorsCached$material3_release()
     public static void setDefaultOutlinedButtonColorsCached$material3_release()
+    public static void setDefaultSliderColorsCached$material3_release()
 androidx.compose.material3.ColorSchemeKt$LocalColorScheme$1:
     public static androidx.compose.material3.ColorScheme invoke()
 androidx.compose.material3.ColorSchemeKt$LocalTonalElevationEnabled$1:
@@ -31671,6 +31556,100 @@ androidx.compose.material3.SheetState:
     public static void setDensity$material3_release()
     public static java.lang.Object settle$material3_release()
     public static java.lang.Object show()
+androidx.compose.material3.SliderColors:
+    static void <clinit>()
+    public static androidx.compose.material3.SliderColors copy--K518z4()
+    public static long thumbColor-vNxB06k$material3_release()
+    public final long tickColor-WaAFU9c$material3_release(boolean,boolean)
+    public final long trackColor-WaAFU9c$material3_release(boolean,boolean)
+androidx.compose.material3.SliderDefaults$Thumb$1$1$1:
+    public final java.lang.Object emit$1()
+androidx.compose.material3.SliderDefaults$Thumb$1$1:
+    public final java.lang.Object invoke$3()
+androidx.compose.material3.SliderDefaults$Thumb$2:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.material3.SliderDefaults$Track$3$1:
+    public final void invoke$20()
+androidx.compose.material3.SliderDefaults$Track$4:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.material3.SliderDefaults:
+    public static androidx.compose.material3.SliderColors colors-q0g_0yA()
+    public static void drawTrack-LUBghH0()
+androidx.compose.material3.SliderKt$Slider$10
+androidx.compose.material3.SliderKt$Slider$11
+androidx.compose.material3.SliderKt$Slider$13:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.material3.SliderKt$Slider$2:
+    public final void invoke$24()
+androidx.compose.material3.SliderKt$Slider$3:
+    public final void invoke$24()
+androidx.compose.material3.SliderKt$Slider$4:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.material3.SliderKt$Slider$6
+androidx.compose.material3.SliderKt$Slider$7
+androidx.compose.material3.SliderKt$Slider$8:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.material3.SliderKt$SliderImpl$2$1$1:
+    public final void invoke$3()
+androidx.compose.material3.SliderKt$SliderImpl$3:
+    public final void invoke$2()
+androidx.compose.material3.SliderKt$SliderImpl$drag$1$1:
+    public int label
+    public final java.lang.Object invoke$10()
+androidx.compose.material3.SliderKt$sliderSemantics$1$1:
+    public static java.lang.Boolean invoke$11()
+androidx.compose.material3.SliderKt$sliderSemantics$1:
+    public final void invoke$10()
+androidx.compose.material3.SliderKt$sliderTapModifier$1$1:
+    public int label
+    public final java.lang.Object invoke-d-4ec7I()
+androidx.compose.material3.SliderKt$sliderTapModifier$1$2:
+    public final void invoke-k-4lQ0M()
+androidx.compose.material3.SliderKt$sliderTapModifier$1:
+    public final java.lang.Object invoke$6()
+androidx.compose.material3.SliderKt:
+    public static final float ThumbHeight
+    public static final float ThumbWidth
+    public static final float access$scale(float,float,float,float,float)
+    public static final float calcFraction(float,float,float)
+androidx.compose.material3.SliderState$drag$2:
+    public final java.lang.Object invoke$3()
+androidx.compose.material3.SliderState$gestureEndAction$1:
+    public final void invoke()
+androidx.compose.material3.SliderState:
+    static void <clinit>()
+    public static final void access$setDragging(androidx.compose.material3.SliderState,boolean)
+    public static kotlin.jvm.functions.Function0 getGestureEndAction$material3_release()
+    public static kotlin.jvm.functions.Function1 getOnValueChange$material3_release()
+    public static kotlin.jvm.functions.Function0 getOnValueChangeFinished()
+    public static float getPressOffset()
+    public final float getRawOffset()
+    public static int getSteps()
+    public final float getThumbWidth()
+    public static float[] getTickFractions$material3_release()
+    public final int getTotalWidth()
+    public final float getValue()
+    public static kotlin.ranges.ClosedFloatRange getValueRange()
+    public static float getValueState()
+    public final boolean isDragging$material3_release()
+    public static boolean isRtl$material3_release()
+    public static void onPress-k-4lQ0M$material3_release()
+    public static float scaleToOffset()
+    public static float scaleToUserValue()
+    public static void setDragging()
+    public static void setOnValueChange$material3_release()
+    public final void setPressOffset(float)
+    public static void setRawOffset()
+    public static void setRtl$material3_release()
+    public static void setThumbWidth()
+    public static void setTotalWidth()
+    public static void setValueState()
+    public static void updateDimensions$material3_release()
 androidx.compose.material3.Strings$Companion
 androidx.compose.material3.Strings
 androidx.compose.material3.SurfaceKt$LocalAbsoluteTonalElevation$1:
@@ -32118,6 +32097,43 @@ androidx.compose.material3.tokens.SheetBottomTokens:
     public static float getDockedDragHandleHeight-D9Ej5fM()
     public static float getDockedDragHandleWidth-D9Ej5fM()
     public static float getDockedModalContainerElevation-D9Ej5fM()
+androidx.compose.material3.tokens.SliderTokens:
+    public static final int ActiveTrackColor
+    public static final float ActiveTrackHeight
+    public static final int ActiveTrackShape
+    public static final int DisabledActiveTrackColor
+    public static final int DisabledHandleColor
+    public static final float DisabledHandleElevation
+    public static final int FocusHandleColor
+    public static final float HandleElevation
+    public static final int HoverHandleColor
+    public static final androidx.compose.material3.tokens.SliderTokens INSTANCE
+    public static final int InactiveTrackShape
+    public static final int LabelContainerColor
+    public static final float LabelContainerElevation
+    public static final float LabelContainerHeight
+    public static final int LabelTextColor
+    public static final int LabelTextFont
+    public static final int OverlapHandleOutlineColor
+    public static final float OverlapHandleOutlineWidth
+    public static final int PressedHandleColor
+    public static final int TickMarksContainerShape
+    public static final float TrackElevation
+    public static int getActiveTrackColor()
+    public static int getDisabledActiveTrackColor()
+    public static int getDisabledHandleColor()
+    public static int getDisabledInactiveTrackColor()
+    public static int getHandleColor()
+    public static float getHandleHeight-D9Ej5fM()
+    public static int getHandleShape()
+    public static float getHandleWidth-D9Ej5fM()
+    public static int getInactiveTrackColor()
+    public static float getInactiveTrackHeight-D9Ej5fM()
+    public static float getStateLayerSize-D9Ej5fM()
+    public static int getTickMarksActiveContainerColor()
+    public static float getTickMarksContainerSize-D9Ej5fM()
+    public static int getTickMarksDisabledContainerColor()
+    public static int getTickMarksInactiveContainerColor()
 androidx.compose.material3.tokens.TypeScaleTokens:
     public static final androidx.compose.material3.tokens.TypeScaleTokens INSTANCE
     public static androidx.compose.ui.text.font.GenericFontFamily getBodyLargeFont()
@@ -32323,6 +32339,7 @@ androidx.compose.runtime.Composer:
     public abstract void sourceInformationMarkerStart()
     public abstract void startDefaults()
     public abstract void startMovableGroup(int,java.lang.Object)
+    public abstract void startNode()
     public abstract void startProvider()
     public abstract void startProviders()
     public abstract void startReplaceableGroup(int)
@@ -32408,6 +32425,7 @@ androidx.compose.runtime.ComposerImpl:
     public final void sourceInformationMarkerStart()
     public final void startGroup(int)
     public final void startMovableGroup(int,java.lang.Object)
+    public final void startNode()
     public final void startProvider()
     public final void startProviders()
     public static void startReuseFromRoot()
@@ -32535,7 +32553,7 @@ androidx.compose.runtime.DerivedSnapshotState$ResultRecord:
     public static void setValidSnapshotId()
     public static void setValidSnapshotWriteCount()
 androidx.compose.runtime.DerivedSnapshotState$currentRecord$result$1$1$result$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.DerivedSnapshotState:
     public static androidx.compose.runtime.snapshots.StateRecord current()
     public static java.lang.String displayValue()
@@ -32748,7 +32766,7 @@ androidx.compose.runtime.RecomposeScope:
 androidx.compose.runtime.RecomposeScopeImpl$Companion:
     public static boolean hasAnchoredRecomposeScopes$runtime_release()
 androidx.compose.runtime.RecomposeScopeImpl$end$1$2:
-    public static void invoke$25()
+    public static void invoke$26()
 androidx.compose.runtime.RecomposeScopeImpl:
     public static final int $stable
     public static final androidx.compose.runtime.RecomposeScopeImpl$Companion Companion
@@ -32804,11 +32822,11 @@ androidx.compose.runtime.Recomposer$join$2:
     public static java.lang.Object invoke$17()
 androidx.compose.runtime.Recomposer$performRecompose$1$1
 androidx.compose.runtime.Recomposer$readObserverOf$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.Recomposer$recompositionRunner$2$3:
     public final java.lang.Object invoke$3()
 androidx.compose.runtime.Recomposer$recompositionRunner$2$unregisterApplyObserver$1:
-    public final void invoke$26()
+    public final void invoke$27()
 androidx.compose.runtime.Recomposer$recompositionRunner$2:
     public final java.lang.Object invoke$3()
 androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$1:
@@ -32816,7 +32834,7 @@ androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$1:
 androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2:
     public static java.lang.Object invoke$18()
 androidx.compose.runtime.Recomposer$writeObserverOf$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.Recomposer:
     public static final int $stable
     public static final androidx.compose.runtime.Recomposer$Companion Companion
@@ -33003,7 +33021,6 @@ androidx.compose.runtime.SnapshotMutableLongStateImpl$LongStateStateRecord:
     public static void setValue$2()
 androidx.compose.runtime.SnapshotMutableLongStateImpl:
     static void <clinit>()
-    public final long getLongValue()
 androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord:
     public static java.lang.Object getValue()
     public static void setValue$3()
@@ -33021,9 +33038,9 @@ androidx.compose.runtime.SnapshotStateKt__ProduceStateKt$produceState$5:
     public final java.lang.Object invoke$3()
 androidx.compose.runtime.SnapshotStateKt__ProduceStateKt
 androidx.compose.runtime.SnapshotStateKt__SnapshotFlowKt$snapshotFlow$1$readObserver$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.SnapshotStateKt__SnapshotFlowKt$snapshotFlow$1$unregisterApplyObserver$1:
-    public final void invoke$26()
+    public final void invoke$27()
 androidx.compose.runtime.SnapshotStateKt__SnapshotFlowKt$snapshotFlow$1:
     public int I$0
     public final java.lang.Object invoke$19()
@@ -33567,7 +33584,8 @@ androidx.compose.runtime.saveable.SaveableStateHolderImpl:
 androidx.compose.runtime.saveable.SaveableStateHolderKt$rememberSaveableStateHolder$1:
     public static androidx.compose.runtime.saveable.SaveableStateHolderImpl invoke$1()
 androidx.compose.runtime.saveable.SaveableStateHolderKt
-androidx.compose.runtime.saveable.SaveableStateRegistry$Entry
+androidx.compose.runtime.saveable.SaveableStateRegistry$Entry:
+    public abstract void unregister()
 androidx.compose.runtime.saveable.SaveableStateRegistryKt$LocalSaveableStateRegistry$1:
     public static androidx.compose.runtime.saveable.SaveableStateRegistry invoke()
 androidx.compose.runtime.saveable.Saver:
@@ -33580,7 +33598,7 @@ androidx.compose.runtime.saveable.SaverKt:
     public static final androidx.compose.runtime.saveable.Saver autoSaver()
 androidx.compose.runtime.saveable.SaverScope
 androidx.compose.runtime.snapshots.GlobalSnapshot$1$1$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.snapshots.GlobalSnapshot$takeNestedMutableSnapshot$1:
     public static androidx.compose.runtime.snapshots.MutableSnapshot invoke()
 androidx.compose.runtime.snapshots.GlobalSnapshot$takeNestedSnapshot$1:
@@ -33610,7 +33628,7 @@ androidx.compose.runtime.snapshots.NestedMutableSnapshot:
     static void <clinit>()
     public final void deactivate()
 androidx.compose.runtime.snapshots.NestedReadonlySnapshot$readObserver$1$1$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.snapshots.NestedReadonlySnapshot:
     public static final int $stable
     static void <clinit>()
@@ -33666,13 +33684,13 @@ androidx.compose.runtime.snapshots.SnapshotIdSet:
     public static final synthetic androidx.compose.runtime.snapshots.SnapshotIdSet access$getEMPTY$cp()
     public static int lowest()
 androidx.compose.runtime.snapshots.SnapshotKt$advanceGlobalSnapshot$3:
-    public final void invoke$27()
+    public final void invoke$28()
 androidx.compose.runtime.snapshots.SnapshotKt$emptyLambda$1:
-    public final void invoke$27()
+    public final void invoke$28()
 androidx.compose.runtime.snapshots.SnapshotKt$mergedReadObserver$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.snapshots.SnapshotKt$mergedWriteObserver$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.snapshots.SnapshotKt$takeNewSnapshot$1:
     public static androidx.compose.runtime.snapshots.Snapshot invoke()
 androidx.compose.runtime.snapshots.SnapshotKt:
@@ -33744,15 +33762,16 @@ androidx.compose.runtime.snapshots.SnapshotStateObserver$$InternalSyntheticBackp
 androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap:
     public static void clear()
     public static void clearObsoleteStateReads()
+    public static void clearScopeObservations()
     public static kotlin.jvm.functions.Function1 getOnChanged()
-    public static boolean hasScopeObservations()
+    public final boolean hasScopeObservations()
     public static void notifyInvalidatedScopes()
     public static void recordRead()
     public static void rereadDerivedState()
 androidx.compose.runtime.snapshots.SnapshotStateObserver$applyObserver$1:
-    public final void invoke$26()
+    public final void invoke$27()
 androidx.compose.runtime.snapshots.SnapshotStateObserver$readObserver$1:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.runtime.snapshots.SnapshotStateObserver$sendNotifications$1:
     public final void invoke()
 androidx.compose.runtime.snapshots.SnapshotStateObserver:
@@ -33760,6 +33779,7 @@ androidx.compose.runtime.snapshots.SnapshotStateObserver:
     static void <clinit>()
     public static void addChanges()
     public static void clear()
+    public static void clear$1()
     public static void clearIf()
     public static boolean drainChanges()
     public static androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap ensureMap()
@@ -33824,7 +33844,6 @@ androidx.compose.runtime.tooling.RecomposeScopeObserver
 androidx.compose.ui.Alignment$Companion:
     public static final synthetic androidx.compose.ui.Alignment$Companion $$INSTANCE
     public static final androidx.compose.ui.Alignment$Vertical Bottom
-    public static final androidx.compose.ui.BiasAlignment BottomEnd
     public static final androidx.compose.ui.Alignment BottomStart
     public static final androidx.compose.ui.Alignment CenterEnd
     public static final androidx.compose.ui.Alignment CenterStart
@@ -33862,7 +33881,7 @@ androidx.compose.ui.CombinedModifier:
 androidx.compose.ui.ComposedModifier:
     public static kotlin.jvm.functions.Function3 getFactory()
 androidx.compose.ui.ComposedModifierKt$materialize$1:
-    public final java.lang.Boolean invoke$11()
+    public final java.lang.Boolean invoke$12()
 androidx.compose.ui.ComposedModifierKt$materialize$result$1:
     public static androidx.compose.ui.Modifier invoke$1()
 androidx.compose.ui.ComposedModifierKt:
@@ -33932,9 +33951,9 @@ androidx.compose.ui.draganddrop.DragAndDropModifierNode:
     public abstract void onStarted(androidx.compose.ui.draganddrop.DragAndDropEvent)
 androidx.compose.ui.draganddrop.DragAndDropNode$Companion
 androidx.compose.ui.draganddrop.DragAndDropNode$acceptDragAndDropTransfer$2:
-    public final java.lang.Boolean invoke$12()
+    public final java.lang.Boolean invoke$13()
 androidx.compose.ui.draganddrop.DragAndDropNode$onEnded$1:
-    public final java.lang.Boolean invoke$12()
+    public final java.lang.Boolean invoke$13()
 androidx.compose.ui.draganddrop.DragAndDropNode$onMoved$$inlined$firstChildOrNull$1
 androidx.compose.ui.draganddrop.DragAndDropNode:
     public static final int $stable
@@ -33993,6 +34012,11 @@ androidx.compose.ui.draw.PainterNode:
     public final void setContentScale()
     public final void setPainter()
     public static void setSizeToIntrinsics()
+androidx.compose.ui.draw.ShadowKt$shadow$2$1:
+    public final void invoke$4()
+androidx.compose.ui.draw.ShadowKt$shadow-s4CzXII$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$48$84f2c6ce50728c850b30a6c4c38be50ef407e5c9e8c2fe9a627b04a374f2b839$0
+androidx.compose.ui.draw.ShadowKt$shadow-s4CzXII$$inlined$debugInspectorInfo$1
+androidx.compose.ui.draw.ShadowKt
 androidx.compose.ui.focus.CustomDestinationResult$EnumUnboxingLocalUtility
 androidx.compose.ui.focus.CustomDestinationResult
 androidx.compose.ui.focus.FocusDirection$Companion
@@ -34057,7 +34081,7 @@ androidx.compose.ui.focus.FocusOwnerImpl$modifier$1:
     public final void update$27()
 androidx.compose.ui.focus.FocusOwnerImpl$moveFocus$foundNextItem$1$WhenMappings
 androidx.compose.ui.focus.FocusOwnerImpl$moveFocus$foundNextItem$1:
-    public final java.lang.Boolean invoke$13()
+    public final java.lang.Boolean invoke$14()
 androidx.compose.ui.focus.FocusOwnerImpl:
     public static final int $stable
     static void <clinit>()
@@ -34112,14 +34136,14 @@ androidx.compose.ui.focus.FocusPropertiesImpl:
 androidx.compose.ui.focus.FocusPropertiesModifierNodeKt
 androidx.compose.ui.focus.FocusRequester$Companion
 androidx.compose.ui.focus.FocusRequester$focus$1$1:
-    public final java.lang.Boolean invoke$13()
+    public final java.lang.Boolean invoke$14()
 androidx.compose.ui.focus.FocusRequester:
     public static final androidx.compose.ui.focus.FocusRequester$Companion Companion
     public final boolean focus$ui_release()
     public static androidx.compose.runtime.collection.MutableVector getFocusRequesterNodes$ui_release()
 androidx.compose.ui.focus.FocusRequesterModifier
 androidx.compose.ui.focus.FocusRequesterModifierNodeKt$requestFocus$1$1:
-    public final java.lang.Boolean invoke$13()
+    public final java.lang.Boolean invoke$14()
 androidx.compose.ui.focus.FocusRequesterModifierNodeKt
 androidx.compose.ui.focus.FocusState:
     public abstract boolean isFocused()
@@ -34162,10 +34186,10 @@ androidx.compose.ui.focus.FocusableChildrenComparator:
     public static androidx.compose.runtime.collection.MutableVector pathFromRoot(androidx.compose.ui.node.LayoutNode)
 androidx.compose.ui.focus.OneDimensionalFocusSearchKt$WhenMappings
 androidx.compose.ui.focus.OneDimensionalFocusSearchKt$generateAndSearchChildren$1:
-    public final java.lang.Boolean invoke$14()
+    public final java.lang.Boolean invoke$15()
 androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$WhenMappings
 androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$generateAndSearchChildren$1:
-    public final java.lang.Boolean invoke$14()
+    public final java.lang.Boolean invoke$15()
 androidx.compose.ui.geometry.CornerRadius$Companion
 androidx.compose.ui.geometry.CornerRadius:
     public static final androidx.compose.ui.geometry.CornerRadius$Companion Companion
@@ -34570,7 +34594,6 @@ androidx.compose.ui.graphics.ReusableGraphicsLayerScope:
     public final float getTranslationX()
     public final float getTranslationY()
     public static void reset$1$1()
-    public final void setAmbientShadowColor-8_81llA(long)
     public final void setCameraDistance(float)
     public final void setClip(boolean)
     public final void setCompositingStrategy-aDBOjCE(int)
@@ -34579,10 +34602,7 @@ androidx.compose.ui.graphics.ReusableGraphicsLayerScope:
     public final void setRotationX(float)
     public final void setRotationY(float)
     public final void setRotationZ(float)
-    public final void setShadowElevation(float)
-    public final void setShape(androidx.compose.ui.graphics.Shape)
     public static void setSize-uvyYCjk()
-    public final void setSpotShadowColor-8_81llA(long)
 androidx.compose.ui.graphics.ShaderKt
 androidx.compose.ui.graphics.Shadow$Companion
 androidx.compose.ui.graphics.Shadow:
@@ -34871,7 +34891,7 @@ androidx.compose.ui.graphics.vector.DrawCache:
     public static void drawInto()
     public static androidx.compose.ui.graphics.AndroidImageBitmap getMCachedImage()
 androidx.compose.ui.graphics.vector.GroupComponent$wrappedListener$1:
-    public final void invoke$28()
+    public final void invoke$29()
 androidx.compose.ui.graphics.vector.GroupComponent:
     public static final int $stable
     static void <clinit>()
@@ -35054,7 +35074,7 @@ androidx.compose.ui.graphics.vector.VNode:
     public static final int $stable
     static void <clinit>()
 androidx.compose.ui.graphics.vector.VectorComponent$1:
-    public final void invoke$28()
+    public final void invoke$29()
 androidx.compose.ui.graphics.vector.VectorComponent$drawVectorBlock$1:
     public final void invoke$20()
 androidx.compose.ui.graphics.vector.VectorComponent$invalidateCallback$1:
@@ -35462,7 +35482,6 @@ androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher:
     static void <clinit>()
     public static long dispatchPostScroll-DzOQY0M()
     public static long dispatchPreScroll-OzD1aCk()
-    public static kotlinx.coroutines.CoroutineScope getCoroutineScope()
     public static androidx.compose.ui.modifier.ModifierLocalModifierNode getModifierLocalNode$ui_release()
     public static kotlinx.coroutines.CoroutineScope getScope$ui_release()
     public static void setCalculateNestedScrollScope$ui_release()
@@ -35471,6 +35490,8 @@ androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher:
 androidx.compose.ui.input.nestedscroll.NestedScrollElement:
     public static androidx.compose.ui.input.nestedscroll.NestedScrollNode create()
     public static void update$31()
+androidx.compose.ui.input.nestedscroll.NestedScrollModifierKt:
+    public static synthetic androidx.compose.ui.Modifier nestedScroll$default(androidx.compose.ui.Modifier,androidx.compose.ui.input.nestedscroll.NestedScrollConnection)
 androidx.compose.ui.input.nestedscroll.NestedScrollNode$updateDispatcherFields$1:
     public final kotlinx.coroutines.CoroutineScope invoke()
 androidx.compose.ui.input.nestedscroll.NestedScrollNode:
@@ -35516,11 +35537,11 @@ androidx.compose.ui.input.pointer.HitPathTracker:
     public static void removeDetachedPointerInputFilters()
 androidx.compose.ui.input.pointer.InternalPointerEvent:
     public static final int $stable
-    public boolean suppressMovementConsumption
     static void <clinit>()
     public static androidx.collection.LongSparseArray getChanges()
     public static android.view.MotionEvent getMotionEvent()
     public static boolean getSuppressMovementConsumption()
+    public static void setSuppressMovementConsumption()
 androidx.compose.ui.input.pointer.MotionEventAdapter:
     public static final int $stable
     static void <clinit>()
@@ -35552,13 +35573,12 @@ androidx.compose.ui.input.pointer.PointerButtons
 androidx.compose.ui.input.pointer.PointerEvent:
     public static final int $stable
     public final int buttons
-    public final androidx.compose.ui.input.pointer.InternalPointerEvent internalPointerEvent
     public final int keyboardModifiers
     static void <clinit>()
     public static int calculatePointerEventType-7fucELk()
     public static int getButtons-ry648PA()
     public static java.util.List getChanges()
-    public final android.view.MotionEvent getMotionEvent$ui_release()
+    public static androidx.compose.ui.input.pointer.InternalPointerEvent getInternalPointerEvent$ui_release()
     public static int getType-7fucELk()
     public static void setType-EhbLWgg$ui_release()
 androidx.compose.ui.input.pointer.PointerEventKt:
@@ -35650,11 +35670,38 @@ androidx.compose.ui.input.pointer.PointerInputEventProcessor:
     static void <clinit>()
 androidx.compose.ui.input.pointer.PointerInputEventProcessorKt
 androidx.compose.ui.input.pointer.PointerInputFilter
-androidx.compose.ui.input.pointer.PointerInputModifier
+androidx.compose.ui.input.pointer.PointerInputModifier:
+    public abstract androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1 getPointerInputFilter()
 androidx.compose.ui.input.pointer.PointerInputScope:
     public abstract java.lang.Object awaitPointerEventScope(kotlin.jvm.functions.Function2,kotlin.coroutines.Continuation)
     public abstract long getSize-YbymL2g()
     public abstract androidx.compose.ui.platform.ViewConfiguration getViewConfiguration()
+androidx.compose.ui.input.pointer.PointerInteropFilter$DispatchToViewState$EnumUnboxingLocalUtility
+androidx.compose.ui.input.pointer.PointerInteropFilter$DispatchToViewState
+androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$dispatchToView$2
+androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$dispatchToView$3
+androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1$onCancel$1
+androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1:
+    public static final int $stable
+    static void <clinit>()
+    public static boolean getInterceptOutOfBoundsChildEvents()
+    public static androidx.compose.ui.layout.LayoutCoordinates getLayoutCoordinates$ui_release()
+    public static boolean getShareWithSiblings()
+    public static void onCancel()
+    public static void onPointerEvent-H0pRuoY()
+    public final void reset()
+    public static void setLayoutCoordinates$ui_release()
+androidx.compose.ui.input.pointer.PointerInteropFilter:
+    static void <clinit>()
+    public static boolean getDisallowIntercept$ui_release()
+    public final androidx.compose.ui.input.pointer.PointerInteropFilter$pointerInputFilter$1 getPointerInputFilter()
+    public static void setDisallowIntercept$ui_release()
+    public static void setOnTouchEvent()
+    public static void setRequestDisallowInterceptTouchEvent()
+androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$3:
+    public static java.lang.Boolean invoke$17()
+androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt
+androidx.compose.ui.input.pointer.PointerInteropUtils_androidKt
 androidx.compose.ui.input.pointer.PointerKeyboardModifiers:
     public static synthetic int unbox-impl()
 androidx.compose.ui.input.pointer.PointerType$Companion
@@ -35677,6 +35724,11 @@ androidx.compose.ui.input.pointer.PositionCalculator:
     public abstract long localToScreen-MK-Hz9U(long)
     public abstract long screenToLocal-MK-Hz9U(long)
 androidx.compose.ui.input.pointer.ProcessResult
+androidx.compose.ui.input.pointer.RequestDisallowInterceptTouchEvent:
+    public static final int $stable
+    static void <clinit>()
+    public static void invoke$31()
+    public static void setPointerInteropFilter$ui_release()
 androidx.compose.ui.input.pointer.SuspendPointerInputElement:
     static void <clinit>()
     public static androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl create()
@@ -35822,6 +35874,18 @@ androidx.compose.ui.layout.LayoutCoordinatesKt:
 androidx.compose.ui.layout.LayoutElement:
     public static androidx.compose.ui.layout.LayoutModifierImpl create()
     public static void update$35()
+androidx.compose.ui.layout.LayoutIdElement:
+    public static androidx.compose.ui.layout.LayoutIdModifier create()
+    public static void update$36()
+androidx.compose.ui.layout.LayoutIdKt:
+    public static final java.lang.Object getLayoutId(androidx.compose.ui.layout.Measurable)
+androidx.compose.ui.layout.LayoutIdModifier:
+    public static final int $stable
+    static void <clinit>()
+    public final java.lang.Object getLayoutId()
+    public static void setLayoutId$ui_release()
+androidx.compose.ui.layout.LayoutIdParentData:
+    public abstract java.lang.Object getLayoutId()
 androidx.compose.ui.layout.LayoutInfo
 androidx.compose.ui.layout.LayoutKt$materializerOf$1:
     public static void invoke-Deg8D_g()
@@ -35873,8 +35937,13 @@ androidx.compose.ui.layout.LookaheadLayoutCoordinates:
     public final long getLookaheadOffset-F1C5BW0()
 androidx.compose.ui.layout.MeasureScope:
     public static synthetic androidx.compose.ui.layout.MeasureResult layout$default(androidx.compose.ui.layout.MeasureScope,int,int,kotlin.jvm.functions.Function1)
+androidx.compose.ui.layout.OnGloballyPositionedElement:
+    public static androidx.compose.ui.layout.OnGloballyPositionedNode create()
+    public static void update$37()
 androidx.compose.ui.layout.OnGloballyPositionedModifier:
     public abstract void onGloballyPositioned()
+androidx.compose.ui.layout.OnGloballyPositionedNode:
+    public static void setCallback()
 androidx.compose.ui.layout.OnPlacedModifier
 androidx.compose.ui.layout.OnRemeasuredModifier:
     public abstract void onRemeasured-ozmzZPI()
@@ -35935,11 +36004,11 @@ androidx.compose.ui.layout.SubcomposeLayoutKt$SubcomposeLayout$5:
 androidx.compose.ui.layout.SubcomposeLayoutKt:
     public static final synthetic androidx.compose.ui.layout.SubcomposeLayoutKt$ReusedSlotId$1 access$getReusedSlotId$p()
 androidx.compose.ui.layout.SubcomposeLayoutState$setCompositionContext$1:
-    public static void invoke$29()
+    public static void invoke$32()
 androidx.compose.ui.layout.SubcomposeLayoutState$setMeasurePolicy$1:
-    public static void invoke$30()
+    public static void invoke$33()
 androidx.compose.ui.layout.SubcomposeLayoutState$setRoot$1:
-    public static void invoke$31()
+    public static void invoke$34()
 androidx.compose.ui.layout.SubcomposeLayoutState:
     public static final int $stable
     static void <clinit>()
@@ -35983,7 +36052,7 @@ androidx.compose.ui.modifier.SingleLocalMap:
     public static void set$ui_release()
     public static void setValue()
 androidx.compose.ui.node.AlignmentLines$recalculate$1:
-    public final void invoke$32()
+    public final void invoke$35()
 androidx.compose.ui.node.AlignmentLines:
     public static final int $stable
     static void <clinit>()
@@ -36004,7 +36073,6 @@ androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$13$e32183bba448871fc58a1bc1fa949ef05f96cf21d57e4acded7ba05d151c58ca$0
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$15$960aa321f39fe54effb9db94d7d8aa5ecac48931e4df04ad2884efda5987534e$0
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$194$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$0
-androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$194$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$1
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$204$f333280ab3c2d798595492ec47c101aaac12127903b2bafb42c3b40243004989$0
 androidx.compose.ui.node.BackwardsCompatNode$initializeModifier$2:
     public final void invoke()
@@ -36026,7 +36094,7 @@ androidx.compose.ui.node.BackwardsCompatNode:
     public static void updateModifierLocalProvider()
 androidx.compose.ui.node.BackwardsCompatNodeKt$onDrawCacheReadsChanged$1
 androidx.compose.ui.node.BackwardsCompatNodeKt$updateModifierLocalConsumer$1:
-    public final void invoke$33()
+    public final void invoke$36()
 androidx.compose.ui.node.BackwardsCompatNodeKt:
     public static final androidx.compose.ui.node.BackwardsCompatNodeKt$DetachedModifierLocalReadScope$1 DetachedModifierLocalReadScope
     public static final androidx.compose.ui.node.BackwardsCompatNodeKt$onDrawCacheReadsChanged$1 onDrawCacheReadsChanged
@@ -36039,15 +36107,15 @@ androidx.compose.ui.node.CanFocusChecker:
     public static void reset()
 androidx.compose.ui.node.CenteredArray
 androidx.compose.ui.node.ComposeUiNode$Companion$SetCompositeKeyHash$1:
-    public static void invoke$34()
+    public static void invoke$37()
 androidx.compose.ui.node.ComposeUiNode$Companion$SetDensity$1
 androidx.compose.ui.node.ComposeUiNode$Companion$SetLayoutDirection$1
 androidx.compose.ui.node.ComposeUiNode$Companion$SetMeasurePolicy$1:
-    public static void invoke$37()
+    public static void invoke$40()
 androidx.compose.ui.node.ComposeUiNode$Companion$SetModifier$1:
-    public static void invoke$38()
+    public static void invoke$41()
 androidx.compose.ui.node.ComposeUiNode$Companion$SetResolvedCompositionLocals$1:
-    public static void invoke$39()
+    public static void invoke$42()
 androidx.compose.ui.node.ComposeUiNode$Companion$SetViewConfiguration$1
 androidx.compose.ui.node.ComposeUiNode$Companion$VirtualConstructor$1
 androidx.compose.ui.node.ComposeUiNode$Companion:
@@ -36152,7 +36220,7 @@ androidx.compose.ui.node.LayerPositionalProperties:
     public static void copyFrom()
     public static void copyFrom$1()
     public static boolean hasSameValuesAs()
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$269$03a6d961604b374ac0910d8983169a94be5d99ff45e5f28c8ed4f17fe6443148$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$268$03a6d961604b374ac0910d8983169a94be5d99ff45e5f28c8ed4f17fe6443148$0
 androidx.compose.ui.node.LayoutModifierNodeCoordinator$Companion
 androidx.compose.ui.node.LayoutModifierNodeCoordinator:
     public static final androidx.compose.ui.node.LayoutModifierNodeCoordinator$Companion Companion
@@ -36191,10 +36259,7 @@ androidx.compose.ui.node.LayoutNode:
     public static final androidx.compose.ui.node.LayoutNode$Companion Companion
     public static final androidx.compose.ui.node.LayoutNode$Companion$Constructor$1 Constructor
     public int compositeKeyHash
-    public androidx.compose.ui.viewinterop.AndroidViewHolder interopViewFactoryHolder
     public boolean isVirtualLookaheadRoot
-    public kotlin.jvm.functions.Function1 onAttach
-    public kotlin.jvm.functions.Function1 onDetach
     public static final synthetic kotlin.jvm.functions.Function0 access$getConstructor$cp()
     public static final synthetic java.util.Comparator access$getZComparator$cp()
     public static synthetic java.lang.String debugTreeToString$default(androidx.compose.ui.node.LayoutNode)
@@ -36210,6 +36275,7 @@ androidx.compose.ui.node.LayoutNode:
     public final int getHeight()
     public static androidx.compose.ui.node.NodeCoordinator getInnerCoordinator$ui_release()
     public static androidx.compose.ui.node.NodeCoordinator getInnerLayerCoordinator()
+    public static androidx.compose.ui.viewinterop.AndroidViewHolder getInteropViewFactoryHolder$ui_release()
     public static int getIntrinsicsUsageByParent$ui_release()
     public static androidx.compose.ui.node.LayoutNodeLayoutDelegate getLayoutDelegate$ui_release()
     public final androidx.compose.ui.unit.LayoutDirection getLayoutDirection()
@@ -36224,7 +36290,7 @@ androidx.compose.ui.node.LayoutNode:
     public static boolean getMeasurePending$ui_release()
     public static androidx.compose.ui.layout.MeasurePolicy getMeasurePolicy()
     public final int getMeasuredByParent$ui_release()
-    public static androidx.compose.ui.Modifier getModifier()
+    public final androidx.compose.ui.Modifier getModifier()
     public static boolean getNeedsOnPositionedDispatch$ui_release()
     public static androidx.compose.ui.node.NodeChain getNodes$ui_release()
     public static androidx.compose.ui.node.NodeCoordinator getOuterCoordinator$ui_release()
@@ -36260,8 +36326,11 @@ androidx.compose.ui.node.LayoutNode:
     public final void setCompositeKeyHash()
     public final void setCompositionLocalMap()
     public static void setInnerLayerCoordinatorIsDirty$ui_release()
+    public static void setInteropViewFactoryHolder$ui_release()
     public final void setLayoutDirection(androidx.compose.ui.unit.LayoutDirection)
     public static void setNeedsOnPositionedDispatch$ui_release()
+    public static void setOnAttach$ui_release()
+    public static void setOnDetach$ui_release()
     public static void setSemanticsId()
     public static void setSubcompositionsState$ui_release()
 androidx.compose.ui.node.LayoutNodeAlignmentLines:
@@ -36462,18 +36531,18 @@ androidx.compose.ui.node.NodeChain:
     public static androidx.compose.ui.Modifier$Node trimChain()
     public static void updateFrom$ui_release()
 androidx.compose.ui.node.NodeChainKt$fillVector$1:
-    public final java.lang.Boolean invoke$11()
+    public final java.lang.Boolean invoke$12()
 androidx.compose.ui.node.NodeChainKt:
     public static final synthetic androidx.compose.ui.node.NodeChainKt$SentinelHead$1 access$getSentinelHead$p()
 androidx.compose.ui.node.NodeCoordinator$Companion$onCommitAffectingLayer$1:
-    public final void invoke$41()
+    public final void invoke$44()
 androidx.compose.ui.node.NodeCoordinator$Companion$onCommitAffectingLayerParams$1:
-    public final void invoke$41()
+    public final void invoke$44()
 androidx.compose.ui.node.NodeCoordinator$Companion
 androidx.compose.ui.node.NodeCoordinator$drawBlock$1$1:
     public final void invoke()
 androidx.compose.ui.node.NodeCoordinator$drawBlock$1:
-    public static void invoke$42()
+    public static void invoke$45()
 androidx.compose.ui.node.NodeCoordinator$hit$1:
     public final void invoke()
 androidx.compose.ui.node.NodeCoordinator$hitNear$1:
@@ -36523,7 +36592,7 @@ androidx.compose.ui.node.NodeCoordinator:
     public final boolean withinLayerBounds-k-4lQ0M(long)
 androidx.compose.ui.node.NodeKind
 androidx.compose.ui.node.ObserverNodeOwnerScope$Companion$OnObserveReadsChanged$1:
-    public static void invoke$43()
+    public static void invoke$46()
 androidx.compose.ui.node.ObserverNodeOwnerScope$Companion
 androidx.compose.ui.node.ObserverNodeOwnerScope:
     public static final int $stable
@@ -36592,22 +36661,23 @@ androidx.compose.ui.node.Owner:
     public abstract void setShowLayoutBounds(boolean)
 androidx.compose.ui.node.OwnerSnapshotObserver$clearInvalidObservations$1
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingLayout$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingLayoutModifier$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingLayoutModifierInLookahead$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingLookahead$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingLookaheadMeasure$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingMeasure$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver$onCommitAffectingSemantics$1:
-    public final void invoke$44()
+    public final void invoke$47()
 androidx.compose.ui.node.OwnerSnapshotObserver:
     public static final int $stable
     static void <clinit>()
+    public static void clear$ui_release()
     public static void clearInvalidObservations$ui_release()
     public final void observeLayoutModifierSnapshotReads$ui_release(androidx.compose.ui.node.LayoutNode,boolean,kotlin.jvm.functions.Function0)
     public final void observeLayoutSnapshotReads$ui_release(androidx.compose.ui.node.LayoutNode,boolean,kotlin.jvm.functions.Function0)
@@ -36701,12 +36771,13 @@ androidx.compose.ui.platform.AndroidComposeView$ViewTreeOwners:
     public static androidx.lifecycle.LifecycleOwner getLifecycleOwner()
     public static androidx.savedstate.SavedStateRegistryOwner getSavedStateRegistryOwner()
 androidx.compose.ui.platform.AndroidComposeView$_inputModeManager$1
+androidx.compose.ui.platform.AndroidComposeView$addAndroidView$1$onInitializeAccessibilityNodeInfo$parentId$1
 androidx.compose.ui.platform.AndroidComposeView$configurationChangeObserver$1:
-    public final void invoke$45()
+    public final void invoke$48()
 androidx.compose.ui.platform.AndroidComposeView$dragAndDropModifierOnDragListener$1$$InternalSyntheticThrowCCEIfNotNull$23$e1674ab5d5cfc48cae10ec0c3fa51760263bb2d4fff2db7ca3c3645f45f39480$0
 androidx.compose.ui.platform.AndroidComposeView$dragAndDropModifierOnDragListener$1
 androidx.compose.ui.platform.AndroidComposeView$focusOwner$1:
-    public final void invoke$46()
+    public final void invoke$49()
 androidx.compose.ui.platform.AndroidComposeView$keyInputModifier$1:
     public static java.lang.Boolean invoke-ZmokQxo()
 androidx.compose.ui.platform.AndroidComposeView$onFocusChanged$1:
@@ -36715,12 +36786,14 @@ androidx.compose.ui.platform.AndroidComposeView$pointerIconService$1:
     public androidx.compose.ui.input.pointer.PointerIcon currentIcon
     public final synthetic androidx.compose.ui.platform.AndroidComposeView this$0
     public final void setIcon(androidx.compose.ui.input.pointer.PointerIcon)
+androidx.compose.ui.platform.AndroidComposeView$removeAndroidView$1:
+    public final void invoke()
 androidx.compose.ui.platform.AndroidComposeView$resendMotionEventOnLayout$1:
     public final void invoke()
 androidx.compose.ui.platform.AndroidComposeView$rotaryInputModifier$1:
-    public static java.lang.Boolean invoke$17()
+    public static java.lang.Boolean invoke$20()
 androidx.compose.ui.platform.AndroidComposeView$snapshotObserver$1:
-    public final void invoke$46()
+    public final void invoke$49()
 androidx.compose.ui.platform.AndroidComposeView$viewTreeOwners$2:
     public static androidx.compose.ui.platform.AndroidComposeView$ViewTreeOwners invoke()
 androidx.compose.ui.platform.AndroidComposeView:
@@ -36731,11 +36804,14 @@ androidx.compose.ui.platform.AndroidComposeView:
     public final androidx.compose.ui.Modifier rotaryInputModifier
     public final androidx.compose.ui.semantics.EmptySemanticsElement semanticsModifier
     public final float[] tmpMatrix
+    public static void addAndroidView()
+    public static void addExtraDataToAccessibilityNodeInfoHelper()
     public static boolean autofillSupported()
     public static java.lang.Object boundsUpdatesEventLoop()
     public final long calculatePositionInWindow-MK-Hz9U()
     public static boolean childSizeCanAffectParentSize()
     public final androidx.compose.ui.node.OwnedLayer createLayer()
+    public static void drawAndroidView()
     public static androidx.compose.ui.focus.FocusDirection getFocusDirection-P8AzH3I()
     public static int getFontWeightAdjustmentCompat(android.content.res.Configuration)
     public static boolean handleRotaryEvent()
@@ -36752,6 +36828,7 @@ androidx.compose.ui.platform.AndroidComposeView:
     public final void recycle$ui_release(androidx.compose.ui.node.OwnedLayer)
     public final void registerOnEndApplyChangesListener(kotlin.jvm.functions.Function0)
     public final void registerOnLayoutCompletedListener()
+    public static void removeAndroidView()
     public static void requestClearInvalidObservations()
     public final void requestOnPositionedCallback()
     public static synthetic void scheduleMeasureAndLayout$default(androidx.compose.ui.platform.AndroidComposeView)
@@ -36788,11 +36865,11 @@ androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$Trans
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$TranslateStatus
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$WhenMappings
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$onSendAccessibilityEvent$1:
-    public static java.lang.Boolean invoke$18()
+    public static java.lang.Boolean invoke$21()
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$scheduleScrollEventIfNeeded$1:
     public final void invoke()
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$scheduleScrollEventIfNeededLambda$1:
-    public static void invoke$47()
+    public static void invoke$50()
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$semanticComparator$$inlined$thenBy$1:
     public final synthetic java.util.Comparator $comparator
 androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1
@@ -36813,6 +36890,10 @@ androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat:
     public static boolean dispatchHoverEvent$ui_release()
     public static boolean getContentCaptureForceEnabledForTesting$ui_release()
     public static androidx.compose.ui.platform.coreshims.ContentCaptureSessionCompat getContentCaptureSessionCompat()
+    public static java.lang.String getExtraDataTestTraversalAfterVal$ui_release()
+    public static java.lang.String getExtraDataTestTraversalBeforeVal$ui_release()
+    public static java.util.HashMap getIdToAfterMap$ui_release()
+    public static java.util.HashMap getIdToBeforeMap$ui_release()
     public static androidx.compose.ui.platform.AccessibilityIterators$TextSegmentIterator getIteratorForGranularity()
     public static androidx.compose.ui.text.AnnotatedString getTextForTextField(androidx.compose.ui.semantics.SemanticsConfiguration)
     public static androidx.compose.ui.platform.AndroidComposeView getView()
@@ -36885,7 +36966,7 @@ androidx.compose.ui.platform.AndroidCompositionLocals_androidKt$LocalSavedStateR
 androidx.compose.ui.platform.AndroidCompositionLocals_androidKt$LocalView$1:
     public static android.view.View invoke$1()
 androidx.compose.ui.platform.AndroidCompositionLocals_androidKt$ProvideAndroidCompositionLocals$1$1:
-    public final void invoke$45()
+    public final void invoke$48()
 androidx.compose.ui.platform.AndroidCompositionLocals_androidKt$ProvideAndroidCompositionLocals$2:
     public final androidx.compose.runtime.DisposableEffectResult invoke()
 androidx.compose.ui.platform.AndroidCompositionLocals_androidKt$ProvideAndroidCompositionLocals$3:
@@ -36949,6 +37030,7 @@ androidx.compose.ui.platform.AndroidViewConfiguration:
 androidx.compose.ui.platform.AndroidViewsHandler:
     public static final int $stable
     static void <clinit>()
+    public static void drawView()
     public static java.lang.Void invalidateChildInParent()
 androidx.compose.ui.platform.CalculateMatrixToWindowApi21:
     public static void preConcat-tU-YjHk()
@@ -37014,7 +37096,7 @@ androidx.compose.ui.platform.DisposableSaveableStateRegistry_androidKt$Disposabl
     public final java.lang.Boolean invoke$7()
 androidx.compose.ui.platform.DragAndDropModifierOnDragListener$modifier$1:
     public static androidx.compose.ui.draganddrop.DragAndDropNode create()
-    public static void update$36()
+    public static void update$38()
 androidx.compose.ui.platform.DragAndDropModifierOnDragListener$rootDragAndDropNode$1
 androidx.compose.ui.platform.DragAndDropModifierOnDragListener:
     public final kotlin.jvm.functions.Function3 startDrag
@@ -37027,7 +37109,7 @@ androidx.compose.ui.platform.DrawChildContainer:
 androidx.compose.ui.platform.GlobalSnapshotManager$ensureStarted$1:
     public final java.lang.Object invoke$3()
 androidx.compose.ui.platform.GlobalSnapshotManager$ensureStarted$2:
-    public final void invoke$24()
+    public final void invoke$25()
 androidx.compose.ui.platform.GlobalSnapshotManager:
     public static final int $stable
     public static final androidx.compose.ui.platform.GlobalSnapshotManager INSTANCE
@@ -37040,7 +37122,12 @@ androidx.compose.ui.platform.InspectableModifier:
     public static androidx.compose.ui.platform.InspectableModifier$End getEnd()
 androidx.compose.ui.platform.InspectableValueKt$NoInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$17$b3d7704edbe7e5dcdda9e0566f3c900d4d81cf57bc150ea652dca978c065f409$0
 androidx.compose.ui.platform.InspectableValueKt$NoInspectorInfo$1
-androidx.compose.ui.platform.InspectableValueKt
+androidx.compose.ui.platform.InspectableValueKt:
+    public static final androidx.compose.ui.platform.InspectableValueKt$NoInspectorInfo$1 NoInspectorInfo
+    public static boolean isDebugInspectorInfoEnabled
+    static void <clinit>()
+    public static final kotlin.jvm.functions.Function1 getNoInspectorInfo()
+    public static final boolean isDebugInspectorInfoEnabled()
 androidx.compose.ui.platform.InspectionModeKt$LocalInspectionMode$1:
     public final java.lang.Boolean invoke$1()
 androidx.compose.ui.platform.InspectorInfo
@@ -37089,7 +37176,7 @@ androidx.compose.ui.platform.RenderNodeApi29:
     public final androidx.compose.ui.platform.AndroidComposeView ownerView
     static void <clinit>()
 androidx.compose.ui.platform.RenderNodeLayer$Companion$getMatrix$1:
-    public static void invoke$48()
+    public static void invoke$51()
 androidx.compose.ui.platform.RenderNodeLayer$Companion
 androidx.compose.ui.platform.RenderNodeLayer:
     public static final int $stable
@@ -37136,7 +37223,7 @@ androidx.compose.ui.platform.ViewCompositionStrategy:
 androidx.compose.ui.platform.ViewConfiguration:
     public abstract void getDoubleTapMinTimeMillis()
 androidx.compose.ui.platform.ViewLayer$Companion$getMatrix$1:
-    public static void invoke$49()
+    public static void invoke$52()
 androidx.compose.ui.platform.ViewLayer$Companion:
     public static boolean getHasRetrievedMethod()
     public static boolean getShouldUseDispatchDraw()
@@ -37152,6 +37239,7 @@ androidx.compose.ui.platform.ViewLayer:
     public final void updateOutlineResolver()
 androidx.compose.ui.platform.ViewLayerContainer:
     static void <clinit>()
+androidx.compose.ui.platform.ViewRootForInspector
 androidx.compose.ui.platform.ViewRootForTest$Companion
 androidx.compose.ui.platform.ViewRootForTest
 androidx.compose.ui.platform.WeakCache:
@@ -37198,7 +37286,7 @@ androidx.compose.ui.platform.WrappedComposition$setContent$1$1$2:
 androidx.compose.ui.platform.WrappedComposition$setContent$1$1:
     public final void invoke$2()
 androidx.compose.ui.platform.WrappedComposition$setContent$1:
-    public static void invoke$50()
+    public static void invoke$53()
 androidx.compose.ui.platform.WrappedComposition:
     public static androidx.compose.runtime.Composition getOriginal()
     public static androidx.compose.ui.platform.AndroidComposeView getOwner()
@@ -37235,11 +37323,11 @@ androidx.compose.ui.semantics.AccessibilityAction:
 androidx.compose.ui.semantics.AppendedSemanticsElement:
     static void <clinit>()
     public final androidx.compose.ui.semantics.CoreSemanticsModifierNode create()
-    public final void update$37()
+    public final void update$39()
 androidx.compose.ui.semantics.ClearAndSetSemanticsElement:
     static void <clinit>()
     public final androidx.compose.ui.semantics.CoreSemanticsModifierNode create()
-    public final void update$37()
+    public final void update$39()
 androidx.compose.ui.semantics.CollectionInfo:
     static void <clinit>()
     public static int getColumnCount()
@@ -37253,7 +37341,7 @@ androidx.compose.ui.semantics.CoreSemanticsModifierNode:
 androidx.compose.ui.semantics.CustomAccessibilityAction
 androidx.compose.ui.semantics.EmptySemanticsElement:
     public static androidx.compose.ui.semantics.EmptySemanticsModifier create()
-    public static void update$38()
+    public static void update$40()
 androidx.compose.ui.semantics.EmptySemanticsModifier:
     static void <clinit>()
 androidx.compose.ui.semantics.LiveRegionMode$Companion
@@ -37261,7 +37349,6 @@ androidx.compose.ui.semantics.LiveRegionMode
 androidx.compose.ui.semantics.ProgressBarRangeInfo$Companion
 androidx.compose.ui.semantics.ProgressBarRangeInfo:
     public static final androidx.compose.ui.semantics.ProgressBarRangeInfo$Companion Companion
-    public final float current
     public static float getCurrent()
     public static kotlin.ranges.ClosedFloatRange getRange()
     public static int getSteps()
@@ -37335,7 +37422,7 @@ androidx.compose.ui.semantics.SemanticsConfiguration:
 androidx.compose.ui.semantics.SemanticsConfigurationKt$getOrNull$1
 androidx.compose.ui.semantics.SemanticsModifierKt:
     public static final int generateSemanticsId()
-    public static final androidx.compose.ui.Modifier semantics(androidx.compose.ui.Modifier,boolean,kotlin.jvm.functions.Function1)
+    public static synthetic androidx.compose.ui.Modifier semantics$default(androidx.compose.ui.Modifier,kotlin.jvm.functions.Function1)
 androidx.compose.ui.semantics.SemanticsNode$emitFakeNodes$fakeNode$1:
     public final void invoke$10()
 androidx.compose.ui.semantics.SemanticsNode$emitFakeNodes$fakeNode$2:
@@ -37419,7 +37506,7 @@ androidx.compose.ui.semantics.SemanticsProperties:
     public static androidx.compose.ui.semantics.SemanticsPropertyKey getTraversalIndex()
     public static androidx.compose.ui.semantics.SemanticsPropertyKey getVerticalScrollAxisRange()
 androidx.compose.ui.semantics.SemanticsPropertiesAndroid$TestTagsAsResourceId$1:
-    public static java.lang.Boolean invoke$20()
+    public static java.lang.Boolean invoke$22()
 androidx.compose.ui.semantics.SemanticsPropertiesAndroid:
     public static final int $stable
     public static final androidx.compose.ui.semantics.SemanticsPropertiesAndroid INSTANCE
@@ -37428,9 +37515,11 @@ androidx.compose.ui.semantics.SemanticsPropertiesKt$ActionPropertyKey$1:
     public static androidx.compose.ui.semantics.AccessibilityAction invoke()
 androidx.compose.ui.semantics.SemanticsPropertiesKt:
     public static void clearTextSubstitution$default(androidx.compose.ui.semantics.SemanticsPropertyReceiver,kotlin.jvm.functions.Function0)
+    public static final void disabled(androidx.compose.ui.semantics.SemanticsPropertyReceiver)
     public static void getTextLayoutResult$default(androidx.compose.ui.semantics.SemanticsPropertyReceiver,kotlin.jvm.functions.Function1)
     public static void scrollBy$default(androidx.compose.ui.semantics.SemanticsPropertyReceiver,kotlin.jvm.functions.Function2)
     public static final void setHorizontalScrollAxisRange(androidx.compose.ui.semantics.SemanticsPropertyReceiver,androidx.compose.ui.semantics.ScrollAxisRange)
+    public static final void setProgressBarRangeInfo(androidx.compose.ui.semantics.SemanticsPropertyReceiver,androidx.compose.ui.semantics.ProgressBarRangeInfo)
     public static final void setShowingTextSubstitution(androidx.compose.ui.semantics.SemanticsPropertyReceiver,boolean)
     public static final void setText(androidx.compose.ui.semantics.SemanticsPropertyReceiver,androidx.compose.ui.text.AnnotatedString)
     public static final void setTextSubstitution(androidx.compose.ui.semantics.SemanticsPropertyReceiver,androidx.compose.ui.text.AnnotatedString)
@@ -38216,7 +38305,7 @@ androidx.compose.ui.text.font.TypefaceResult$Immutable:
     public final boolean getCacheable()
 androidx.compose.ui.text.font.TypefaceResult:
     public abstract boolean getCacheable()
-androidx.compose.ui.text.input.CommitTextCommand$$InternalSyntheticThrowCCEIfNotNull$288$28ac468c36c479d67d181b689c213384af8f8c0befab3f3dc2d08182b5e8f464$0
+androidx.compose.ui.text.input.CommitTextCommand$$InternalSyntheticThrowCCEIfNotNull$287$28ac468c36c479d67d181b689c213384af8f8c0befab3f3dc2d08182b5e8f464$0
 androidx.compose.ui.text.input.CommitTextCommand
 androidx.compose.ui.text.input.CursorAnchorInfoApi33Helper$$InternalSyntheticApiModelOutline$19$4cb84e6e8e61de69f0c96ea9bd5f39684f9fbf4c80aaf5379c25a6a4f3e0ea84$0
 androidx.compose.ui.text.input.CursorAnchorInfoApi33Helper$$InternalSyntheticApiModelOutline$3$4cb84e6e8e61de69f0c96ea9bd5f39684f9fbf4c80aaf5379c25a6a4f3e0ea84$0
@@ -38284,7 +38373,7 @@ androidx.compose.ui.text.input.PlatformImeOptions
 androidx.compose.ui.text.input.PlatformTextInputService
 androidx.compose.ui.text.input.RecordingInputConnection
 androidx.compose.ui.text.input.SetComposingRegionCommand
-androidx.compose.ui.text.input.SetComposingTextCommand$$InternalSyntheticThrowCCEIfNotNull$288$5c8908dba92fbd5044df9729aff07e3715be5e6cdcab0236e2bb46c1a0c6e3b0$0
+androidx.compose.ui.text.input.SetComposingTextCommand$$InternalSyntheticThrowCCEIfNotNull$287$5c8908dba92fbd5044df9729aff07e3715be5e6cdcab0236e2bb46c1a0c6e3b0$0
 androidx.compose.ui.text.input.SetComposingTextCommand
 androidx.compose.ui.text.input.SetSelectionCommand
 androidx.compose.ui.text.input.TextFieldValue$Companion$Saver$1
@@ -38309,7 +38398,7 @@ androidx.compose.ui.text.input.TextInputServiceAndroid$baseInputConnection$2:
     public static android.view.inputmethod.BaseInputConnection invoke()
 androidx.compose.ui.text.input.TextInputServiceAndroid$createInputConnection$1
 androidx.compose.ui.text.input.TextInputServiceAndroid$onEditCommand$1:
-    public static void invoke$53()
+    public static void invoke$56()
 androidx.compose.ui.text.input.TextInputServiceAndroid$onImeActionPerformed$1:
     public static void invoke-KlQnJC8()
 androidx.compose.ui.text.input.TextInputServiceAndroid:
@@ -38410,7 +38499,7 @@ androidx.compose.ui.text.platform.URLSpanCache:
 androidx.compose.ui.text.platform.extensions.LocaleExtensions_androidKt
 androidx.compose.ui.text.platform.extensions.PlaceholderExtensions_androidKt
 androidx.compose.ui.text.platform.extensions.SpannableExtensions_androidKt$setFontAttributes$1:
-    public static void invoke$54()
+    public static void invoke$57()
 androidx.compose.ui.text.platform.extensions.SpannableExtensions_androidKt:
     public static final void setBackground-RPmYEkk(android.text.Spannable,long,int,int)
     public static final void setLocaleList(android.text.Spannable,androidx.compose.ui.text.intl.LocaleList,int,int)
@@ -38622,8 +38711,6 @@ androidx.compose.ui.unit.DpOffset:
 androidx.compose.ui.unit.DpSize$Companion
 androidx.compose.ui.unit.DpSize:
     public static final androidx.compose.ui.unit.DpSize$Companion Companion
-    public static final float getHeight-D9Ej5fM(long)
-    public static final float getWidth-D9Ej5fM(long)
 androidx.compose.ui.unit.FontScaling
 androidx.compose.ui.unit.FontScalingKt:
     public static final boolean getDisableNonLinearFontScalingInCompose()
@@ -38679,8 +38766,100 @@ androidx.compose.ui.unit.fontscaling.FontScaleConverterTable:
     public static final int $stable
     public static final androidx.compose.ui.unit.fontscaling.FontScaleConverterTable$Companion Companion
 androidx.compose.ui.unit.fontscaling.MathUtils
-androidx.compose.ui.util.MathHelpersKt
-androidx.compose.ui.viewinterop.AndroidViewHolder
+androidx.compose.ui.viewinterop.AndroidViewHolder$Companion$OnCommitAffectingUpdate$1:
+    public static void invoke$58()
+androidx.compose.ui.viewinterop.AndroidViewHolder$Companion
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$1:
+    public static void invoke$59()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$2:
+    public static void invoke$60()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$3:
+    public final void invoke$61()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$4:
+    public final void invoke$61()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$1:
+    public final void invoke$3()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$2:
+    public final void invoke$3()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$1:
+    public final void invoke$10()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$2:
+    public final void invoke$20()
+androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$3:
+    public final void invoke$9()
+androidx.compose.ui.viewinterop.AndroidViewHolder$onNestedFling$1:
+    public final java.lang.Object invoke$3()
+androidx.compose.ui.viewinterop.AndroidViewHolder$onNestedPreFling$1:
+    public final java.lang.Object invoke$3()
+androidx.compose.ui.viewinterop.AndroidViewHolder$release$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.AndroidViewHolder$reset$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.AndroidViewHolder$runInvalidate$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.AndroidViewHolder$runUpdate$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.AndroidViewHolder$update$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.AndroidViewHolder:
+    public static final int $stable
+    public static final androidx.compose.ui.viewinterop.AndroidViewHolder$Companion Companion
+    public static final androidx.compose.ui.viewinterop.AndroidViewHolder$Companion$OnCommitAffectingUpdate$1 OnCommitAffectingUpdate
+    public final int compositeKeyHash
+    static void <clinit>()
+    public static final synthetic kotlin.jvm.functions.Function1 access$getOnCommitAffectingUpdate$cp()
+    public final void invalidateOrDefer()
+    public abstract int obtainMeasureSpec()
+    public abstract void remeasure()
+androidx.compose.ui.viewinterop.AndroidViewHolder_androidKt:
+    public static final synthetic androidx.compose.ui.viewinterop.AndroidViewHolder_androidKt$NoOpScrollConnection$1 access$getNoOpScrollConnection$p()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$$inlined$ReusableComposeNode$1
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$1:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$1
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$2
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$2$3
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$3$1:
+    public final void invoke$62()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$3$2:
+    public final void invoke$62()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$AndroidView$4:
+    public final synthetic int $$default
+    public final void invoke$2()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$NoOpUpdate$1:
+    public static void invoke$63()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1:
+    public final androidx.compose.ui.node.LayoutNode invoke()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$1:
+    public static void invoke$64()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$2:
+    public static void invoke$65()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$3:
+    public static void invoke$66()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$4:
+    public static void invoke$67()
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$5$WhenMappings
+androidx.compose.ui.viewinterop.AndroidView_androidKt$updateViewHolderParams$5:
+    public static void invoke$68()
+androidx.compose.ui.viewinterop.AndroidView_androidKt:
+    public static final androidx.compose.ui.viewinterop.AndroidView_androidKt$NoOpUpdate$1 NoOpUpdate
+    static void <clinit>()
+    public static final kotlin.jvm.functions.Function1 getNoOpUpdate()
+androidx.compose.ui.viewinterop.ViewFactoryHolder$releaseBlock$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.ViewFactoryHolder$resetBlock$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.ViewFactoryHolder$updateBlock$1:
+    public final void invoke()
+androidx.compose.ui.viewinterop.ViewFactoryHolder:
+    public static final int $stable
+    public final int compositeKeyHash
+    public final java.lang.String saveStateKey
+    public final androidx.compose.runtime.saveable.SaveableStateRegistry saveStateRegistry
+    static void <clinit>()
+    public static void registerSaveStateProvider()
+    public static void unregisterSaveStateProvider()
 androidx.compose.ui.window.SecureFlagPolicy$EnumUnboxingLocalUtility
 androidx.compose.ui.window.SecureFlagPolicy
 androidx.concurrent.futures.AbstractResolvableFuture$$InternalSyntheticThrowCCEIfNotNull$15$55dea8fb21d2d9b463eef9ac6e0028a5ce984ce53c3e30d133ce76e755bdaf0a$0
@@ -38912,7 +39091,6 @@ androidx.core.view.AccessibilityDelegateCompat:
     public static android.view.View$AccessibilityDelegate getBridge()
     public static boolean isSpanStillValid()
     public static void onInitializeAccessibilityEvent()
-    public static void onInitializeAccessibilityNodeInfo()
     public static void onPopulateAccessibilityEvent()
     public static boolean onRequestSendAccessibilityEvent()
     public static boolean performAccessibilityAction()
@@ -38938,6 +39116,10 @@ androidx.core.view.MenuHostHelper:
     public static boolean onMenuItemSelected()
     public static void onPrepareMenu()
 androidx.core.view.MenuProvider
+androidx.core.view.NestedScrollingParentHelper:
+    public int mNestedScrollAxesNonTouch
+    public int mNestedScrollAxesTouch
+    public static int getNestedScrollAxes()
 androidx.core.view.OnApplyWindowInsetsListener:
     public abstract androidx.core.view.WindowInsetsCompat onApplyWindowInsets(android.view.View,androidx.core.view.WindowInsetsCompat)
 androidx.core.view.OnReceiveContentViewBehavior
@@ -39168,7 +39350,7 @@ androidx.core.view.accessibility.AccessibilityNodeInfoCompat:
     public static void setPackageName()
     public final void setPaneTitle(java.lang.CharSequence)
     public static void setParent()
-    public static void setParent$1()
+    public final void setParent(android.view.View,int)
     public static void setPassword()
     public static void setRangeInfo()
     public final void setRoleDescription(java.lang.String)
@@ -39180,10 +39362,11 @@ androidx.core.view.accessibility.AccessibilityNodeInfoCompat:
     public static void setText()
     public static void setTextSelection()
     public static void setTraversalAfter()
-    public static void setTraversalBefore()
-    public static void setTraversalBefore$1()
+    public final void setTraversalAfter(androidx.compose.ui.viewinterop.AndroidViewHolder)
+    public final void setTraversalBefore(android.view.View,int)
+    public final void setTraversalBefore(androidx.compose.ui.viewinterop.AndroidViewHolder)
     public static void setViewIdResourceName()
-    public static void setVisibleToUser()
+    public final void setVisibleToUser(boolean)
     public static android.view.accessibility.AccessibilityNodeInfo unwrap()
     public static androidx.core.view.accessibility.AccessibilityNodeInfoCompat wrapNonNullInstance(android.view.accessibility.AccessibilityNodeInfo)
 androidx.core.view.accessibility.AccessibilityNodeProviderCompat:
@@ -39585,8 +39768,6 @@ androidx.lifecycle.ViewTreeLifecycleOwner$findViewTreeLifecycleOwner$1:
     public final android.view.View invoke()
 androidx.lifecycle.ViewTreeLifecycleOwner$findViewTreeLifecycleOwner$2:
     public static androidx.lifecycle.LifecycleOwner invoke$1()
-androidx.lifecycle.ViewTreeLifecycleOwner:
-    public static final void set(android.view.View,androidx.lifecycle.LifecycleOwner)
 androidx.lifecycle.ViewTreeViewModelStoreOwner$findViewTreeViewModelStoreOwner$1:
     public final android.view.View invoke()
 androidx.lifecycle.ViewTreeViewModelStoreOwner$findViewTreeViewModelStoreOwner$2:
@@ -39702,8 +39883,6 @@ androidx.savedstate.ViewTreeSavedStateRegistryOwner$findViewTreeSavedStateRegist
     public final android.view.View invoke()
 androidx.savedstate.ViewTreeSavedStateRegistryOwner$findViewTreeSavedStateRegistryOwner$2:
     public static androidx.savedstate.SavedStateRegistryOwner invoke$1()
-androidx.savedstate.ViewTreeSavedStateRegistryOwner:
-    public static final void set(android.view.View,androidx.savedstate.SavedStateRegistryOwner)
 androidx.startup.AppInitializer:
     public static void discoverAndInitialize()
     public static java.lang.Object doInitialize()
@@ -40014,7 +40193,7 @@ coil.compose.ConstraintsSizeResolver:
 coil.compose.ContentPainterElement:
     static void <clinit>()
     public static coil.compose.ContentPainterNode create()
-    public static void update$39()
+    public static void update$41()
 coil.compose.ContentPainterNode:
     public static final int $stable
     static void <clinit>()
@@ -40641,15 +40820,15 @@ com.fastgallery.app.FastGalleryApp:
 com.fastgallery.app.MainActivity$$InternalSyntheticApiModelOutline$3$701e320e76451534a74c0b44213afc827f6c89ce927df941b9627c33ef7a0920$15
 com.fastgallery.app.MainActivity$$InternalSyntheticApiModelOutline$3$701e320e76451534a74c0b44213afc827f6c89ce927df941b9627c33ef7a0920$8
 com.fastgallery.app.MainActivity$onCreate$2$1$10$1:
-    public final void invoke$55()
+    public final void invoke$69()
 com.fastgallery.app.MainActivity$onCreate$2$1$11$1:
-    public final void invoke$55()
+    public final void invoke$69()
 com.fastgallery.app.MainActivity$onCreate$2$1$12$1:
-    public final void invoke$55()
+    public final void invoke$69()
 com.fastgallery.app.MainActivity$onCreate$2$1$13$1:
     public final void invoke()
 com.fastgallery.app.MainActivity$onCreate$2$1$14$1:
-    public static void invoke$56()
+    public static void invoke$70()
 com.fastgallery.app.MainActivity$onCreate$2$1$15$1:
     public final void invoke$6()
 com.fastgallery.app.MainActivity$onCreate$2$1$16$1:
@@ -40659,19 +40838,19 @@ com.fastgallery.app.MainActivity$onCreate$2$1$17$1:
 com.fastgallery.app.MainActivity$onCreate$2$1$18$1:
     public final void invoke()
 com.fastgallery.app.MainActivity$onCreate$2$1$19$1:
-    public static void invoke$57()
+    public static void invoke$71()
 com.fastgallery.app.MainActivity$onCreate$2$1$20$1:
-    public static void invoke$58()
+    public static void invoke$72()
 com.fastgallery.app.MainActivity$onCreate$2$1$21$1:
     public final void invoke$6()
 com.fastgallery.app.MainActivity$onCreate$2$1$3$1:
-    public static void invoke$59()
+    public static void invoke$73()
 com.fastgallery.app.MainActivity$onCreate$2$1$4$1:
-    public static void invoke$60()
+    public static void invoke$74()
 com.fastgallery.app.MainActivity$onCreate$2$1$5$1:
     public final void invoke()
 com.fastgallery.app.MainActivity$onCreate$2$1$6$1:
-    public static void invoke$61()
+    public static void invoke$75()
 com.fastgallery.app.MainActivity$onCreate$2$1$7$1:
     public final void invoke()
 com.fastgallery.app.MainActivity$onCreate$2$1$8$1:
@@ -40730,6 +40909,7 @@ com.fastgallery.app.data.LockedVaultRepository:
 com.fastgallery.app.data.MediaStoreRepository$MutableAlbumBuilder:
     public static long getBucketId()
     public static int getCount()
+    public static boolean getCoverIsVideo()
     public static android.net.Uri getCoverUri()
     public static long getLatestTimestampMs()
     public static java.lang.String getName()
@@ -40740,9 +40920,9 @@ com.fastgallery.app.data.MediaStoreRepository$buildAlbums$2:
 com.fastgallery.app.data.MediaStoreRepository$buildTimelineEntries$2:
     public int label
     public final java.lang.Object invoke$3()
-com.fastgallery.app.data.MediaStoreRepository$loadPhotosProgressive$1:
+com.fastgallery.app.data.MediaStoreRepository$loadMediaProgressive$1:
     public final java.lang.Object invoke$19()
-com.fastgallery.app.data.MediaStoreRepository$loadTrashedPhotos$2:
+com.fastgallery.app.data.MediaStoreRepository$loadTrashedMedia$2:
     public int label
     public final java.lang.Object invoke$3()
 com.fastgallery.app.data.MediaStoreRepository$observeMediaChanges$1:
@@ -40750,10 +40930,12 @@ com.fastgallery.app.data.MediaStoreRepository$observeMediaChanges$1:
 com.fastgallery.app.data.MediaStoreRepository:
     public static final int $stable
     static void <clinit>()
+    public static final java.lang.String access$buildMediaTypeSelection(com.fastgallery.app.data.MediaStoreRepository,boolean,boolean)
     public static java.lang.Object buildAlbums(java.util.List,kotlin.coroutines.jvm.internal.ContinuationImpl)
+    public static java.lang.String buildMediaTypeSelection()
     public static java.lang.String[] buildProjection()
-    public static kotlinx.coroutines.flow.Flow loadPhotosProgressive()
-    public final java.lang.Object loadTrashedPhotos(kotlin.coroutines.Continuation)
+    public static kotlinx.coroutines.flow.Flow loadMediaProgressive()
+    public final java.lang.Object loadTrashedMedia(boolean,boolean,kotlin.coroutines.Continuation)
     public static kotlinx.coroutines.flow.Flow observeMediaChanges()
 com.fastgallery.app.data.PermissionHelper:
     public static final com.fastgallery.app.data.PermissionHelper INSTANCE
@@ -40765,7 +40947,10 @@ com.fastgallery.app.data.PermissionHelper:
 com.fastgallery.app.data.PermissionStatus:
     static void <clinit>()
     public static boolean getCanManageMedia()
+    public static boolean getHasImageAccess()
     public static boolean getHasMediaAccess()
+    public static boolean getHasVideoAccess()
+    public final boolean getNeedsVideoPermission()
     public static boolean isDeviceSecure()
     public static boolean isPartialAccess()
 com.fastgallery.app.image.GalleryImageLoader
@@ -40775,6 +40960,7 @@ com.fastgallery.app.image.ThumbnailFetcher$Factory:
     public static coil.fetch.Fetcher create$5()
 com.fastgallery.app.image.ThumbnailFetcher:
     public static java.lang.Object decodeDownsampled()
+    public static java.lang.Object decodeVideoFrame()
     public static java.lang.Object loadFastThumbnail()
 com.fastgallery.app.image.ThumbnailKeyer:
     public static java.lang.String key$2()
@@ -40783,10 +40969,12 @@ com.fastgallery.app.image.ThumbnailRequest:
     static void <clinit>()
     public static int getSizePx()
     public static android.net.Uri getUri()
+    public static boolean isVideo()
 com.fastgallery.app.model.AlbumItem:
     static void <clinit>()
     public final long getBucketId()
     public static int getCount()
+    public static boolean getCoverIsVideo()
     public static android.net.Uri getCoverUri()
     public final java.lang.String getName()
 com.fastgallery.app.model.GalleryTab:
@@ -40795,7 +40983,6 @@ com.fastgallery.app.model.LibrarySection:
     public static final synthetic kotlin.enums.EnumEntries $ENTRIES
 com.fastgallery.app.model.PhotoItem:
     static void <clinit>()
-    public synthetic void <init>(long,android.net.Uri,java.lang.String,long,long,int,int,long,java.lang.String,long,java.lang.String,java.lang.String,long,java.lang.String,java.lang.String,boolean,boolean)
     public static com.fastgallery.app.model.PhotoItem copy()
     public static long getBucketId()
     public static java.lang.String getBucketName()
@@ -40804,6 +40991,8 @@ com.fastgallery.app.model.PhotoItem:
     public static long getDayKey()
     public static java.lang.String getDayLabel()
     public static java.lang.String getDisplayName()
+    public static java.lang.String getDurationLabel()
+    public static long getDurationMs()
     public static int getHeight()
     public static long getId()
     public static java.lang.String getMimeType()
@@ -40812,6 +41001,7 @@ com.fastgallery.app.model.PhotoItem:
     public static long getSizeBytes()
     public static int getWidth()
     public static boolean isFavorite()
+    public static boolean isVideo()
 com.fastgallery.app.model.TimelineEntry$Header:
     static void <clinit>()
     public static int getCount()
@@ -40835,9 +41025,12 @@ com.fastgallery.app.ui.GalleryUiState:
     public final java.util.List getFavoriteEntries()
     public final java.util.List getFavoritePhotos()
     public final int getGridColumns()
+    public static boolean getHasImageAccess()
     public final boolean getHasPermission()
+    public final boolean getHasVideoAccess()
     public final java.util.List getLockedEntries()
     public final java.util.List getLockedPhotos()
+    public final boolean getNeedsVideoPermission()
     public final com.fastgallery.app.model.AlbumItem getSelectedAlbum()
     public final com.fastgallery.app.model.LibrarySection getSelectedLibrarySection()
     public final java.util.List getTimelineEntries()
@@ -40954,7 +41147,7 @@ com.fastgallery.app.ui.components.AlbumsScreenKt$AlbumsGridScreen$1$invoke$lambd
 com.fastgallery.app.ui.components.AlbumsScreenKt$AlbumsGridScreen$1$invoke$lambda$7$lambda$6$$inlined$items$default$3:
     public final java.lang.Object invoke$12()
 com.fastgallery.app.ui.components.AlbumsScreenKt$AlbumsGridScreen$1$invoke$lambda$7$lambda$6$$inlined$items$default$4:
-    public final void invoke$62()
+    public final void invoke$76()
 com.fastgallery.app.ui.components.AlbumsScreenKt$AlbumsGridScreen$1:
     public final void invoke$21()
 com.fastgallery.app.ui.components.ComposableSingletons$GalleryRootScreenKt$lambda-1$1:
@@ -40966,9 +41159,9 @@ com.fastgallery.app.ui.components.ComposableSingletons$GalleryRootScreenKt:
     public static kotlin.jvm.functions.Function2 getLambda-1$app_release()
     public static kotlin.jvm.functions.Function2 getLambda-2$app_release()
 com.fastgallery.app.ui.components.ComposableSingletons$PermissionScreenKt$lambda-1$1:
-    public final void invoke$63()
+    public final void invoke$77()
 com.fastgallery.app.ui.components.ComposableSingletons$PermissionScreenKt$lambda-2$1:
-    public final void invoke$63()
+    public final void invoke$77()
 com.fastgallery.app.ui.components.ComposableSingletons$PermissionScreenKt:
     public static final com.fastgallery.app.ui.components.ComposableSingletons$PermissionScreenKt INSTANCE
     public static kotlin.jvm.functions.Function3 getLambda-1$app_release()
@@ -41004,7 +41197,7 @@ com.fastgallery.app.ui.components.FastScrollerKt$GridFastScroller$4$1$3$1:
 com.fastgallery.app.ui.components.FastScrollerKt$GridFastScroller$4$1:
     public final void invoke$21()
 com.fastgallery.app.ui.components.FastScrollerKt$GridFastScroller$4:
-    public final void invoke$64()
+    public final void invoke$78()
 com.fastgallery.app.ui.components.FastScrollerKt:
     public static final void access$GridFastScroller$lambda$3(androidx.compose.runtime.MutableState,boolean)
     public static final void access$GridFastScroller$lambda$6(androidx.compose.runtime.MutableState,boolean)
@@ -41015,13 +41208,18 @@ com.fastgallery.app.ui.components.GalleryIcons:
     public static androidx.compose.ui.graphics.vector.ImageVector getAlbums()
     public static androidx.compose.ui.graphics.vector.ImageVector getLibrary()
     public static androidx.compose.ui.graphics.vector.ImageVector getLock()
+    public static androidx.compose.ui.graphics.vector.ImageVector getPause()
     public static androidx.compose.ui.graphics.vector.ImageVector getPhotos()
     public static androidx.compose.ui.graphics.vector.ImageVector getRestore()
     public static androidx.compose.ui.graphics.vector.ImageVector getUnlock()
+    public static androidx.compose.ui.graphics.vector.ImageVector getVolumeOff()
+    public static androidx.compose.ui.graphics.vector.ImageVector getVolumeOn()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$$InternalSyntheticLambda$4$1bd7875cf7a1d2f0f496b20ac2eff32ab5ea00ed0ff3d50458ec36267c58bc2e$0:
     public final synthetic int f$4
 com.fastgallery.app.ui.components.GalleryRootScreenKt$$InternalSyntheticLambda$4$caf11d5637ed8a9539318e4ca1667a12dd2002626449849cdb27c2ec6a631dce$0:
     public final synthetic int f$6
+com.fastgallery.app.ui.components.GalleryRootScreenKt$AccessBanner$1:
+    public final void invoke$2()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$FloatingMaterialNavBar$1:
     public final void invoke$2()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$GalleryRootScreen$2$1:
@@ -41034,11 +41232,9 @@ com.fastgallery.app.ui.components.GalleryRootScreenKt$GalleryRootScreen$6$4$2$1$
 com.fastgallery.app.ui.components.GalleryRootScreenKt$GalleryRootScreen$6$4$2$1$1:
     public final java.lang.Object invoke$3()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$GalleryRootScreen$6$5:
-    public final void invoke$64()
+    public final void invoke$78()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$GalleryRootScreen$6$7:
-    public final void invoke$65()
-com.fastgallery.app.ui.components.GalleryRootScreenKt$PartialAccessBar$1:
-    public final void invoke$2()
+    public final void invoke$79()
 com.fastgallery.app.ui.components.GalleryRootScreenKt$TopHeaderBar$1$1:
     public final void invoke$2()
 com.fastgallery.app.ui.components.GalleryRootScreenKt:
@@ -41048,13 +41244,13 @@ com.fastgallery.app.ui.components.LibraryScreenKt$$InternalSyntheticLambda$4$e67
 com.fastgallery.app.ui.components.LibraryScreenKt$$InternalSyntheticLambda$6$a29eb8829e22dc4a1870a16e024864ed49f835eb20244c83a29201b506fe0f4e$0:
     public final synthetic int f$8
 com.fastgallery.app.ui.components.LibraryScreenKt$LibraryScreen$1$1$1:
-    public final void invoke$66()
+    public final void invoke$80()
 com.fastgallery.app.ui.components.LibraryScreenKt$LibraryScreen$1$1$2:
-    public final void invoke$66()
+    public final void invoke$80()
 com.fastgallery.app.ui.components.LibraryScreenKt$LibraryTileCard$1:
     public final void invoke$2()
-com.fastgallery.app.ui.components.PermissionScreenKt$$InternalSyntheticLambda$4$a60c22f90008645f02871b2aa0c1802cfe2143e86ea5ecb5290cac099fd94be0$1:
-    public final synthetic int f$7
+com.fastgallery.app.ui.components.PermissionScreenKt$$InternalSyntheticLambda$4$51e9739384e7dcb1fbdbfc0b6fa68cf2e46830f1e11d60f6aa07c9d5eadc74be$1:
+    public final synthetic int f$8
 com.fastgallery.app.ui.components.PermissionScreenKt$PermissionRowCard$1$1$3:
     public final void invoke$2()
 com.fastgallery.app.ui.components.PermissionScreenKt$PermissionRowCard$1:
@@ -41077,7 +41273,7 @@ com.fastgallery.app.ui.components.PhotoGridScreenKt$PhotoTimelineGrid$1$invoke$l
 com.fastgallery.app.ui.components.PhotoGridScreenKt$PhotoTimelineGrid$1$invoke$lambda$11$lambda$10$$inlined$items$3:
     public final java.lang.Object invoke$12()
 com.fastgallery.app.ui.components.PhotoGridScreenKt$PhotoTimelineGrid$1$invoke$lambda$11$lambda$10$$inlined$items$4:
-    public final void invoke$62()
+    public final void invoke$76()
 com.fastgallery.app.ui.components.PhotoGridScreenKt$PhotoTimelineGrid$1:
     public final void invoke$21()
 com.fastgallery.app.ui.components.PhotoGridScreenKt$PredictiveThumbnailPreloader$2$1$3:
@@ -41095,9 +41291,9 @@ com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$1$1:
     public int label
     public final java.lang.Object invoke$3()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$2:
-    public static void invoke$67()
+    public static void invoke$81()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$3:
-    public final void invoke$64()
+    public final void invoke$78()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$4$1$1$1$1$1$updated$1:
     public int label
     public final java.lang.Object invoke$3()
@@ -41125,9 +41321,9 @@ com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$4$1$1$
     public final java.lang.Object invoke$3()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$4$WhenMappings
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$4:
-    public final void invoke$64()
+    public final void invoke$78()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$PhotoViewerScreen$4$6:
-    public final void invoke$65()
+    public final void invoke$79()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$ZoomablePhotoPage$2$1$1$1:
     public final java.lang.Object invoke$3()
 com.fastgallery.app.ui.components.PhotoViewerScreenKt$ZoomablePhotoPage$2$1:
@@ -41144,10 +41340,49 @@ com.fastgallery.app.ui.components.PhotoViewerScreenKt:
     public static final boolean PhotoViewerScreen$lambda$5(androidx.compose.runtime.MutableState)
     public static final boolean PhotoViewerScreen$lambda$8(androidx.compose.runtime.MutableState)
     public static final void PhotoViewerScreen$lambda$9(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$PhotoViewerScreen$lambda$12(androidx.compose.runtime.MutableFloatState,float)
     public static final void access$ZoomablePhotoPage$lambda$51(androidx.compose.runtime.MutableFloatState,float)
     public static final void access$ZoomablePhotoPage$lambda$54(androidx.compose.runtime.MutableFloatState,float)
     public static final void access$ZoomablePhotoPage$lambda$57(androidx.compose.runtime.MutableFloatState,float)
     public static final void access$ZoomablePhotoPage$lambda$60(androidx.compose.runtime.MutableFloatState,float)
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$2$1:
+    public int label
+    public final java.lang.Object invoke$3()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$3$1:
+    public final java.lang.Object invoke$3()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$4$1:
+    public final java.lang.Object invoke$6()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$5$1$1$2:
+    public final java.lang.Object invoke$3()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$5$1$1:
+    public final java.lang.Object invoke$7()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$5$1:
+    public final java.lang.Object invoke$6()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$$InternalSyntheticLambda$7$edd01aaa1df4a15573e3fc2b6ca776c8414b46fd895f126a1cf4f66324585feb$3:
+    public final synthetic androidx.compose.foundation.layout.RowScope f$1
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$3$1:
+    public final void invoke()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$5$1$1:
+    public final void invoke()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$5$2:
+    public final void invoke$2()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$5$5$1:
+    public final void invoke()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6$5$6:
+    public final void invoke$2()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$6:
+    public final void invoke$21()
+com.fastgallery.app.ui.components.VideoPlayerPageKt$VideoPlayerPage$lambda$42$lambda$41$$inlined$onDispose$1:
+    public final synthetic androidx.compose.runtime.DisposableEffectScope $this_DisposableEffect$inlined
+com.fastgallery.app.ui.components.VideoPlayerPageKt:
+    public static final boolean VideoPlayerPage$lambda$14(androidx.compose.runtime.MutableState)
+    public static final void VideoPlayerPage$lambda$18(androidx.compose.runtime.MutableState)
+    public static final boolean VideoPlayerPage$lambda$32(androidx.compose.runtime.MutableState)
+    public static final boolean VideoPlayerPage$lambda$8(androidx.compose.runtime.MutableState)
+    public static final boolean access$VideoPlayerPage$lambda$17(androidx.compose.runtime.MutableState)
+    public static final void access$VideoPlayerPage$lambda$30(androidx.compose.runtime.MutableLongState,long)
+    public static final void access$VideoPlayerPage$lambda$33(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$VideoPlayerPage$lambda$36(androidx.compose.runtime.MutableFloatState,float)
 com.fastgallery.app.ui.theme.ThemeKt$$InternalSyntheticLambda$2$56fbb5cd49a4b710637076964987f1a3bbfa10cbe18d523e3b90328bf0b95ca2$0:
     public final synthetic int f$3
 com.google.accompanist.drawablepainter.DrawablePainter$WhenMappings
@@ -41185,7 +41420,12 @@ kotlin.Pair:
 kotlin.Result$Companion
 kotlin.Result:
     public static final kotlin.Result$Companion Companion
+    public final java.lang.Object value
     static void <clinit>()
+    public final boolean equals(java.lang.Object)
+    public final int hashCode()
+    public final java.lang.String toString()
+    public static synthetic java.lang.Object unbox-impl()
 kotlin.SafePublicationLazyImpl$$InternalSyntheticBackportWithForwarding$2$c8bcab98836025e86a32ae434ea49a122413c117ff16708b4fda560764723aa2$0
 kotlin.SafePublicationLazyImpl$Companion
 kotlin.SafePublicationLazyImpl:
@@ -41483,7 +41723,7 @@ kotlin.ranges.ClosedFloatRange:
     public static java.lang.Float getEndInclusive()
     public final java.lang.Comparable getStart()
     public static java.lang.Float getStart()
-    public final boolean isEmpty()
+    public static boolean lessThanOrEquals()
 kotlin.ranges.ClosedFloatingPointRange
 kotlin.ranges.ClosedRange
 kotlin.ranges.IntProgression$Companion
@@ -41493,15 +41733,13 @@ kotlin.ranges.IntProgression:
     public static int getFirst()
     public static int getLast()
     public static int getStep()
-    public static kotlin.ranges.IntProgressionIterator iterator()
+    public final kotlin.ranges.IntProgressionIterator iterator()
 kotlin.ranges.IntRange$Companion
 kotlin.ranges.IntRange:
     public static final kotlin.ranges.IntRange$Companion Companion
     public static java.lang.Integer getEndInclusive()
     public static java.lang.Integer getStart()
 kotlin.ranges.RangesKt:
-    public static float coerceAtLeast(float,float)
-    public static long coerceAtLeast(long)
     public static double coerceAtMost(double)
     public static long coerceAtMost(long,long)
     public static kotlin.ranges.IntProgression downTo(int,int)
@@ -41658,7 +41896,7 @@ kotlinx.coroutines.CoroutineContextKt$foldCopies$folded$1:
     public void <init>(kotlin.jvm.internal.Ref$ObjectRef,boolean)
     public final kotlin.coroutines.CoroutineContext invoke$1()
 kotlinx.coroutines.CoroutineContextKt$hasCopyableElements$1:
-    public static java.lang.Boolean invoke$21()
+    public static java.lang.Boolean invoke$23()
 kotlinx.coroutines.CoroutineContextKt:
     public static final java.lang.String getCoroutineName()
     public static final boolean hasCopyableElements(kotlin.coroutines.CoroutineContext)
@@ -41674,7 +41912,7 @@ kotlinx.coroutines.CoroutineExceptionHandler:
     static void <clinit>()
 kotlinx.coroutines.CoroutineExceptionHandlerKt:
     public static final java.lang.Throwable handlerException(java.lang.Throwable,java.lang.Throwable)
-kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$288$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
+kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$287$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
 kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$33$db4fcf294f73e0414b61d779f72a560fad56831e560e6b71def36fecaf64a8d1$0
 kotlinx.coroutines.CoroutineId$Key
 kotlinx.coroutines.CoroutineId
@@ -41920,7 +42158,7 @@ kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator:
     public static void tryResumeHasNextOnClosedChannel()
 kotlinx.coroutines.channels.BufferedChannel$SendBroadcast
 kotlinx.coroutines.channels.BufferedChannel$onReceiveCatching$1:
-    public static void invoke$68()
+    public static void invoke$82()
 kotlinx.coroutines.channels.BufferedChannel$onReceiveCatching$2:
     public static java.lang.Object invoke$41()
 kotlinx.coroutines.channels.BufferedChannel$onUndeliveredElementReceiveCancellationConstructor$1$1$1:
@@ -42038,7 +42276,7 @@ kotlinx.coroutines.flow.FlowKt__DelayKt$debounceInternal$1:
     public static java.lang.Object invoke$42()
 kotlinx.coroutines.flow.FlowKt__DelayKt
 kotlinx.coroutines.flow.FlowKt__DistinctKt$defaultAreEquivalent$1:
-    public static java.lang.Boolean invoke$22()
+    public static java.lang.Boolean invoke$24()
 kotlinx.coroutines.flow.FlowKt__DistinctKt
 kotlinx.coroutines.flow.FlowKt__EmittersKt$$InternalSyntheticThrowCCEIfNotNull$13$e725080ea2baf136ff3783a601e7cc03c4c9f6d9080b74e99a4753b5bc3a90b1$0
 kotlinx.coroutines.flow.FlowKt__EmittersKt
@@ -42294,8 +42532,8 @@ kotlinx.coroutines.internal.SystemPropsKt__SystemProps_commonKt
 kotlinx.coroutines.internal.ThreadContextKt$countAll$1:
     public static java.lang.Object invoke$48()
 kotlinx.coroutines.internal.ThreadContextKt$findOne$1:
-    public static void invoke$69()
-kotlinx.coroutines.internal.ThreadContextKt$updateState$1$$InternalSyntheticThrowCCEIfNotNull$288$3ff7ef4e574584d34e294bf8ac548819e9de353a79a9bbbdd8ea1b7dd939fd97$0
+    public static void invoke$83()
+kotlinx.coroutines.internal.ThreadContextKt$updateState$1$$InternalSyntheticThrowCCEIfNotNull$287$3ff7ef4e574584d34e294bf8ac548819e9de353a79a9bbbdd8ea1b7dd939fd97$0
 kotlinx.coroutines.internal.ThreadContextKt$updateState$1:
     public static kotlinx.coroutines.internal.ThreadState invoke()
 kotlinx.coroutines.internal.ThreadContextKt:
@@ -42390,7 +42628,7 @@ kotlinx.coroutines.scheduling.WorkQueue:
     public static long trySteal()
     public static long tryStealLastScheduled()
 kotlinx.coroutines.selects.OnTimeout$selectClause$1:
-    public static void invoke$70()
+    public static void invoke$84()
 kotlinx.coroutines.selects.OnTimeout:
     public static kotlinx.coroutines.selects.SelectClause0Impl getSelectClause()
     public static void register()
@@ -42423,8 +42661,8 @@ kotlinx.coroutines.selects.SelectImplementation:
     public static java.lang.Object doSelect()
     public final kotlin.coroutines.CoroutineContext getContext()
     public static boolean getInRegistrationPhase()
-    public final void invoke$71()
-    public final void invoke$72()
+    public final void invoke$85()
+    public final void invoke$86()
     public static boolean isCancelled$1()
     public final boolean isSelected$1()
     public final java.lang.Object processResultAndInvokeBlockRecoveringException(kotlin.coroutines.Continuation)
@@ -43726,11 +43964,11 @@ okio.internal.ZipEntry:
     public static long getSize()
     public static boolean isDirectory()
 okio.internal.ZipFilesKt$readCentralDirectoryZipEntry$1$1:
-    public final void invoke$73()
+    public final void invoke$87()
 okio.internal.ZipFilesKt$readCentralDirectoryZipEntry$1:
-    public final void invoke$73()
+    public final void invoke$87()
 okio.internal.ZipFilesKt$readOrSkipLocalHeader$1:
-    public final void invoke$73()
+    public final void invoke$87()
 okio.internal.ZipFilesKt:
     public static final long filetimeToEpochMillis(long)
 okio.internal._ZlibJvmKt

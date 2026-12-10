@@ -37,9 +37,9 @@ com.fastgallery.app-lifecycle-viewmodel-ktx-2.7.0-35 /home/santu/.gradle/caches/
 com.fastgallery.app-customview-poolingcontainer-1.0.0-36 /home/santu/.gradle/caches/transforms-4/d0c3ac26894d8a3a2aa15d01f849c61c/transformed/customview-poolingcontainer-1.0.0/res
 com.fastgallery.app-runtime-release-37 /home/santu/.gradle/caches/transforms-4/d6bf6303b9f3ab115131eecad12a8f67/transformed/runtime-release/res
 com.fastgallery.app-coil-base-2.7.0-38 /home/santu/.gradle/caches/transforms-4/ffa314d445926cd62e66fd17f748b707/transformed/coil-base-2.7.0/res
-com.fastgallery.app-resValues-39 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/generated/res/resValues/debug
-com.fastgallery.app-packageDebugResources-40 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-com.fastgallery.app-packageDebugResources-41 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-com.fastgallery.app-debug-42 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/merged_res/debug/mergeDebugResources
-com.fastgallery.app-debug-43 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/debug/res
-com.fastgallery.app-main-44 /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/res
+com.fastgallery.app-resValues-39 /home/santu/A2Z/Projects/FastGallery/app/build/generated/res/resValues/debug
+com.fastgallery.app-packageDebugResources-40 /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.fastgallery.app-packageDebugResources-41 /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.fastgallery.app-debug-42 /home/santu/A2Z/Projects/FastGallery/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.fastgallery.app-debug-43 /home/santu/A2Z/Projects/FastGallery/app/src/debug/res
+com.fastgallery.app-main-44 /home/santu/A2Z/Projects/FastGallery/app/src/main/res

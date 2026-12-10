@@ -15,12 +15,16 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +37,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -199,10 +204,10 @@ private fun PhotoGridCell(
     onClick: () -> Unit
 ) {
     val context = LocalContext.current
-    val request = remember(photo.id, cellSizePx) {
+    val request = remember(photo.id, cellSizePx, photo.isVideo) {
         val key = thumbnailCacheKey(photo.contentUri, cellSizePx)
         ImageRequest.Builder(context)
-            .data(ThumbnailRequest(photo.contentUri, cellSizePx))
+            .data(ThumbnailRequest(photo.contentUri, cellSizePx, isVideo = photo.isVideo))
             .memoryCacheKey(key)
             .diskCacheKey(key)
             .size(cellSizePx)
@@ -232,6 +237,34 @@ private fun PhotoGridCell(
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
+
+        if (photo.isVideo) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(4.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color(0x99000000))
+                    .padding(horizontal = 5.dp, vertical = 2.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PlayArrow,
+                    contentDescription = "Video",
+                    tint = Color.White,
+                    modifier = Modifier.size(12.dp)
+                )
+                if (photo.durationLabel.isNotEmpty()) {
+                    Text(
+                        text = photo.durationLabel,
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -298,7 +331,7 @@ private fun PredictiveThumbnailPreloader(
                         if (activePreloads.containsKey(photo.id)) continue
 
                         val req = ImageRequest.Builder(context)
-                            .data(ThumbnailRequest(photo.contentUri, cellSizePx))
+                            .data(ThumbnailRequest(photo.contentUri, cellSizePx, isVideo = photo.isVideo))
                             .memoryCacheKey(key)
                             .diskCacheKey(key)
                             .size(cellSizePx)

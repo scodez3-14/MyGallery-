@@ -88,10 +88,10 @@ private fun AlbumCard(
     onClick: () -> Unit
 ) {
     val context = LocalContext.current
-    val request = remember(album.bucketId, album.coverUri, coverSizePx) {
+    val request = remember(album.bucketId, album.coverUri, coverSizePx, album.coverIsVideo) {
         val key = thumbnailCacheKey(album.coverUri, coverSizePx)
         ImageRequest.Builder(context)
-            .data(ThumbnailRequest(album.coverUri, coverSizePx))
+            .data(ThumbnailRequest(album.coverUri, coverSizePx, isVideo = album.coverIsVideo))
             .memoryCacheKey(key)
             .diskCacheKey(key)
             .size(coverSizePx)

@@ -14,5 +14,9 @@
     {
         "merged": "com.fastgallery.app-debug-43:/drawable_ic_launcher_foreground.xml.flat",
         "source": "com.fastgallery.app-main-45:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.fastgallery.app-debug-43:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "com.fastgallery.app-main-45:/drawable/ic_launcher_monochrome.xml"
     }
 ]

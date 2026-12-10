@@ -1,66 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Subtle stacked back card -->
+    <!-- Incoming white light -->
     <path
-        android:fillColor="#4094A3B8"
-        android:pathData="M34,27 L74,27 C77.31,27 80,29.69 80,33 L80,35 L28,35 L28,33 C28,29.69 30.69,27 34,27 Z" />
+        android:pathData="M30.94,57.29 L41.42,57.29 A2.47,2.47 0 0 1 41.42,62.24 L30.94,62.24 A2.47,2.47 0 0 1 30.94,57.29 Z"
+        android:fillColor="#FFFFFF" />
 
-    <!-- Main rounded photo frame -->
+    <!-- Refracted spectrum -->
     <path
-        android:fillColor="#F8FAFC"
-        android:pathData="M32,33 L76,33 C80.42,33 84,36.58 84,41 L84,71 C84,75.42 80.42,79 76,79 L32,79 C27.58,79 24,75.42 24,71 L24,41 C24,36.58 27.58,33 32,33 Z" />
-
-    <!-- Soft sky backdrop inside frame -->
-    <path android:pathData="M33,38 L75,38 C77.21,38 79,39.79 79,42 L79,70 C79,72.21 77.21,74 75,74 L33,74 C30.79,74 29,72.21 29,70 L29,42 C29,39.79 30.79,38 33,38 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="54"
-                android:endY="74"
-                android:startX="54"
-                android:startY="38"
-                android:type="linear">
-                <item
-                    android:color="#E0F2FE"
-                    android:offset="0.0" />
-                <item
-                    android:color="#BAE6FD"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
-
-    <!-- Warm sun -->
+        android:pathData="M67.82,56.37 L67.69,56.10 L84.88,46.34 L86.22,49.14 Z"
+        android:fillColor="#FF4D6D"
+        android:strokeColor="#FF4D6D"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
     <path
-        android:fillColor="#F59E0B"
-        android:pathData="M67,48 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0" />
-
-    <!-- Back mountain -->
+        android:pathData="M67.67,56.06 L67.50,55.81 L83.17,43.76 L84.88,46.34 Z"
+        android:fillColor="#FF9F1C"
+        android:strokeColor="#FF9F1C"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
     <path
-        android:fillColor="#60A5FA"
-        android:pathData="M45,74 L62,53 L79,70 C79,72.21 77.21,74 75,74 Z" />
+        android:pathData="M67.48,55.77 L67.28,55.55 L81.12,41.43 L83.17,43.76 Z"
+        android:fillColor="#FFD93D"
+        android:strokeColor="#FFD93D"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M67.25,55.52 L67.02,55.32 L78.76,39.42 L81.12,41.43 Z"
+        android:fillColor="#38D996"
+        android:strokeColor="#38D996"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66.98,55.30 L66.73,55.13 L76.14,37.75 L78.76,39.42 Z"
+        android:fillColor="#35C4F0"
+        android:strokeColor="#35C4F0"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66.69,55.11 L66.42,54.99 L73.32,36.47 L76.14,37.75 Z"
+        android:fillColor="#9B7BFF"
+        android:strokeColor="#9B7BFF"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
 
-    <!-- Front mountain -->
-    <path android:pathData="M29,70 L45,51 L63,74 L33,74 C30.79,74 29,72.21 29,70 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="46"
-                android:endY="74"
-                android:startX="46"
-                android:startY="51"
-                android:type="linear">
-                <item
-                    android:color="#2563EB"
-                    android:offset="0.0" />
-                <item
-                    android:color="#1D4ED8"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+    <!-- Glass prism body -->
+    <path
+        android:pathData="M54.00,35.88 L72.12,72.12 L35.88,72.12 Z"
+        android:fillColor="#2C3560" />
+
+    <!-- Light travelling inside the glass -->
+    <path
+        android:pathData="M43.09,57.30 L62.84,57.30 A2.47,2.47 0 0 1 62.84,62.24 L43.09,62.24 A2.47,2.47 0 0 1 43.09,57.30 Z"
+        android:fillColor="#80FFFFFF" />
+
+    <!-- Prism outline -->
+    <path
+        android:pathData="M54.00,35.88 L72.12,72.12 L35.88,72.12 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.79"
+        android:strokeLineJoin="round" />
 </vector>

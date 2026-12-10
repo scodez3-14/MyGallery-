@@ -208,13 +208,25 @@ fun PhotoViewerScreen(
             modifier = Modifier.fillMaxSize()
         ) { page ->
             val photo = photos[page]
-            ZoomablePhotoPage(
-                photo = photo,
-                gridCellSizePx = gridCellSizePx,
-                onTap = { showChrome = !showChrome },
-                onDismissProgress = { progress -> dismissProgress = progress },
-                onDismiss = onClose
-            )
+            if (photo.isVideo) {
+                VideoPlayerPage(
+                    photo = photo,
+                    gridCellSizePx = gridCellSizePx,
+                    isCurrentPage = pagerState.currentPage == page,
+                    showChrome = showChrome,
+                    onTap = { showChrome = !showChrome },
+                    onDismissProgress = { progress -> dismissProgress = progress },
+                    onDismiss = onClose
+                )
+            } else {
+                ZoomablePhotoPage(
+                    photo = photo,
+                    gridCellSizePx = gridCellSizePx,
+                    onTap = { showChrome = !showChrome },
+                    onDismissProgress = { progress -> dismissProgress = progress },
+                    onDismiss = onClose
+                )
+            }
         }
 
         // Top Bar Chrome
@@ -833,6 +845,9 @@ private fun PhotoDetailsContent(photo: PhotoItem) {
         Spacer(modifier = Modifier.height(14.dp))
 
         DetailRow(label = "Date", value = dateStr)
+        if (photo.isVideo && photo.durationLabel.isNotEmpty()) {
+            DetailRow(label = "Duration", value = photo.durationLabel)
+        }
         DetailRow(label = "Resolution", value = resStr)
         DetailRow(label = "Size", value = sizeStr)
         DetailRow(label = "Format", value = photo.mimeType.uppercase(Locale.US))

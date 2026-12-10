@@ -100,49 +100,78 @@ class MediaStoreRepository(private val context: Context) {
                 trySend(Unit)
             }
         }
-        context.contentResolver.registerContentObserver(
+        val resolver = context.contentResolver
+        resolver.registerContentObserver(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             true,
             observer
         )
+        resolver.registerContentObserver(
+            MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+            true,
+            observer
+        )
         awaitClose {
-            context.contentResolver.unregisterContentObserver(observer)
+            resolver.unregisterContentObserver(observer)
         }
     }
 
     private fun buildProjection(): Array<String> = buildList {
-        add(MediaStore.Images.Media._ID)
-        add(MediaStore.Images.Media.DISPLAY_NAME)
-        add(MediaStore.Images.Media.DATE_MODIFIED)
-        add(MediaStore.Images.Media.DATE_TAKEN)
-        add(MediaStore.Images.Media.WIDTH)
-        add(MediaStore.Images.Media.HEIGHT)
-        add(MediaStore.Images.Media.SIZE)
-        add(MediaStore.Images.Media.MIME_TYPE)
-        add(MediaStore.Images.Media.BUCKET_ID)
-        add(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+        add(MediaStore.Files.FileColumns._ID)
+        add(MediaStore.Files.FileColumns.MEDIA_TYPE)
+        add(MediaStore.MediaColumns.DISPLAY_NAME)
+        add(MediaStore.MediaColumns.DATE_MODIFIED)
+        add(MediaStore.MediaColumns.DATE_TAKEN)
+        add(MediaStore.MediaColumns.WIDTH)
+        add(MediaStore.MediaColumns.HEIGHT)
+        add(MediaStore.MediaColumns.SIZE)
+        add(MediaStore.MediaColumns.MIME_TYPE)
+        add(MediaStore.MediaColumns.BUCKET_ID)
+        add(MediaStore.MediaColumns.BUCKET_DISPLAY_NAME)
+        add(MediaStore.Video.VideoColumns.DURATION)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            add(MediaStore.Images.Media.RELATIVE_PATH)
+            add(MediaStore.MediaColumns.RELATIVE_PATH)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            add(MediaStore.Images.Media.IS_FAVORITE)
+            add(MediaStore.MediaColumns.IS_FAVORITE)
         }
     }.toTypedArray()
 
-    fun loadPhotosProgressive(): Flow<List<PhotoItem>> = flow {
+    private fun buildMediaTypeSelection(includeImages: Boolean, includeVideos: Boolean): String {
+        return when {
+            includeImages && includeVideos ->
+                "${MediaStore.Files.FileColumns.MEDIA_TYPE} IN (${MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE}, ${MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO})"
+            includeImages ->
+                "${MediaStore.Files.FileColumns.MEDIA_TYPE} = ${MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE}"
+            includeVideos ->
+                "${MediaStore.Files.FileColumns.MEDIA_TYPE} = ${MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO}"
+            else ->
+                "1 = 0"
+        }
+    }
+
+    fun loadMediaProgressive(
+        includeImages: Boolean,
+        includeVideos: Boolean
+    ): Flow<List<PhotoItem>> = flow {
+        if (!includeImages && !includeVideos) {
+            emit(emptyList())
+            return@flow
+        }
+
         val resolver = context.contentResolver
-        val collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        val filesUri = MediaStore.Files.getContentUri("external")
         val projection = buildProjection()
-        val sortOrder = "${MediaStore.Images.Media.DATE_MODIFIED} DESC, ${MediaStore.Images.Media._ID} DESC"
+        val selection = buildMediaTypeSelection(includeImages, includeVideos)
+        val sortOrder = "${MediaStore.MediaColumns.DATE_MODIFIED} DESC, ${MediaStore.MediaColumns._ID} DESC"
 
         val results = ArrayList<PhotoItem>(256)
         var emittedInitialBatch = false
         val formatter = DateLabelFormatter()
 
-        resolver.query(collection, projection, null, null, sortOrder)?.use { cursor ->
+        resolver.query(filesUri, projection, selection, null, sortOrder)?.use { cursor ->
             readCursorRows(
                 cursor = cursor,
-                collection = collection,
                 formatter = formatter,
                 isTrashed = false
             ) { item ->
@@ -157,17 +186,24 @@ class MediaStoreRepository(private val context: Context) {
         emit(results.toList())
     }.flowOn(Dispatchers.IO)
 
-    suspend fun loadTrashedPhotos(): List<PhotoItem> = withContext(Dispatchers.IO) {
+    suspend fun loadTrashedMedia(
+        includeImages: Boolean,
+        includeVideos: Boolean
+    ): List<PhotoItem> = withContext(Dispatchers.IO) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return@withContext emptyList()
+        if (!includeImages && !includeVideos) return@withContext emptyList()
 
         val resolver = context.contentResolver
-        val collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        val filesUri = MediaStore.Files.getContentUri("external")
         val projection = buildProjection()
+        val selection = buildMediaTypeSelection(includeImages, includeVideos)
+
         val queryArgs = Bundle().apply {
             putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY)
+            putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection)
             putStringArray(
                 ContentResolver.QUERY_ARG_SORT_COLUMNS,
-                arrayOf(MediaStore.Images.Media.DATE_MODIFIED, MediaStore.Images.Media._ID)
+                arrayOf(MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns._ID)
             )
             putInt(
                 ContentResolver.QUERY_ARG_SORT_DIRECTION,
@@ -177,10 +213,9 @@ class MediaStoreRepository(private val context: Context) {
 
         val results = ArrayList<PhotoItem>(64)
         val formatter = DateLabelFormatter()
-        resolver.query(collection, projection, queryArgs, null)?.use { cursor ->
+        resolver.query(filesUri, projection, queryArgs, null)?.use { cursor ->
             readCursorRows(
                 cursor = cursor,
-                collection = collection,
                 formatter = formatter,
                 isTrashed = true
             ) { item ->
@@ -192,26 +227,27 @@ class MediaStoreRepository(private val context: Context) {
 
     private inline fun readCursorRows(
         cursor: Cursor,
-        collection: Uri,
         formatter: DateLabelFormatter,
         isTrashed: Boolean,
         onRow: (PhotoItem) -> Unit
     ) {
-        val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
-        val nameCol = cursor.getColumnIndex(MediaStore.Images.Media.DISPLAY_NAME)
-        val dateModCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_MODIFIED)
-        val dateTakenCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
-        val widthCol = cursor.getColumnIndex(MediaStore.Images.Media.WIDTH)
-        val heightCol = cursor.getColumnIndex(MediaStore.Images.Media.HEIGHT)
-        val sizeCol = cursor.getColumnIndex(MediaStore.Images.Media.SIZE)
-        val mimeCol = cursor.getColumnIndex(MediaStore.Images.Media.MIME_TYPE)
-        val bucketIdCol = cursor.getColumnIndex(MediaStore.Images.Media.BUCKET_ID)
-        val bucketNameCol = cursor.getColumnIndex(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+        val idCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID)
+        val mediaTypeCol = cursor.getColumnIndex(MediaStore.Files.FileColumns.MEDIA_TYPE)
+        val nameCol = cursor.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
+        val dateModCol = cursor.getColumnIndex(MediaStore.MediaColumns.DATE_MODIFIED)
+        val dateTakenCol = cursor.getColumnIndex(MediaStore.MediaColumns.DATE_TAKEN)
+        val widthCol = cursor.getColumnIndex(MediaStore.MediaColumns.WIDTH)
+        val heightCol = cursor.getColumnIndex(MediaStore.MediaColumns.HEIGHT)
+        val sizeCol = cursor.getColumnIndex(MediaStore.MediaColumns.SIZE)
+        val mimeCol = cursor.getColumnIndex(MediaStore.MediaColumns.MIME_TYPE)
+        val bucketIdCol = cursor.getColumnIndex(MediaStore.MediaColumns.BUCKET_ID)
+        val bucketNameCol = cursor.getColumnIndex(MediaStore.MediaColumns.BUCKET_DISPLAY_NAME)
+        val durationCol = cursor.getColumnIndex(MediaStore.Video.VideoColumns.DURATION)
         val relPathCol = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            cursor.getColumnIndex(MediaStore.Images.Media.RELATIVE_PATH)
+            cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
         } else -1
         val favCol = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            cursor.getColumnIndex(MediaStore.Images.Media.IS_FAVORITE)
+            cursor.getColumnIndex(MediaStore.MediaColumns.IS_FAVORITE)
         } else -1
 
         while (cursor.moveToNext()) {
@@ -219,22 +255,43 @@ class MediaStoreRepository(private val context: Context) {
             val sizeBytes = if (sizeCol >= 0) cursor.getLong(sizeCol) else 0L
             if (sizeBytes <= 0L) continue
 
+            val mediaType = if (mediaTypeCol >= 0) {
+                cursor.getInt(mediaTypeCol)
+            } else {
+                MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE
+            }
+            val isVideo = mediaType == MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
+
             val dateModSec = if (dateModCol >= 0) cursor.getLong(dateModCol) else 0L
             val rawTakenMs = if (dateTakenCol >= 0) cursor.getLong(dateTakenCol) else 0L
             val effectiveMs = if (rawTakenMs > 0L) rawTakenMs else dateModSec * 1000L
             val labels = formatter.format(effectiveMs)
 
-            val contentUri = ContentUris.withAppendedId(collection, id)
-            val displayName = if (nameCol >= 0) cursor.getString(nameCol) ?: "Image" else "Image"
+            val baseUri = if (isVideo) {
+                MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+            } else {
+                MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+            }
+            val contentUri = ContentUris.withAppendedId(baseUri, id)
+            val displayName = if (nameCol >= 0) {
+                cursor.getString(nameCol) ?: if (isVideo) "Video" else "Image"
+            } else if (isVideo) "Video" else "Image"
+
             val width = if (widthCol >= 0) cursor.getInt(widthCol) else 0
             val height = if (heightCol >= 0) cursor.getInt(heightCol) else 0
-            val mimeType = if (mimeCol >= 0) cursor.getString(mimeCol) ?: "image/*" else "image/*"
+            val mimeType = if (mimeCol >= 0) {
+                cursor.getString(mimeCol) ?: if (isVideo) "video/*" else "image/*"
+            } else if (isVideo) "video/*" else "image/*"
+
             val bucketId = if (bucketIdCol >= 0) cursor.getLong(bucketIdCol) else 0L
             val bucketName = if (bucketNameCol >= 0) {
                 cursor.getString(bucketNameCol)?.takeIf { it.isNotBlank() } ?: "Other"
             } else "Other"
             val relPath = if (relPathCol >= 0) cursor.getString(relPathCol) ?: "" else ""
             val isFavorite = if (favCol >= 0) cursor.getInt(favCol) == 1 else false
+
+            val durationMs = if (isVideo && durationCol >= 0) cursor.getLong(durationCol).coerceAtLeast(0L) else 0L
+            val durationLabel = if (isVideo && durationMs > 0L) formatDuration(durationMs) else ""
 
             onRow(
                 PhotoItem(
@@ -254,7 +311,10 @@ class MediaStoreRepository(private val context: Context) {
                     dayLabel = labels.dayLabel,
                     monthLabel = labels.monthLabel,
                     isFavorite = isFavorite,
-                    isTrashed = isTrashed
+                    isTrashed = isTrashed,
+                    isVideo = isVideo,
+                    durationMs = durationMs,
+                    durationLabel = durationLabel
                 )
             )
         }
@@ -276,7 +336,7 @@ class MediaStoreRepository(private val context: Context) {
                 val groupCount = groupEnd - i
                 entries.add(
                     TimelineEntry.Header(
-                        stableKey = "h_${currentDayKey}_${first.id}",
+                        stableKey = "h_${currentDayKey}_${first.id}_${first.isVideo}",
                         title = first.dayLabel,
                         count = groupCount,
                         monthLabel = first.monthLabel
@@ -302,6 +362,7 @@ class MediaStoreRepository(private val context: Context) {
                         bucketId = photo.bucketId,
                         name = photo.bucketName,
                         coverUri = photo.contentUri,
+                        coverIsVideo = photo.isVideo,
                         count = 1,
                         latestTimestampMs = photo.dateTakenMs
                     )
@@ -315,6 +376,7 @@ class MediaStoreRepository(private val context: Context) {
                         bucketId = it.bucketId,
                         name = it.name,
                         coverUri = it.coverUri,
+                        coverIsVideo = it.coverIsVideo,
                         count = it.count,
                         latestTimestampMs = it.latestTimestampMs
                     )
@@ -326,7 +388,20 @@ class MediaStoreRepository(private val context: Context) {
         val bucketId: Long,
         val name: String,
         val coverUri: Uri,
+        val coverIsVideo: Boolean,
         var count: Int,
         val latestTimestampMs: Long
     )
+}
+
+fun formatDuration(durationMs: Long): String {
+    val totalSeconds = (durationMs / 1000L).coerceAtLeast(0L)
+    val hours = totalSeconds / 3600L
+    val minutes = (totalSeconds % 3600L) / 60L
+    val seconds = totalSeconds % 60L
+    return if (hours > 0L) {
+        String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
+    } else {
+        String.format(Locale.US, "%d:%02d", minutes, seconds)
+    }
 }

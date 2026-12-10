@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:2:1-34:12
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:2:1-34:12
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:2:1-34:12
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:2:1-34:12
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:2:1-39:12
 MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/santu/.gradle/caches/transforms-4/3e3ae37a94485fe2e1a1f0f1b1efbd67/transformed/material3-release/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.activity:activity-compose:1.9.2] /home/santu/.gradle/caches/transforms-4/a4f36ac7d77604a20c091764bd3f002f/transformed/activity-compose-1.9.2/AndroidManifest.xml:2:1-7:12
 MERGED from [io.coil-kt:coil-compose:2.7.0] /home/santu/.gradle/caches/transforms-4/bc5b4ec6578a543329c4ea202743ac28/transformed/coil-compose-2.7.0/AndroidManifest.xml:2:1-7:12
@@ -55,30 +55,42 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/santu/.gradle/caches/
 MERGED from [androidx.tracing:tracing:1.0.0] /home/santu/.gradle/caches/transforms-4/d1cbf1239dfc09f0977f7928ed4b2361/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] /home/santu/.gradle/caches/transforms-4/f8a4046d00782a5e758f48012eb87711/transformed/exifinterface-1.3.7/AndroidManifest.xml:17:1-24:12
 	package
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 	android:versionName
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:3:5-51
 	android:versionCode
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 	xmlns:android
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:2:11-69
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:2:11-69
 uses-permission#android.permission.READ_MEDIA_IMAGES
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:4:5-76
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:5:5-76
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:4:22-73
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:5:22-73
 uses-permission#android.permission.READ_MEDIA_VISUAL_USER_SELECTED
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:5:5-90
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:6:5-90
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:5:22-87
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:6:22-87
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:6:5-8:38
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:7:5-9:38
 	android:maxSdkVersion
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:8:9-35
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:9:9-35
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:7:9-64
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:8:9-64
+uses-permission#android.permission.MANAGE_MEDIA
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:10:5-12:47
+	tools:ignore
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:12:9-44
+	android:name
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:11:9-55
+uses-permission#android.permission.USE_BIOMETRIC
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:13:5-72
+	android:name
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:13:22-69
 application
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:10:5-33:19
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:10:5-33:19
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:15:5-38:19
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:15:5-38:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
@@ -92,55 +104,55 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/santu/.grad
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/santu/.gradle/caches/transforms-4/a31623d8125fe0dc0019a0ab8650a993/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/santu/.gradle/caches/transforms-4/a31623d8125fe0dc0019a0ab8650a993/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
 	android:extractNativeLibs
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] /home/santu/.gradle/caches/transforms-4/0e12637407c5f4960f45542b38d7c0b2/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:19:9-35
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:24:9-35
 	android:label
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:16:9-41
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:21:9-41
 	android:hardwareAccelerated
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:14:9-43
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:19:9-43
 	android:roundIcon
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:18:9-54
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:23:9-54
 	android:largeHeap
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:17:9-33
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:22:9-33
 	android:icon
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:15:9-43
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:20:9-43
 	android:allowBackup
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:12:9-35
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:17:9-35
 	android:theme
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:20:9-49
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:25:9-49
 	android:enableOnBackInvokedCallback
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:13:9-51
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:18:9-51
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:11:9-39
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:16:9-39
 activity#com.fastgallery.app.MainActivity
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:22:9-32:20
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:27:9-37:20
 	android:launchMode
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:26:13-43
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:31:13-43
 	android:exported
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:25:13-36
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:30:13-36
 	android:configChanges
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:24:13-98
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:29:13-98
 	android:theme
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:27:13-53
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:32:13-53
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:23:13-41
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:28:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:28:13-31:29
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:33:13-36:29
 action#android.intent.action.MAIN
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:29:17-69
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:34:17-69
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:29:25-66
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:34:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:30:17-77
+ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:35:17-77
 	android:name
-		ADDED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml:30:27-74
+		ADDED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml:35:27-74
 uses-sdk
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
-INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
+INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/santu/.gradle/caches/transforms-4/3e3ae37a94485fe2e1a1f0f1b1efbd67/transformed/material3-release/AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/santu/.gradle/caches/transforms-4/3e3ae37a94485fe2e1a1f0f1b1efbd67/transformed/material3-release/AndroidManifest.xml:20:5-44
 MERGED from [androidx.activity:activity-compose:1.9.2] /home/santu/.gradle/caches/transforms-4/a4f36ac7d77604a20c091764bd3f002f/transformed/activity-compose-1.9.2/AndroidManifest.xml:5:5-44
@@ -242,9 +254,9 @@ MERGED from [androidx.tracing:tracing:1.0.0] /home/santu/.gradle/caches/transfor
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] /home/santu/.gradle/caches/transforms-4/f8a4046d00782a5e758f48012eb87711/transformed/exifinterface-1.3.7/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] /home/santu/.gradle/caches/transforms-4/f8a4046d00782a5e758f48012eb87711/transformed/exifinterface-1.3.7/AndroidManifest.xml:20:5-22:41
 	android:targetSdkVersion
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from /home/santu/A2Z/Projects/wp_REA/FastGallery/app/src/main/AndroidManifest.xml
+		INJECTED from /home/santu/A2Z/Projects/FastGallery/app/src/main/AndroidManifest.xml
 provider#androidx.startup.InitializationProvider
 ADDED from [androidx.emoji2:emoji2:1.3.0] /home/santu/.gradle/caches/transforms-4/0ac9cdfb307af8fbe8c06cb1e42a9a91/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/santu/.gradle/caches/transforms-4/53c54c5c82474d4913347972dfbf6c33/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20

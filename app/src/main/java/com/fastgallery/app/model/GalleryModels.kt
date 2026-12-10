@@ -22,7 +22,10 @@ data class PhotoItem(
     val monthLabel: String,
     val isFavorite: Boolean = false,
     val isTrashed: Boolean = false,
-    val isLocked: Boolean = false
+    val isLocked: Boolean = false,
+    val isVideo: Boolean = false,
+    val durationMs: Long = 0L,
+    val durationLabel: String = ""
 )
 
 @Immutable
@@ -30,6 +33,7 @@ data class AlbumItem(
     val bucketId: Long,
     val name: String,
     val coverUri: Uri,
+    val coverIsVideo: Boolean = false,
     val count: Int,
     val latestTimestampMs: Long
 )

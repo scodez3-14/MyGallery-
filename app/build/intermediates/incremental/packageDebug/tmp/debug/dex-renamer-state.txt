@@ -1,12 +1,12 @@
-#Wed Dec 09 19:26:10 IST 2026
-base.0=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
-base.1=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
-base.2=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/12/classes.dex
-base.3=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/4/classes.dex
-base.4=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/5/classes.dex
-base.5=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex
-base.6=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/8/classes.dex
-base.7=/home/santu/A2Z/Projects/wp_REA/FastGallery/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
+#Thu Dec 10 00:35:32 IST 2026
+base.0=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+base.1=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.2=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/12/classes.dex
+base.3=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/4/classes.dex
+base.4=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/5/classes.dex
+base.5=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex
+base.6=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeProjectDexDebug/8/classes.dex
+base.7=/home/santu/A2Z/Projects/FastGallery/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.2=12/classes.dex

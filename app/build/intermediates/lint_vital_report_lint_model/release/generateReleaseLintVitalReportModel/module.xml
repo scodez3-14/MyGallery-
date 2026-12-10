@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="/home/santu/A2Z/Projects/wp_REA/FastGallery/app"
+    dir="/home/santu/A2Z/Projects/FastGallery/app"
     name=":app"
     type="APP"
     maven="FastGallery:app:unspecified"
